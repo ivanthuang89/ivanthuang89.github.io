@@ -48,8 +48,21 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;-webkit-transfor
 .nav-cta:hover{background:#0047DD;}
 
 /* ── PAGES ── */
-.page{display:none;padding-top:56px;}
-.page.active{display:block;}
+.page{padding-top:56px;}
+/* one-pager: all sections always visible */
+.chapter{padding-top:56px;}
+/* chapter header band */
+.chapter-header{padding:72px 80px 56px;border-bottom:1px solid var(--rule);position:relative;}
+.chapter-header::after{content:'';position:absolute;bottom:-1px;left:80px;width:48px;height:3px;background:var(--blue);border-radius:2px;}
+.chapter-tag{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:16px;}
+.chapter-title{font-size:clamp(36px,5vw,72px);font-weight:800;letter-spacing:-.05em;line-height:.95;color:var(--ink);margin-bottom:16px;}
+.chapter-desc{font-size:16px;color:var(--mid);max-width:60ch;line-height:1.75;}
+.chapter-desc strong{color:var(--ink);}
+.chapter-meta{display:flex;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap;}
+/* alternating section backgrounds */
+.chapter:nth-child(even){background:var(--bg);}
+.chapter:nth-child(even) .section{background:transparent;}
+.chapter:nth-child(even) .section[style*="background:#F7F9FF"]{background:#EEF3FF!important;}
 
 /* ── HERO — Swiss/minimal ── */
 .hero{display:grid;grid-template-columns:1fr 420px;gap:0;align-items:stretch;background:var(--surface);border-bottom:1px solid var(--rule);}
@@ -357,7 +370,7 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
   .wcard-body p{font-size:13px;}
 
   /* ── PAGE HEADER ── */
-  .page-header{padding:28px 16px 24px;}
+  .page-header,.chapter-header{padding:28px 20px 24px;}
 
   /* ── MORPHEUS ── */
   .video-outer{padding:0 16px;}
@@ -432,7 +445,7 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
 }
 
 @media print{
-  nav,.mobile-nav,footer,.resume-actions,.page:not(#page-resume){display:none!important;}
+  nav,.mobile-nav,footer,.resume-actions,.chapter:not(#resume){display:none!important;}
   #page-resume{display:block!important;padding-top:0;}
   .resume-wrap{padding:0;max-width:100%;}
   body{background:#fff;color:#111;}
@@ -472,11 +485,11 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
 
 <nav>
   <div class="nav-links">
-    <button class="nav-link active" onclick="showPage('home')" id="nav-home">Home</button>
-    <button class="nav-link" onclick="showPage('morpheus')" id="nav-morpheus">morpheus</button>
-    <button class="nav-link" onclick="showPage('models')" id="nav-models">Modeling</button>
-    <button class="nav-link" onclick="showPage('aiworkflows')" id="nav-aiworkflows">AI Workflows</button>
-    <button class="nav-link nav-link-resume" onclick="showPage('resume')" id="nav-resume">Resume</button>
+    <a class="nav-link active" href="#home" id="nav-home">Home</a>
+    <a class="nav-link" href="#morpheus" id="nav-morpheus">morpheus</a>
+    <a class="nav-link" href="#modeling" id="nav-models">Modeling</a>
+    <a class="nav-link" href="#aiworkflows" id="nav-aiworkflows">AI Workflows</a>
+    <a class="nav-link nav-link-resume" href="#resume" id="nav-resume">Resume</a>
   </div>
   <div class="nav-icons">
     <a class="nav-icon" href="https://www.linkedin.com/in/ivanthuang/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
@@ -486,7 +499,7 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
 </nav>
 
 <!-- ══════════════ HOME ══════════════ -->
-<div id="page-home" class="page active">
+<section id="home" class="page chapter">
 
   <!-- HERO -->
   <section class="hero">
@@ -505,7 +518,7 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
       </div>
       <div class="hero-actions">
         <a href="mailto:ivan.t.huang@gmail.com" class="btn-primary">Get in touch</a>
-        <button class="btn-ghost" onclick="showPage('resume')">View Resume</button>
+        <button class="btn-ghost" onclick="scrollToId('resume')">View Resume</button>
       </div>
     </div>
     <div class="hero-col-right">
@@ -550,7 +563,7 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
   <section class="work-section">
     <div class="work-grid">
 
-      <div class="wcard" onclick="showPage('morpheus')">
+      <div class="wcard" onclick="scrollToId('morpheus')">
         <div class="wcard-head">
           <div class="wcard-tag">Platform engineering</div>
           <div class="wcard-title">morpheus</div>
@@ -564,7 +577,7 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
         </div>
       </div>
 
-      <div class="wcard" onclick="showPage('models')">
+      <div class="wcard" onclick="scrollToId('modeling')">
         <div class="wcard-head">
           <div class="wcard-tag">Modeling</div>
           <div class="wcard-title">Models</div>
@@ -578,7 +591,7 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
         </div>
       </div>
 
-      <div class="wcard" onclick="showPage('resume')">
+      <div class="wcard" onclick="scrollToId('resume')">
         <div class="wcard-head">
           <div class="wcard-tag">Paid media leadership</div>
           <div class="wcard-title">13 Years in Performance Media</div>
@@ -593,7 +606,7 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
         </div>
       </div>
 
-      <div class="wcard" onclick="showPage('aiworkflows')">
+      <div class="wcard" onclick="scrollToId('aiworkflows')">
         <div class="wcard-head">
           <div class="wcard-tag">AI Workflows</div>
           <div class="wcard-title">AI Workflows</div>
@@ -610,15 +623,11 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
     </div>
   </section>
 
-</div>
-
 <!-- ══════════════ MORPHEUS ══════════════ -->
-<div id="page-morpheus" class="page">
-  <div class="page-header">
-    <button class="page-header-back" onclick="showPage('home')">
-      <svg viewBox="0 0 24 24" stroke-width="2"><path d="M19 12H5m7-7-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Back
-    </button>
+</section>
+
+<section id="morpheus" class="chapter">
+  <div class="chapter-header">
     <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
       <h2 style="margin:0;">morpheus</h2>
       <svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;">
@@ -763,15 +772,12 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
     </blockquote>
   </section>
 <footer style="padding:24px 32px;border-top:1px solid var(--rule);margin-top:48px;"><p style="font-size:12px;color:var(--dim);margin:0;">This portfolio contains redacted versions of real work. Client names and financial figures have been anonymized or scaled where noted.</p></footer>
-</div>
 
 <!-- ══════════════ MODELS ══════════════ -->
-<div id="page-models" class="page">
-  <div class="page-header">
-    <button class="page-header-back" onclick="showPage('home')">
-      <svg viewBox="0 0 24 24" stroke-width="2"><path d="M19 12H5m7-7-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Back
-    </button>
+</section>
+
+<section id="modeling" class="chapter">
+  <div class="chapter-header">
     <h2>Models</h2>
     <p>Four models built from scratch and adopted as planning baselines. Each one solved a problem that spreadsheets and intuition couldn't.</p>
   </div>
@@ -875,15 +881,12 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
     <p class="cs-p">Built to answer a question leadership kept asking informally: do we have enough people? Pulled 8 weeks of Toggl time-tracking data across three teams, extracted overhead rates and hours-per-deal by deal tier, and built a live calculator — enter active deal counts and current headcount, it flags whether each team is short, at capacity, or has room to grow.</p>
   </section>
 <footer style="padding:24px 32px;border-top:1px solid var(--rule);margin-top:48px;"><p style="font-size:12px;color:var(--dim);margin:0;">This portfolio contains redacted versions of real work. Client names and financial figures have been anonymized or scaled where noted.</p></footer>
-</div>
 
 <!-- ══════════════ AI WORKFLOWS ══════════════ -->
-<div id="page-aiworkflows" class="page">
-  <div class="page-header">
-    <button class="page-header-back" onclick="showPage('home')">
-      <svg viewBox="0 0 24 24" stroke-width="2"><path d="M19 12H5m7-7-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Back
-    </button>
+</section>
+
+<section id="aiworkflows" class="chapter">
+  <div class="chapter-header">
     <h2>AI Workflows</h2>
     <p>Most leaders adopt AI as a personal productivity tool. I operationalized it across a 200-person company — building production-grade skills, automations, and reporting infrastructure that run weekly without my involvement.</p>
   </div>
@@ -987,10 +990,11 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
     </div>
   </section>
 <footer style="padding:24px 32px;border-top:1px solid var(--rule);margin-top:48px;"><p style="font-size:12px;color:var(--dim);margin:0;">This portfolio contains redacted versions of real work. Client names and financial figures have been anonymized or scaled where noted.</p></footer>
-</div>
 
 <!-- ══════════════ RESUME ══════════════ -->
-<div id="page-resume" class="page">
+</section>
+
+<section id="resume" class="chapter">
 <div class="resume-wrap">
   <div class="resume-actions">
     <button class="resume-print" onclick="window.print()">Print / Save PDF</button>
@@ -1140,27 +1144,62 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
 </div>
   </div>
 <footer style="padding:24px 32px;border-top:1px solid var(--rule);margin-top:48px;"><p style="font-size:12px;color:var(--dim);margin:0;">This portfolio contains redacted versions of real work. Client names and financial figures have been anonymized or scaled where noted.</p></footer>
-</div>
 
 <script>
-// ── PAGE ROUTING ──
-function showPage(id) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-  document.getElementById('page-' + id).classList.add('active');
-  var navEl = document.getElementById('nav-' + id);
-  if (navEl) navEl.classList.add('active');
-  // Update mobile nav
-  document.querySelectorAll('.mobile-nav-btn').forEach(b => b.classList.remove('active'));
-  var mnavEl = document.getElementById('mnav-' + id);
-  if (mnavEl) mnavEl.classList.add('active');
-  window.scrollTo(0, 0);
-  if (id === 'morpheus') { setTimeout(initChart, 100); setTimeout(initBars, 200); }
-  if (id === 'aiworkflows') { setTimeout(initBars, 150); }
-  if (id === 'models') { setTimeout(initScenario, 100); setTimeout(initForecast, 150); }
+// ── SCROLL NAV ──
+function scrollToId(id) {
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
 }
+// anchor nav click handler
+document.querySelectorAll('.nav-link[href^="#"]').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    scrollToId(this.getAttribute('href').slice(1));
+  });
+});
+// legacy showPage calls from work cards
+function showPage(id) { scrollToId(id); }
 
-// ── INTERSECTION OBSERVER ──
+// ── SCROLL SPY ──
+var sections = ['home','morpheus','modeling','aiworkflows','resume'];
+var navIds   = ['nav-home','nav-morpheus','nav-models','nav-aiworkflows','nav-resume'];
+var mnavIds  = ['mnav-home','mnav-morpheus','mnav-models','mnav-aiworkflows','mnav-resume'];
+function updateNav() {
+  var scrollY = window.scrollY + 80;
+  var active = 0;
+  sections.forEach(function(id, i) {
+    var el = document.getElementById(id);
+    if (el && el.offsetTop <= scrollY) active = i;
+  });
+  navIds.forEach(function(nid, i) {
+    var el = document.getElementById(nid);
+    if (el) el.classList.toggle('active', i === active);
+  });
+  mnavIds.forEach(function(nid, i) {
+    var el = document.getElementById(nid);
+    if (el) el.classList.toggle('active', i === active);
+  });
+}
+window.addEventListener('scroll', updateNav, { passive: true });
+updateNav();
+
+// ── INTERSECTION OBSERVER — fade-in + init triggers ──
+var inited = { chart: false, bars: false, scenario: false, forecast: false };
+var sectionObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (!e.isIntersecting) return;
+    var id = e.target.id;
+    if (id === 'morpheus' && !inited.chart) { inited.chart = true; setTimeout(initChart, 100); }
+    if ((id === 'morpheus' || id === 'aiworkflows') && !inited.bars) { inited.bars = true; setTimeout(initBars, 200); }
+    if (id === 'modeling' && !inited.scenario) { inited.scenario = true; setTimeout(initScenario, 100); setTimeout(initForecast, 150); }
+  });
+}, { threshold: 0.05 });
+sections.forEach(function(id) {
+  var el = document.getElementById(id);
+  if (el) sectionObs.observe(el);
+});
+
 const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); } });
 }, { threshold: .08 });
@@ -1435,26 +1474,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
 </style>
 <nav class="mobile-nav" id="mobile-nav">
-  <button class="mobile-nav-btn active" id="mnav-home" onclick="showPage('home')">
+  <button class="mobile-nav-btn active" id="mnav-home" onclick="scrollToId('home')">
     <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke-linecap="round" stroke-linejoin="round"/><polyline points="9 22 9 12 15 12 15 22" stroke-linecap="round" stroke-linejoin="round"/></svg>
     Home
   </button>
-  <button class="mobile-nav-btn" id="mnav-morpheus" onclick="showPage('morpheus')">
+  <button class="mobile-nav-btn" id="mnav-morpheus" onclick="scrollToId('morpheus')">
     <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     morpheus
   </button>
-  <button class="mobile-nav-btn" id="mnav-models" onclick="showPage('models')">
+  <button class="mobile-nav-btn" id="mnav-models" onclick="scrollToId('modeling')">
     <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="3" width="7" height="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="14" width="7" height="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="14" width="7" height="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
     Models
   </button>
-  <button class="mobile-nav-btn" id="mnav-aiworkflows" onclick="showPage('aiworkflows')">
+  <button class="mobile-nav-btn" id="mnav-aiworkflows" onclick="scrollToId('aiworkflows')">
     <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     AI
   </button>
-  <button class="mobile-nav-btn" id="mnav-resume" onclick="showPage('resume')">
+  <button class="mobile-nav-btn" id="mnav-resume" onclick="scrollToId('resume')">
     <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7" r="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     Resume
   </button>
+</section>
+
 </nav>
 
 </body>
