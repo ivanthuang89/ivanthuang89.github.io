@@ -58,7 +58,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;-webkit-transfor
 .chapter-title{font-size:clamp(48px,6vw,80px);font-weight:800;letter-spacing:-.05em;line-height:.92;color:var(--ink);margin-bottom:20px;display:block;}
 .chapter-desc{font-size:16px;color:var(--mid);max-width:60ch;line-height:1.75;}
 .chapter-desc strong{color:var(--ink);}
-.chapter-meta{display:flex;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap;}
+.chapter-meta{display:flex;align-items:center;gap:14px;margin-top:28px;flex-wrap:wrap;}
+.demo-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:var(--blue);color:#fff;font-size:15px;font-weight:600;text-decoration:none;border-radius:8px;letter-spacing:-.01em;transition:background .15s,transform .1s;}
+.demo-btn:hover{background:#0047DD;transform:translateY(-1px);}
+.demo-btn svg{flex-shrink:0;}
+.demo-note{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mid);padding:10px 16px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);}
+.demo-note svg{color:var(--dim);flex-shrink:0;}
 /* alternating section backgrounds */
 .chapter{background:var(--surface);}
 .chapter:nth-child(even){background:var(--bg);}
@@ -569,11 +574,14 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
     <div class="chapter-tag">Platform Engineering</div>
     <div class="chapter-title">morpheus</div>
     <div class="chapter-meta">
-      <a href="https://morpheus-demo-kappa.vercel.app" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:7px 16px;background:#0057FF;color:#fff;font-size:13px;font-weight:500;text-decoration:none;border-radius:6px;">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        Live demo
+      <a href="https://morpheus-demo-kappa.vercel.app" target="_blank" rel="noopener" class="demo-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        View live demo
       </a>
-      <span style="font-size:12px;color:var(--dim);">Best viewed on desktop</span>
+      <span class="demo-note">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Best viewed on desktop
+      </span>
     </div>
   </div>
 
