@@ -128,9 +128,9 @@ h1 em{font-style:normal;color:var(--blue);font-weight:300;}
 .page-header{padding:60px 80px 48px;border-bottom:1px solid var(--rule);background:var(--surface);}
 .page-header::after{content:'';position:absolute;bottom:-1px;left:80px;width:56px;height:3px;background:var(--blue);border-radius:2px;}
 .page-header{position:relative;}
-.page-header-back{font-size:13px;color:var(--dim);cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-bottom:20px;transition:color .15s;background:none;border:none;padding:0;font-family:inherit;}
-.page-header-back:hover{color:var(--ink);}
-.page-header-back svg{width:14px;height:14px;stroke:currentColor;fill:none;}
+.page-header-back{display:none;}
+
+
 .page-header h2{font-size:clamp(32px,4.5vw,64px);font-weight:800;letter-spacing:-.05em;line-height:1;margin-bottom:14px;color:var(--ink);}
 .page-header p{font-size:16px;color:var(--mid);max-width:60ch;line-height:1.75;}
 .page-header p strong{color:var(--ink);font-weight:600;}
@@ -559,86 +559,19 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
     </div>
   </section>
 
-  <!-- WORK CARDS -->
-  <section class="work-section">
-    <div class="work-grid">
-
-      <div class="wcard" onclick="scrollToId('morpheus')">
-        <div class="wcard-head">
-          <div class="wcard-tag">Platform engineering</div>
-          <div class="wcard-title">morpheus</div>
-        </div>
-        <div class="wcard-body">
-          <p>DealMaker's #1 internal tool — built solo as VP in 9 months, then productized as CIP, the company's most-used external product. 666 commits, 32K lines of TypeScript.</p>
-          <div class="wcard-foot">
-            <div class="wcard-metric"><strong>#1</strong><span>of 23 internal apps · 6× adoption growth</span></div>
-            <div class="wcard-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="wcard" onclick="scrollToId('modeling')">
-        <div class="wcard-head">
-          <div class="wcard-tag">Modeling</div>
-          <div class="wcard-title">Models</div>
-        </div>
-        <div class="wcard-body">
-          <p>Four models built from scratch: a media fee scenario planner, a dual-view revenue forecast, a revenue recovery framework, and a Toggl-backed org capacity model.</p>
-          <div class="wcard-foot">
-            <div class="wcard-metric"><strong>$3.9M</strong><span>annual surplus projected vs. prior model</span></div>
-            <div class="wcard-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="wcard" onclick="scrollToId('resume')">
-        <div class="wcard-head">
-          <div class="wcard-tag">Paid media leadership</div>
-          <div class="wcard-title">13 Years in Performance Media</div>
-        </div>
-        <div class="wcard-body">
-          <p>Holdcos, independents, in-house. VP+ since 2021, managing up to $100M+ in annual spend.</p>
-          <div class="career-pills"><div class="cpill">Starcom</div><div class="cpill">PHD</div><div class="cpill">RPA</div><div class="cpill">Stripes</div><div class="cpill">jetfuel</div><div class="cpill">MuteSix</div><div class="cpill">DealMaker</div></div>
-          <div class="wcard-foot">
-            <div class="wcard-metric"><strong>9</strong><span>companies · VP+ since 2021</span></div>
-            <div class="wcard-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="wcard" onclick="scrollToId('aiworkflows')">
-        <div class="wcard-head">
-          <div class="wcard-tag">AI Workflows</div>
-          <div class="wcard-title">AI Workflows</div>
-        </div>
-        <div class="wcard-body">
-          <p>Four production Claude skills used weekly across 200 people. Not just using AI — structured skills that run on a schedule and replaced manual work at the org level.</p>
-          <div class="wcard-foot">
-            <div class="wcard-metric"><strong>4</strong><span>skills deployed org-wide · used weekly</span></div>
-            <div class="wcard-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
 <!-- ══════════════ MORPHEUS ══════════════ -->
 </section>
 
 <section id="morpheus" class="chapter">
   <div class="chapter-header">
-    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-      <h2 style="margin:0;">morpheus</h2>
-      <svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;">
-  <circle cx="26" cy="26" r="26" fill="#1a1a1a"/>
-  <text x="26" y="35" font-family="Inter,system-ui,sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#4FE0AE">m</text>
-</svg>
-      <a href="https://morpheus-demo-kappa.vercel.app" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:7px 16px;background:#0066FF;color:#fff;font-size:13px;font-weight:500;text-decoration:none;border-radius:6px;">
+    <div class="chapter-tag">Platform Engineering</div>
+    <div class="chapter-title">morpheus</div>
+    <div class="chapter-meta">
+      <a href="https://morpheus-demo-kappa.vercel.app" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:7px 16px;background:#0057FF;color:#fff;font-size:13px;font-weight:500;text-decoration:none;border-radius:6px;">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
         Live demo
       </a>
-      <span style="font-size:12px;color:var(--dim);margin-left:4px;">Best viewed on desktop</span>
+      <span style="font-size:12px;color:var(--dim);">Best viewed on desktop</span>
     </div>
     <p>Performance media intelligence platform built solo as VP at DealMaker, March–November 2026. <strong>666 commits · 32,000 lines of TypeScript · 159 production deploys.</strong> Internally adopted as the company's #1 tool, then productized by DealMaker's product team and rebranded as <strong>CIP (Campaign Intelligence Platform)</strong> — now the company's most-used external product.</p>
   </div>
@@ -771,14 +704,15 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
       <p>"CIP usage surpassed the Analytics dashboards for the first time for internal users."</p>
     </blockquote>
   </section>
-<footer style="padding:24px 32px;border-top:1px solid var(--rule);margin-top:48px;"><p style="font-size:12px;color:var(--dim);margin:0;">This portfolio contains redacted versions of real work. Client names and financial figures have been anonymized or scaled where noted.</p></footer>
 
 <!-- ══════════════ MODELS ══════════════ -->
 </section>
 
 <section id="modeling" class="chapter">
   <div class="chapter-header">
-    <h2>Models</h2>
+    <div class="chapter-tag">Modeling</div>
+    <div class="chapter-title">Models</div>
+    
     <p>Four models built from scratch and adopted as planning baselines. Each one solved a problem that spreadsheets and intuition couldn't.</p>
   </div>
 
@@ -880,14 +814,15 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
     <h3 class="cs-h">Org Capacity Model</h3>
     <p class="cs-p">Built to answer a question leadership kept asking informally: do we have enough people? Pulled 8 weeks of Toggl time-tracking data across three teams, extracted overhead rates and hours-per-deal by deal tier, and built a live calculator — enter active deal counts and current headcount, it flags whether each team is short, at capacity, or has room to grow.</p>
   </section>
-<footer style="padding:24px 32px;border-top:1px solid var(--rule);margin-top:48px;"><p style="font-size:12px;color:var(--dim);margin:0;">This portfolio contains redacted versions of real work. Client names and financial figures have been anonymized or scaled where noted.</p></footer>
 
 <!-- ══════════════ AI WORKFLOWS ══════════════ -->
 </section>
 
 <section id="aiworkflows" class="chapter">
   <div class="chapter-header">
-    <h2>AI Workflows</h2>
+    <div class="chapter-tag">AI & Automation</div>
+    <div class="chapter-title">AI Workflows</div>
+    
     <p>Most leaders adopt AI as a personal productivity tool. I operationalized it across a 200-person company — building production-grade skills, automations, and reporting infrastructure that run weekly without my involvement.</p>
   </div>
 
@@ -989,12 +924,15 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
       </div>
     </div>
   </section>
-<footer style="padding:24px 32px;border-top:1px solid var(--rule);margin-top:48px;"><p style="font-size:12px;color:var(--dim);margin:0;">This portfolio contains redacted versions of real work. Client names and financial figures have been anonymized or scaled where noted.</p></footer>
 
 <!-- ══════════════ RESUME ══════════════ -->
 </section>
 
 <section id="resume" class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-tag">Experience</div>
+    <div class="chapter-title">Resume</div>
+  </div>
 <div class="resume-wrap">
   <div class="resume-actions">
     <button class="resume-print" onclick="window.print()">Print / Save PDF</button>
@@ -1143,7 +1081,6 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
   <a class="ref-card" href="https://www.linkedin.com/in/tommyswanson/" target="_blank" rel="noopener"><img class="ref-avatar" src="data:image/jpeg;base64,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" alt="Tommy Swanson"><div><div class="ref-name">Tommy Swanson</div><div class="ref-role">CMO · Daily Wire</div></div></a>
 </div>
   </div>
-<footer style="padding:24px 32px;border-top:1px solid var(--rule);margin-top:48px;"><p style="font-size:12px;color:var(--dim);margin:0;">This portfolio contains redacted versions of real work. Client names and financial figures have been anonymized or scaled where noted.</p></footer>
 
 <script>
 // ── SCROLL NAV ──
@@ -1497,6 +1434,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </section>
 
 </nav>
+<footer style="padding:20px 80px;border-top:1px solid var(--rule);background:var(--bg);"><p style="font-size:12px;color:var(--dim);margin:0;">This portfolio contains redacted versions of real work. Client names and financial figures have been anonymized or scaled where noted.</p></footer>
 
 </body>
 </html>
