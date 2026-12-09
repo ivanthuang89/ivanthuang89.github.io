@@ -41,6 +41,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;-webkit-transfor
 .nav-link{font-size:13px;color:var(--mid);text-decoration:none;padding:6px 12px;border-radius:6px;transition:color .15s,background .15s;cursor:pointer;border:none;background:none;font-family:inherit;}
 .nav-link:hover{color:var(--ink);background:var(--rule);}
 .nav-link.active{color:var(--blue);font-weight:600;background:var(--blue-light);}
+.nav-link-resume{color:var(--blue)!important;font-weight:600!important;border:1px solid var(--blue-mid);border-radius:6px;}
+.nav-link-resume:hover{background:var(--blue)!important;color:#fff!important;border-color:var(--blue);}
+.nav-link-resume.active{background:var(--blue-light)!important;color:var(--blue)!important;}
 .nav-cta{font-size:13px;font-weight:600;text-decoration:none;padding:7px 16px;border-radius:6px;background:var(--blue);color:#fff;transition:background .15s;}
 .nav-cta:hover{background:#0047DD;}
 
@@ -61,7 +64,7 @@ h1{font-size:clamp(32px,3.6vw,52px);font-weight:300;line-height:1.02;letter-spac
 h1 strong{font-weight:800;}
 h1 em{font-style:normal;color:var(--blue);font-weight:300;}
 .hero-sub{font-size:14px;color:var(--mid);line-height:1.75;max-width:44ch;margin-top:24px;}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px;padding-top:32px;border-top:1px solid var(--rule);}
+.hero-actions{display:none;}
 .btn-primary{font-size:13px;font-weight:600;text-decoration:none;padding:9px 22px;border-radius:5px;background:var(--ink);color:#fff;border:none;cursor:pointer;transition:background .15s;font-family:inherit;letter-spacing:-.01em;}
 .btn-primary:hover{background:#333;}
 .btn-ghost{font-size:13px;font-weight:500;padding:9px 22px;border-radius:5px;border:1px solid var(--rule);color:var(--mid);background:none;cursor:pointer;transition:all .15s;font-family:inherit;}
@@ -471,7 +474,7 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
     <button class="nav-link" onclick="showPage('morpheus')" id="nav-morpheus">morpheus</button>
     <button class="nav-link" onclick="showPage('models')" id="nav-models">Modeling</button>
     <button class="nav-link" onclick="showPage('aiworkflows')" id="nav-aiworkflows">AI Workflows</button>
-    <button class="nav-link" onclick="showPage('resume')" id="nav-resume">Resume</button>
+    <button class="nav-link nav-link-resume" onclick="showPage('resume')" id="nav-resume">Resume</button>
   </div>
   <div class="nav-icons">
     <a class="nav-icon" href="https://www.linkedin.com/in/ivanthuang/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
