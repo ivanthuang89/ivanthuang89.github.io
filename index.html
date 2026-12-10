@@ -576,7 +576,7 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
     <div class="chapter-title">morpheus</div>
     <p class="chapter-desc">An AI-powered media intelligence platform I independently designed and built using AI coding agents — centralizing campaign performance, creative analytics, media planning, and inventory recommendations into a single application. Replaced fragmented spreadsheets, manual reporting, and disconnected workflows with real-time intelligence and AI-powered decision support. Became the company's #1 internal tool in four months, then was productized into CIP, DealMaker's most-used external product.</p>
     <div class="chapter-meta">
-      <a href="https://morpheus-demo-kappa.vercel.app" target="_blank" rel="noopener" class="demo-btn">
+      <a href="https://morpheus-demo-kappa.vercel.app" target="_blank" rel="noopener" class="demo-btn" onclick="return openDemo(event)">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
         View live demo
       </a>
@@ -1435,6 +1435,45 @@ document.addEventListener('DOMContentLoaded', () => {
 
 </nav>
 <footer style="padding:20px 80px;border-top:1px solid var(--rule);background:var(--bg);"><p style="font-size:12px;color:var(--dim);margin:0;">This portfolio contains redacted versions of real work. Client names and financial figures have been anonymized or scaled where noted.</p></footer>
+
+<!-- Mobile gate for Morpheus demo -->
+<div id="mobile-gate" style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,0.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:24px;">
+  <div style="background:#fff;border-radius:16px;padding:32px 28px;max-width:340px;width:100%;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,0.25);">
+    <div style="width:48px;height:48px;background:#EEF2FF;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B5BDB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+    </div>
+    <p style="font-size:18px;font-weight:700;color:#111;margin:0 0 10px;line-height:1.3;">Built for desktop</p>
+    <p style="font-size:14px;color:#666;line-height:1.6;margin:0 0 24px;">Morpheus is a data-dense analytics platform. It's not optimized for mobile — open it on a laptop or desktop for the full experience.</p>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <button onclick="closeMobileGate()" style="padding:12px;background:#111;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">Got it, go back</button>
+      <button onclick="proceedToDemo()" style="padding:12px;background:transparent;color:#888;border:1px solid #ddd;border-radius:8px;font-size:13px;cursor:pointer;">Open anyway</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var _demoUrl='https://morpheus-demo-kappa.vercel.app';
+function openDemo(e){
+  var mobile=window.innerWidth<1024||/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+  if(mobile){
+    e.preventDefault();
+    var g=document.getElementById('mobile-gate');
+    g.style.display='flex';
+    return false;
+  }
+  return true;
+}
+function closeMobileGate(){
+  document.getElementById('mobile-gate').style.display='none';
+}
+function proceedToDemo(){
+  document.getElementById('mobile-gate').style.display='none';
+  window.open(_demoUrl,'_blank','noopener');
+}
+document.getElementById('mobile-gate').addEventListener('click',function(e){
+  if(e.target===this)closeMobileGate();
+});
+</script>
 
 </body>
 </html>
