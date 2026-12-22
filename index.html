@@ -1,1486 +1,651 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ivan Huang — Media, AI &amp; Technology Transformation Leader</title>
-<meta name="description" content="Media, AI &amp; Technology Transformation Leader — building and leading media organizations, developing AI-powered technology, and transforming how teams operate at scale.">
-<meta property="og:title" content="Ivan Huang — Media, AI &amp; Technology Transformation Leader">
-<meta property="og:description" content="VP Performance Media · Platform Builder · AI-Native Operator. Work portfolio including Morpheus, the platform that became DealMaker's #1 internal tool.">
-<meta property="og:image" content="https://ivanthuang89.github.io/og-portfolio-v2.jpg">
-<meta property="og:url" content="https://ivanthuang89.github.io/">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ivanthuang89.github.io/og-portfolio-v2.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%230066FF'/><text x='50' y='70' font-family='Inter,system-ui,sans-serif' font-size='58' font-weight='800' text-anchor='middle' fill='white'>I</text></svg>">
-<style>
-/* ── TOKENS ── */
-:root{
-  --white:#ffffff;
-  --black:#0A0A0A;
-  --ink:#1A1A1A;
-  --mid:#5A5A5A;
-  --dim:#8A8A8A;
-  --rule:#E8E8E8;
-  --bg:#F8F8F7;
-  --surface:#FFFFFF;
-  --blue:#0057FF;
-  --blue-light:#EEF3FF;
-  --blue-mid:#CCdaff;
-  --red:#D94F3D;
-  --teal:#00C896;
-  color-scheme:light;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
-body{min-height:100vh;overflow-x:hidden;}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
-
-/* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;-webkit-transform:translateZ(0);transform:translateZ(0);will-change:transform;padding:0 48px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--rule);}
-.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
-.nav-monogram{width:28px;height:28px;border-radius:6px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;letter-spacing:-.03em;}
-.nav-name{font-weight:600;font-size:14px;color:var(--ink);letter-spacing:-.02em;}
-.nav-links{display:flex;gap:2px;}
-.nav-link{font-size:13px;color:var(--mid);text-decoration:none;padding:6px 12px;border-radius:6px;transition:color .15s,background .15s;cursor:pointer;border:none;background:none;font-family:inherit;}
-.nav-link:hover{color:var(--ink);background:var(--rule);}
-.nav-link.active{color:var(--blue);font-weight:600;background:var(--blue-light);}
-.nav-link-resume{color:var(--blue)!important;font-weight:600!important;border:1px solid var(--blue-mid);border-radius:6px;}
-.nav-link-resume:hover{background:var(--blue)!important;color:#fff!important;border-color:var(--blue);}
-.nav-link-resume.active{background:var(--blue-light)!important;color:var(--blue)!important;}
-.nav-cta{font-size:13px;font-weight:600;text-decoration:none;padding:7px 16px;border-radius:6px;background:var(--blue);color:#fff;transition:background .15s;}
-.nav-cta:hover{background:#0047DD;}
-
-/* ── PAGES ── */
-.page{padding-top:56px;}
-/* one-pager: all sections always visible */
-.chapter{padding-top:56px;}
-/* chapter header band */
-.chapter-header{padding:80px 80px 60px;background:var(--surface);border-bottom:1px solid var(--rule);position:relative;}
-.chapter-header::after{content:'';position:absolute;bottom:-1px;left:80px;width:48px;height:3px;background:var(--blue);border-radius:2px;}
-.chapter-tag{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:16px;}
-.chapter-title{font-size:clamp(48px,6vw,80px);font-weight:800;letter-spacing:-.05em;line-height:.92;color:var(--ink);margin-bottom:20px;display:block;}
-.chapter-desc{font-size:16px;color:var(--mid);max-width:60ch;line-height:1.75;}
-.chapter-desc strong{color:var(--ink);}
-.chapter-meta{display:flex;align-items:center;gap:14px;margin-top:28px;flex-wrap:wrap;}
-.demo-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:var(--blue);color:#fff;font-size:15px;font-weight:600;text-decoration:none;border-radius:8px;letter-spacing:-.01em;transition:background .15s,transform .1s;}
-.demo-btn:hover{background:#0047DD;transform:translateY(-1px);}
-.demo-btn svg{flex-shrink:0;}
-.demo-note{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mid);padding:10px 16px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);}
-.demo-note svg{color:var(--dim);flex-shrink:0;}
-/* alternating section backgrounds */
-.chapter{background:var(--surface);}
-.chapter:nth-child(even){background:var(--bg);}
-.chapter-desc{font-size:15px;line-height:1.65;color:var(--mid);max-width:680px;margin:16px 0 24px;}
-.chapter:nth-child(even) .chapter-header{background:var(--bg);}
-.chapter:nth-child(even) .section{background:transparent;}
-.chapter:nth-child(even) .section[style*="background:#F7F9FF"]{background:#EEF3FF!important;}
-
-/* ── HERO — Swiss/minimal ── */
-.hero{display:grid;grid-template-columns:1fr 420px;gap:0;align-items:stretch;background:var(--surface);border-bottom:1px solid var(--rule);}
-.hero-col-left{display:flex;flex-direction:column;justify-content:space-between;padding:48px 56px 48px 80px;border-right:1px solid var(--rule);}
-.hero-left-top{}
-.hero-eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:36px;}
-.hero-identity{display:flex;align-items:center;gap:14px;margin-bottom:28px;}
-.byline-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1.5px solid var(--rule);flex-shrink:0;}
-.byline-name{font-size:13px;font-weight:600;color:var(--ink);letter-spacing:-.01em;}
-.byline-role{font-size:11px;color:var(--dim);margin-top:1px;}
-h1{font-size:clamp(32px,3.6vw,52px);font-weight:300;line-height:1.02;letter-spacing:-.03em;color:var(--ink);margin-bottom:0;}
-h1 strong{font-weight:800;}
-h1 em{font-style:normal;color:var(--blue);font-weight:300;}
-.hero-sub{font-size:14px;color:var(--mid);line-height:1.75;max-width:44ch;margin-top:24px;}
-.hero-actions{display:none;}
-.btn-primary{font-size:13px;font-weight:600;text-decoration:none;padding:9px 22px;border-radius:5px;background:var(--ink);color:#fff;border:none;cursor:pointer;transition:background .15s;font-family:inherit;letter-spacing:-.01em;}
-.btn-primary:hover{background:#333;}
-.btn-ghost{font-size:13px;font-weight:500;padding:9px 22px;border-radius:5px;border:1px solid var(--rule);color:var(--mid);background:none;cursor:pointer;transition:all .15s;font-family:inherit;}
-.btn-ghost:hover{border-color:var(--ink);color:var(--ink);}
-.hero-col-right{display:flex;flex-direction:column;gap:0;padding:36px 24px;background:var(--bg);min-width:0;overflow:hidden;}
-.cl-eyebrow{font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;}
-.cl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
-.cl-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);cursor:default;transition:border-color .15s;}
-.cl-item:hover{border-color:var(--blue);}
-.cl-wrap{height:36px;display:flex;align-items:center;justify-content:center;}
-.cl-icon{width:32px;height:32px;object-fit:contain;filter:grayscale(1) opacity(.55);transition:filter .2s;}
-.cl-text{height:20px;width:auto;max-width:80px;object-fit:contain;filter:grayscale(1) opacity(.55);transition:filter .2s;}
-.cl-item:hover .cl-icon,.cl-item:hover .cl-text{filter:grayscale(0) opacity(1);}
-.cl-name{font-size:10px;font-weight:500;color:var(--dim);text-align:center;}
-
-/* ── STAT RAIL ── */
-.stat-rail{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--surface);}
-.sr-stat{padding:28px 24px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;}
-.sr-stat:last-child{border-right:none;}
-.sr-n{font-size:clamp(32px,3.5vw,48px);font-weight:800;letter-spacing:-.05em;color:var(--blue);line-height:1;}
-.sr-l{font-size:13px;color:var(--mid);line-height:1.3;max-width:14ch;text-align:center;}
-
-/* ── WORK GRID ── */
-.work-section{padding:64px 80px;background:var(--surface);border-top:1px solid var(--rule);}
-.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;background:transparent;border:none;border-radius:0;box-shadow:none;}
-.wcard{background:var(--surface);cursor:pointer;display:flex;flex-direction:column;transition:background .15s,box-shadow .15s;position:relative;overflow:hidden;border:1.5px solid var(--rule);border-radius:12px;}
-.wcard:hover{background:#FAFBFF;box-shadow:0 4px 20px rgba(0,87,255,.08);border-color:#C0CCFF;}
-.wcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue);opacity:0;transition:opacity .2s;}
-.wcard:hover::before{opacity:1;}
-.wcard-head{padding:20px 24px 16px;border-bottom:1px solid var(--rule);background:var(--ink);border-radius:10px 10px 0 0;}
-.wcard-tag{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:6px;}
-.wcard-title{font-size:20px;font-weight:700;letter-spacing:-.03em;color:#fff;line-height:1.15;}
-.wcard-body{padding:20px 24px 20px;flex:1;display:flex;flex-direction:column;}
-.wcard-body p{font-size:14px;color:var(--mid);line-height:1.68;flex:1;}
-.wcard-foot{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);}
-.wcard-metric{display:flex;align-items:baseline;gap:6px;min-width:0;overflow:hidden;}
-.wcard-metric strong{font-size:20px;font-weight:800;letter-spacing:-.03em;color:var(--blue);line-height:1;white-space:nowrap;}
-.wcard-metric span{font-size:13px;color:var(--mid);line-height:1.2;white-space:nowrap;}
-.wcard-arrow{width:30px;height:30px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s;}
-.wcard:hover .wcard-arrow{background:var(--blue);}
-.wcard-arrow svg{width:14px;height:14px;stroke:var(--blue);transition:stroke .15s;}
-.wcard:hover .wcard-arrow svg{stroke:#fff;}
-.career-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;}
-.cpill{display:flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid var(--rule);border-radius:20px;font-size:12px;color:var(--mid);background:var(--surface);}
-.cpill img{width:14px;height:14px;object-fit:contain;border-radius:2px;}
-
-/* ── PAGE SHELL ── */
-.page-header{padding:60px 80px 48px;border-bottom:1px solid var(--rule);background:var(--surface);}
-.page-header::after{content:'';position:absolute;bottom:-1px;left:80px;width:56px;height:3px;background:var(--blue);border-radius:2px;}
-.page-header{position:relative;}
-.page-header-back{display:none;}
-
-
-.page-header h2{font-size:clamp(32px,4.5vw,64px);font-weight:800;letter-spacing:-.05em;line-height:1;margin-bottom:14px;color:var(--ink);}
-.page-header p{font-size:16px;color:var(--mid);max-width:60ch;line-height:1.75;}
-.page-header p strong{color:var(--ink);font-weight:600;}
-
-/* ── SECTION SHELL ── */
-.section{padding:64px 80px;border-bottom:1px solid var(--rule);background:var(--surface);}
-.section-h{font-size:clamp(24px,2.8vw,40px);font-weight:800;letter-spacing:-.04em;margin-bottom:10px;color:var(--ink);}
-.section-h::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:10px;vertical-align:middle;position:relative;top:-2px;}
-.section-sub{font-size:15px;color:var(--mid);max-width:52ch;line-height:1.7;margin-bottom:40px;}
-
-/* ── VIDEO ── */
-.video-outer{padding:0 80px;border-bottom:1px solid var(--rule);background:var(--surface);}
-.video-wrap{position:relative;width:100%;max-width:900px;margin:0 auto;aspect-ratio:16/9;background:#000;overflow:hidden;border-radius:8px;}
-.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none;}
-.video-caption{padding:12px 80px;font-size:13px;color:var(--dim);border-bottom:1px solid var(--rule);}
-
-/* ── EVIDENCE GRID ── */
-.ev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border-radius:10px;overflow:hidden;border:1px solid var(--rule);margin-bottom:40px;}
-.ev-cell{background:var(--surface);padding:36px 32px;transition:background .2s;}
-.ev-cell:hover{background:var(--blue-light);}
-.ev-n{font-size:clamp(40px,4.5vw,58px);font-weight:800;letter-spacing:-.05em;line-height:1;margin-bottom:10px;color:var(--ink);}
-.ev-n span{color:var(--blue);}
-.ev-l{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px;}
-.ev-s{font-size:13px;color:var(--mid);line-height:1.6;}
-
-/* ── CHART ── */
-.chart-outer{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:24px;position:relative;}
-#chart-canvas{width:100%;display:block;cursor:crosshair;}
-#chart-tooltip{position:absolute;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:12px 14px;font-size:12px;line-height:1.9;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;min-width:160px;box-shadow:0 4px 16px rgba(0,0,0,.08);}
-.chart-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
-.chart-title-text{font-size:14px;font-weight:600;color:var(--ink);}
-.chart-sub{font-size:12px;color:var(--dim);}
-.legend{display:flex;gap:16px;flex-wrap:wrap;}
-.leg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mid);}
-.leg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
-
-/* ── BUILD ── */
-.build-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
-.bar-section-label{font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.07em;text-transform:uppercase;margin-bottom:14px;}
-.bars{display:flex;flex-direction:column;}
-.bar-row{display:grid;grid-template-columns:140px 1fr 56px;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--rule);}
-.bar-row:last-child{border-bottom:1px solid var(--rule);}
-.bar-label{font-size:13px;color:var(--mid);}
-.bar-track{background:var(--rule);border-radius:3px;height:6px;overflow:hidden;}
-.bar-fill{height:100%;border-radius:3px;background:var(--blue);width:0%;transition:width .9s cubic-bezier(.16,1,.3,1);}
-.bar-val{font-size:12px;color:var(--dim);text-align:right;}
-.loop-label{font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.07em;text-transform:uppercase;margin-bottom:12px;}
-.loop-steps{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:10px;overflow:hidden;}
-.loop-step{display:flex;align-items:flex-start;gap:14px;padding:18px 20px;border-bottom:1px solid var(--rule);transition:background .15s;}
-.loop-step:last-child{border-bottom:none;}
-.loop-step:hover{background:var(--blue-light);}
-.loop-num{width:26px;height:26px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;}
-.loop-text h4{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px;}
-.loop-text p{font-size:13px;color:var(--mid);line-height:1.6;}
-.build-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border-radius:10px;overflow:hidden;border:1px solid var(--rule);margin-top:20px;}
-.bs-cell{background:var(--surface);padding:24px 28px;}
-.bs-n{font-size:clamp(28px,2.8vw,38px);font-weight:800;color:var(--blue);letter-spacing:-.045em;line-height:1;margin-bottom:4px;}
-.bs-l{font-size:13px;color:var(--mid);}
-.stack{margin-top:40px;padding-top:36px;border-top:1px solid var(--rule);}
-.stack-label{font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.07em;text-transform:uppercase;margin-bottom:12px;}
-.stack-tags{display:flex;flex-wrap:wrap;gap:7px;}
-.tag{padding:5px 12px;background:var(--blue-light);border:1px solid var(--blue-mid);border-radius:5px;font-size:12px;color:var(--blue);font-weight:500;transition:all .15s;}
-.tag:hover{background:var(--blue);color:#fff;}
-
-/* ── QUOTE ── */
-.quote-section{padding:72px 80px;border-bottom:1px solid var(--rule);background:var(--surface);display:flex;justify-content:center;}
-blockquote{max-width:600px;text-align:center;}
-blockquote p{font-size:clamp(22px,2.8vw,36px);font-weight:400;font-style:italic;line-height:1.35;letter-spacing:-.025em;color:var(--ink);margin-bottom:20px;}
-blockquote cite{font-size:13px;font-style:normal;color:var(--dim);}
-
-/* ── MODELS ── */
-.cs-label{font-size:11px;font-weight:600;color:var(--blue);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;}
-.cs-h{font-size:26px;font-weight:700;letter-spacing:-.03em;margin-bottom:10px;color:var(--ink);}
-.cs-p{font-size:15px;color:var(--mid);line-height:1.7;margin-bottom:32px;max-width:68ch;}
-.cs-layout{display:grid;grid-template-columns:360px 1fr;gap:48px;align-items:start;}
-.sc-row{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}
-.sc-label{font-size:12px;font-weight:500;color:var(--dim);letter-spacing:.04em;text-transform:uppercase;}
-.sc-input-wrap{position:relative;display:flex;align-items:center;}
-.sc-prefix{position:absolute;left:11px;font-size:14px;color:var(--mid);pointer-events:none;}
-.sc-suffix{position:absolute;right:11px;font-size:14px;color:var(--mid);pointer-events:none;}
-.sc-input{background:var(--surface);border:1.5px solid var(--rule);border-radius:6px;padding:9px 12px;font-size:14px;color:var(--ink);font-family:inherit;width:100%;outline:none;transition:border-color .15s;}
-.sc-input:focus{border-color:var(--blue);}
-.sc-dollar{padding-left:26px!important;}
-.sc-tabs-row{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:18px;}
-.sc-tab2{background:var(--surface);border:1.5px solid var(--rule);border-radius:8px;padding:11px 10px;cursor:pointer;transition:all .15s;text-align:left;display:flex;flex-direction:column;gap:3px;font-family:inherit;}
-.sc-tab2:hover{border-color:var(--blue);}
-.sc-tab2.active{border-color:var(--blue);background:var(--blue-light);}
-.sc-tab2{font-size:13px;font-weight:600;color:var(--ink);}
-.sc-tab2 span{font-size:11px;color:var(--dim);}
-.sc-tab2.active span{color:var(--blue);}
-.sc-results2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;}
-.sc-result{background:var(--blue-light);border-radius:8px;padding:14px 16px;}
-.sc-result-n{font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:3px;}
-.sc-result-n.positive{color:var(--blue);}
-.sc-result-n.negative{color:var(--red);}
-.sc-result-l{font-size:12px;color:var(--mid);}
-.sc-formula{font-size:12px;color:var(--dim);line-height:1.6;padding:12px 14px;background:var(--bg);border-radius:6px;border:1px solid var(--rule);}
-.fc-tabs-col{display:flex;flex-direction:column;gap:7px;}
-.fc-tab2{background:var(--surface);border:1.5px solid var(--rule);border-radius:8px;padding:12px 16px;cursor:pointer;text-align:left;font-size:14px;font-weight:500;color:var(--mid);transition:all .15s;font-family:inherit;}
-.fc-tab2:hover{border-color:var(--blue);color:var(--ink);}
-.fc-tab2.active{border-color:var(--blue);background:var(--blue-light);color:var(--blue);font-weight:600;}
-.cs-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border-radius:10px;overflow:hidden;border:1px solid var(--rule);}
-.cs-stat{background:var(--surface);padding:18px 20px;}
-.cs-stat-n{font-size:28px;font-weight:800;color:var(--blue);letter-spacing:-.04em;line-height:1;margin-bottom:4px;}
-.cs-stat-l{font-size:12px;color:var(--mid);}
-.cs-bar-label{font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.07em;text-transform:uppercase;margin-bottom:12px;}
-.cs-bars{display:flex;flex-direction:column;}
-.cs-bar-row{display:grid;grid-template-columns:170px 1fr 100px;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--rule);}
-.cs-bar-row:last-child{border-bottom:1px solid var(--rule);}
-.cs-bar-name{font-size:13px;color:var(--mid);}
-.cs-bar-track{background:var(--rule);border-radius:3px;height:7px;overflow:hidden;}
-.cs-bar-fill{height:100%;border-radius:3px;}
-.cs-bar-tag{font-size:11px;font-weight:500;text-align:right;}
-.cs-tag-primary{color:var(--blue);}
-.cs-tag-acct{color:var(--blue);}
-.cs-tag-en{color:#D97706;}
-.cs-note{font-size:12px;color:var(--dim);line-height:1.6;padding:12px 16px;background:var(--bg);border-radius:7px;border-left:2px solid var(--rule);}
-.redact-note{font-size:12px;color:var(--dim);line-height:1.6;padding:12px 16px;background:var(--bg);border-radius:7px;border:1px solid var(--rule);margin-top:12px;}
-
-/* ── RESUME ── */
-.resume-wrap{max-width:820px;margin:0 auto;padding:60px 80px;}
-.resume-name{font-size:clamp(40px,6vw,64px);font-weight:800;letter-spacing:-.05em;margin-bottom:8px;}
-.resume-title-line{font-size:16px;color:var(--mid);margin-bottom:16px;}
-.resume-contact{font-size:13px;color:var(--mid);margin-bottom:48px;display:flex;gap:20px;flex-wrap:wrap;}
-.resume-contact a{color:var(--mid);text-decoration:none;}
-.resume-contact a:hover{color:var(--blue);}
-.resume-section-head{font-size:11px;font-weight:700;color:var(--blue);letter-spacing:.1em;text-transform:uppercase;padding-bottom:10px;border-bottom:2px solid var(--blue);margin-bottom:28px;margin-top:48px;}
-.resume-role{margin-bottom:0;padding:28px 0;border-bottom:1px solid var(--rule);}.resume-role:last-child{border-bottom:none;}.resume-role:nth-child(even){background:#F9F9F8;margin-left:-80px;margin-right:-80px;padding-left:80px;padding-right:80px;}
-.resume-role-header{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
-.resume-role-logo{width:28px;height:28px;object-fit:contain;border-radius:5px;border:1px solid var(--rule);flex-shrink:0;}
-.resume-role-header-text{flex:1;}
-.resume-company{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.02em;}
-.resume-title{font-size:13px;color:var(--mid);margin-top:1px;}
-.resume-dates{font-size:13px;color:var(--dim);white-space:nowrap;}
-.resume-bullets{margin-left:0;list-style:disc;padding-left:18px;display:flex;flex-direction:column;gap:7px;}
-.resume-bullets li{font-size:14px;color:var(--mid);line-height:1.65;padding-left:4px;}
-.resume-bullets li::marker{color:var(--blue);}
-.resume-bullets li strong{color:var(--ink);font-weight:600;}
-.resume-print{font-size:13px;font-weight:600;padding:8px 18px;border-radius:6px;background:var(--blue);color:#fff;cursor:pointer;border:none;transition:background .15s;font-family:inherit;}
-.resume-print:hover{background:#0047DD;}
-.resume-actions{display:flex;gap:10px;align-items:center;margin-bottom:40px;}
-.ref-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
-.ref-card{display:flex;flex-direction:row;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--rule);border-radius:10px;text-decoration:none;transition:border-color .15s;background:var(--surface);}
-.ref-card:hover{border-color:var(--blue);box-shadow:0 2px 12px rgba(0,87,255,.08);}
-.ref-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1.5px solid var(--rule);}
-.ref-card:hover{border-color:var(--blue);}
-.ref-name{font-size:14px;font-weight:600;color:var(--ink);line-height:1.2;}
-.ref-role{font-size:12px;color:var(--dim);margin-top:2px;line-height:1.3;}
-
-/* ── LOGO STRIPS ── */
-.logo-strip-label{font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;}
-.logo-strip{display:flex;flex-wrap:wrap;gap:24px;align-items:center;}
-.logo-item{display:flex;flex-direction:column;align-items:center;gap:5px;}
-.logo-img{width:28px;height:28px;object-fit:contain;filter:grayscale(1) opacity(.5);transition:filter .2s;}
-.logo-item:hover .logo-img{filter:grayscale(0) opacity(1);}
-.logo-name{font-size:11px;color:var(--dim);}
-.logo-partner .logo-img{filter:grayscale(1) opacity(.4);}
-.logo-partner:hover .logo-img{filter:grayscale(0) opacity(1);}
-
-/* ── CAREER LOGO STRIP (home card) ── */
-.career-logo-strip{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;}
-.career-logo-pill{display:flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid var(--rule);border-radius:20px;font-size:11px;color:var(--mid);}
-.career-logo-pill img{width:14px;height:14px;object-fit:contain;border-radius:2px;}
-
-/* ── FOOTER ── */
-footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:center;background:var(--surface);}
-.footer-left{}
-.footer-id h3{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.02em;}
-.footer-id p{font-size:13px;color:var(--dim);margin-top:2px;}
-.footer-actions{display:flex;align-items:center;gap:16px;}
-.footer-actions a{font-size:13px;color:var(--mid);text-decoration:none;transition:color .15s;}
-.footer-actions a:hover{color:var(--ink);}
-.footer-actions .cta{font-size:13px;font-weight:600;padding:8px 18px;border-radius:6px;background:var(--blue);color:#fff;transition:background .15s;}
-.footer-actions .cta:hover{background:#0047DD;}
-.footer-note{width:100%;font-size:12px;color:var(--dim);border-top:1px solid var(--rule);padding-top:16px;margin-top:8px;}
-
-/* ── CHANNEL BARS ── */
-.channel-bars{}
-.ch-row{display:grid;grid-template-columns:120px 1fr 52px;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--rule);}
-.ch-name{font-size:13px;color:var(--mid);}
-.ch-label{font-size:13px;color:var(--mid);}
-.ch-track{background:var(--rule);border-radius:3px;height:6px;overflow:hidden;}
-.ch-fill{height:100%;border-radius:3px;background:var(--blue);}
-.ch-pct{font-size:12px;color:var(--dim);text-align:right;}
-.ch-val{font-size:12px;color:var(--dim);text-align:right;}
-.ch-fill-blue{height:100%;border-radius:3px;background:var(--blue);}
-.ch-fill-gold{height:100%;border-radius:3px;background:#D97706;}
-.forecast-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border-radius:10px;overflow:hidden;border:1px solid var(--rule);margin-top:16px;}
-.fs-cell{background:var(--surface);padding:16px 20px;}
-.fs-n{font-size:clamp(20px,2.5vw,28px);font-weight:800;color:var(--blue);letter-spacing:-.04em;line-height:1;margin-bottom:4px;}
-.fs-l{font-size:12px;color:var(--mid);}
-
-/* ── MOBILE NAV ── */
-.mobile-nav{display:none;}
-
-/* ── RESPONSIVE ── */
-@media(max-width:960px){
-  /* ── NAV ── */
-  nav{padding:0 16px;}
-  .nav-links{display:none;}
-  .nav-icons{gap:2px;}
-  .nav-icon{width:32px;height:32px;}
-
-  /* ── MOBILE NAV ── */
-  .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:300;
-    background:rgba(255,255,255,.96);backdrop-filter:blur(16px);
-    border-top:1px solid var(--rule);
-    padding:8px 0 max(8px,env(safe-area-inset-bottom));
-    -webkit-transform:translateZ(0);transform:translateZ(0);will-change:transform;}
-  .mobile-nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
-    padding:6px 4px;cursor:pointer;border:none;background:none;
-    font-family:inherit;font-size:10px;color:var(--dim);transition:color .15s;}
-  .mobile-nav-btn.active{color:var(--blue);}
-  .mobile-nav-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;}
-  #mnav-resume{color:var(--blue);font-weight:600;}
-  .page{padding-bottom:72px;}
-
-  /* ── TYPOGRAPHY ── */
-  h1{font-size:clamp(24px,7vw,38px);line-height:1.2;}
-  h2{font-size:clamp(22px,6vw,32px);}
-  .page-header h2{font-size:clamp(24px,7vw,40px);}
-
-  /* ── HERO ── */
-  .hero{grid-template-columns:1fr;min-height:auto;}
-  .hero-col-left{padding:36px 16px 28px;border-right:none;border-bottom:1px solid var(--rule);}
-  .hero-col-right{order:1;padding:28px 16px;}
-  .hero-sub{font-size:13px;}
-  h1{font-size:clamp(28px,7vw,38px);}
-  .eg-grid-brands,.eg-grid-companies{grid-template-columns:repeat(5,1fr);gap:5px;}
-  .eg-item{padding:6px;}
-  .eg-img,.eg-icon{width:22px;height:22px;}
-
-  /* ── HOME WORK CARDS ── */
-  .work-section{padding:32px 16px;}
-  .work-grid{grid-template-columns:1fr;gap:10px;}
-  .wcard-metric strong{font-size:18px;}
-  .wcard-body p{font-size:13px;}
-
-  /* ── PAGE HEADER ── */
-  .page-header,.chapter-header{padding:28px 20px 24px;}
-
-  /* ── MORPHEUS ── */
-  .video-outer{padding:0 16px;}
-  .video-caption{padding:8px 16px;}
-  #chart-canvas{height:200px!important;}
-  .ev-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
-  .ev-cell{padding:16px 12px;}
-  .ev-n{font-size:clamp(28px,8vw,40px);}
-  .build-grid{grid-template-columns:1fr;}
-  .quote-section{padding:40px 16px;}
-
-  /* ── MODELS PAGE ── */
-  .section{padding:32px 16px;}
-  .cs-label{font-size:10px;}
-  .cs-h{font-size:clamp(20px,6vw,28px);}
-  .cs-p{font-size:14px;}
-
-  /* cs-layout: always single column, left then right */
-  .cs-layout{grid-template-columns:1fr!important;gap:20px;}
-  .cs-left,.cs-right{width:100%;}
-
-  /* Scenario tabs: 2-col then scroll */
-  .sc-tabs-row{grid-template-columns:repeat(2,1fr);gap:6px;}
-  .sc-tab{font-size:12px;padding:8px 10px;}
-
-  /* Scenario inputs */
-  .sc-row{margin-bottom:12px;}
-  .sc-label{font-size:12px;}
-  .sc-input{font-size:14px;padding:8px 10px;}
-
-  /* Bar charts inside cs-right */
-  .cs-right table{font-size:12px;}
-  .cs-right .bar-label{font-size:11px;}
-
-  /* Fee planner tabs */
-  .sc-tabs-row.sc-tabs-4{grid-template-columns:repeat(2,1fr);}
-
-  /* 2-col stat grids inside models */
-  [class*="stat-2col"]{grid-template-columns:1fr 1fr!important;}
-
-  /* Any inline grid with 1fr 40px 1fr (gap/connector columns) */
-  [style*="grid-template-columns:1fr 40px 1fr"]{grid-template-columns:1fr!important;}
-  [style*="grid-template-columns:1fr 40px 1fr"] > [style*="padding-top"]{display:none!important;}
-
-  /* ── AI WORKFLOWS ── */
-  .ev-grid.ev-grid-6{grid-template-columns:repeat(2,1fr);}
-
-  /* ── RESUME ── */
-  .resume-wrap{padding:28px 16px;}
-  .resume-name{font-size:clamp(32px,8vw,48px);}
-  .resume-contact{flex-direction:column;gap:4px;}
-  .resume-role{padding:20px 0;}
-  .resume-role:nth-child(even){margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;}
-  .resume-bullets li{font-size:13px;}
-  .ref-grid{grid-template-columns:1fr;}
-  .ref-card{padding:14px;}
-
-  /* ── FOOTER ── */
-  footer{padding:24px 16px;flex-direction:column;gap:16px;}
-  .footer-actions{flex-wrap:wrap;gap:12px;}
-
-  /* ── STAT RAIL ── */
-  .stat-rail{grid-template-columns:repeat(2,1fr);}
-  .sr-stat:nth-child(2){border-right:none;}
-  .sr-stat:nth-child(odd):last-child{grid-column:span 2;}
-  .sr-stat{padding:16px 12px;}
-  .sr-n{font-size:clamp(24px,7vw,36px);}
-}
-
-@media(min-width:961px){
-  .mobile-nav{display:none;}
-}
-
-@media print{
-  nav,.mobile-nav,footer,.resume-actions,.chapter:not(#resume){display:none!important;}
-  #page-resume{display:block!important;padding-top:0;}
-  .resume-wrap{padding:0;max-width:100%;}
-  body{background:#fff;color:#111;}
-}
-
-.fi{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
-.fi.on{opacity:1;transform:none;}
-
-/* ── ENTITY GRIDS (hero right col) ── */
-.hero-col-right{display:flex;flex-direction:column;gap:20px;}
-.eg-section{}
-.eg-label{font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;}
-.eg-grid{display:grid;gap:5px;}
-.eg-grid-brands{grid-template-columns:repeat(5,minmax(0,1fr));}
-.eg-grid-companies{grid-template-columns:repeat(5,minmax(0,1fr));}
-.eg-item{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:8px;padding:6px;background:var(--surface);transition:border-color .15s;text-decoration:none;min-width:0;overflow:hidden;}
-.eg-item:hover{border-color:var(--blue);}
-.eg-icon{width:28px;height:28px;object-fit:contain;filter:opacity(.8);transition:filter .2s;}
-.eg-text{height:16px;width:auto;max-width:52px;object-fit:contain;filter:opacity(.75);transition:filter .2s;}
-.eg-img{width:30px;height:30px;object-fit:contain;border-radius:4px;filter:opacity(.85);transition:filter .2s;}
-.eg-grid-brands .eg-img{filter:grayscale(1) opacity(.55);}
-.eg-item:hover .eg-icon,.eg-item:hover .eg-text,.eg-item:hover .eg-img{filter:grayscale(0) opacity(1);}
-
-
-.nav-icons{display:flex;align-items:center;gap:4px;}
-.nav-icon{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;color:var(--mid);transition:color .15s,background .15s;text-decoration:none;}
-.nav-icon:hover{color:var(--ink);background:var(--blue-light);}
-
-
-
-
-
-
-</style>
-</head>
-<body>
-
-<nav>
-  <div class="nav-links">
-    <a class="nav-link active" href="#home" id="nav-home">Home</a>
-    <a class="nav-link" href="#morpheus" id="nav-morpheus">morpheus</a>
-    <a class="nav-link" href="#aiworkflows" id="nav-aiworkflows">AI Workflows</a>
-    <a class="nav-link" href="#modeling" id="nav-models">Transformation</a>
-    <a class="nav-link nav-link-resume" href="#resume" id="nav-resume">Resume</a>
-  </div>
-  <div class="nav-icons">
-    <a class="nav-icon" href="https://www.linkedin.com/in/ivanthuang/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
-    <a class="nav-icon" href="mailto:ivan.t.huang@gmail.com" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
-    <a class="nav-icon" href="sms:16265920334" aria-label="Text me"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.6a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.59 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.4a16 16 0 0 0 5.69 5.69l.9-.9a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 17.5v-.58z"/></svg></a>
-  </div>
-</nav>
-
-<!-- ══════════════ HOME ══════════════ -->
-<section id="home" class="page chapter">
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-col-left">
-      <div class="hero-left-top">
-        <div class="hero-eyebrow">Portfolio — 2026</div>
-        <div class="hero-identity">
-        <img class="byline-avatar" src="data:image/jpeg;base64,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" alt="Ivan Huang">
-        <div>
-          <div class="byline-name">Ivan Huang</div>
-          <div class="byline-role">Head of Paid Media & Retention · Performance Marketing & AI</div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ivan Huang — Media, AI &amp; Technology Transformation Leader</title>
+    <meta
+      name="description"
+      content="I build and lead media organizations, develop AI-powered technology, and transform how teams operate at scale."
+    />
+    <link rel="canonical" href="https://ivanthuang89.github.io/" />
+    <meta property="og:title" content="Ivan Huang — Media, AI &amp; Technology Transformation Leader" />
+    <meta
+      property="og:description"
+      content="VP Performance Media · Platform Builder · AI-Native Operator. Work portfolio including Morpheus, the platform that became DealMaker's #1 internal tool."
+    />
+    <meta property="og:image" content="https://ivanthuang89.github.io/og-portfolio-v2.jpg" />
+    <meta property="og:url" content="https://ivanthuang89.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://ivanthuang89.github.io/og-portfolio-v2.jpg" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/assets/fonts/instrument-serif-italic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/site.css" />
+    <script defer src="/assets/site.js"></script>
+  </head>
+  <body class="home">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="Ivan Huang — home">
+          <span class="monogram">I</span>
+          Ivan Huang
+        </a>
+        <nav id="navigation" aria-label="Main">
+          <a href="/" aria-current="page">Home</a>
+          <a href="/morpheus/">morpheus</a>
+          <a href="/ai-workflows/">AI Workflows</a>
+          <a href="/transformation/">Transformation</a>
+          <a href="/resume/">Resume</a>
+        </nav>
+        <div class="contact-links">
+          <a
+            href="https://www.linkedin.com/in/ivanthuang/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
+            <svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+              />
+            </svg>
+          </a>
+          <a href="mailto:ivan.t.huang@gmail.com" aria-label="Email">
+            <svg
+              class="icon"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+            </svg>
+          </a>
+          <a href="sms:16265920334" aria-label="Text me">
+            <svg
+              class="icon"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"
+              />
+            </svg>
+          </a>
         </div>
-        </div>
-        <h1>Media, AI &amp;<br><strong>Technology</strong><br><em>Transformation Leader</em></h1>
-        <p class="hero-sub">I build and lead media organizations, develop AI-powered technology, and transform how teams operate at scale. My work spans executive leadership, product development, enterprise AI adoption and commercial strategy.</p>
+        <button
+          type="button"
+          id="menu"
+          aria-label="Open navigation"
+          aria-controls="navigation"
+          aria-expanded="false"
+        >
+          <svg
+            class="icon"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 5h16" />
+            <path d="M4 12h16" />
+            <path d="M4 19h16" /></svg
+          ><svg
+            class="icon"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
       </div>
-      <div class="hero-actions">
-        <a href="mailto:ivan.t.huang@gmail.com" class="btn-primary">Get in touch</a>
-        <button class="btn-ghost" onclick="scrollToId('resume')">View Resume</button>
-      </div>
-    </div>
-    <div class="hero-col-right">
-      <div class="eg-section">
-        <p class="eg-label">Brands managed</p>
-        <div class="eg-grid eg-grid-brands">
-<div class="eg-item"><img class="eg-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyLjAwNjkgMjRoLS4zNTcybDIuNDU5LTYuNzQ1M2gzLjM3OTZjLjU5MDcgMCAxLjIzNjQtLjQ1MzMgMS40NDI0LTEuMDE2NmwyLjY2NTItNy4zMDg1Yy40Mzk2LTEuMTk1Mi0uMjQ3My0yLjE3MDYtMS41MjUtMi4xNzA2aC00LjY5ODNsLTMuOTI5IDEwLjc5OC0yLjIyNTUgNi4xMjdDMy45MjkgMjIuNDM0IDAgMTcuNjgwNiAwIDEyLjAwNyAwIDYuNDk4IDMuNzA5MiAxLjg1NDYgOC43NjQ3LjQzOTZMNi40NzA1IDYuNzU5IDIuNjUxNCAxNy4yNTQ3aDIuNTQxNUw4LjQ0ODggOC4zMzloMS45MDk1bC0zLjI1NTggOC45MTU4SDkuNjQ0bDMuMDIyMy04LjMyNTFjLjQzOTYtMS4xOTUyLS4yNDczLTIuMTcwNi0xLjUyNS0yLjE3MDZoLTIuMTQzbDIuNDU5LTYuNzQ1M0MxMS42MzYgMCAxMS44MTQ1IDAgMTEuOTkzMSAwIDE4LjYyODUgMCAyNCA1LjM3MTUgMjQgMTIuMDA3Yy4wMTM3IDYuNjIxNi01LjM1NzggMTEuOTkzLTExLjk5MzEgMTEuOTkzek0xOS4yNzQyIDguMzI1aC0xLjkwOTZsLTIuNjc4OSA3LjMzNmgxLjkwOTZsMi42Nzg5LTcuMzM2eiIgZmlsbD0iIzExMSIvPjwvc3ZnPg==" alt="HP"></div>
-<div class="eg-item"><img class="eg-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTIzLjkwMiA2Ljg3Yy0uMzMtMy4yMTgtMi40Ny0zLjg5NS00LjM1NC00LjIwNC0uOTQ2LS4xNi0yLjYzLS4zLTMuNzE2LS4zNC0uOTQ2LS4wNi0zLjE2OC0uMDktMy44MzUtLjA5LS42NTcgMC0yLjg5LjAzLTMuODM1LjA5LTEuMDc2LjA0LTIuNzcuMTgtMy43MTYuMzRDMi41NjMgMi45ODUuNDIgMy42Ni4wOTIgNi44N2MtLjA4Ljg3Ny0uMSAyLjAyMy0uMDkgMy4yNDguMDMgMi4wMzEuMiAzLjQwNi4zIDQuMzYzLjA3LjY1Ny4zMzggMi42Mi42ODcgMy42MzYuNDc4IDEuMzk1LjkxNiAxLjgwMyAxLjQyNCAyLjIyMi45MzcuNzU3IDIuNDcxLjk5NiAyLjc5IDEuMDU2IDEuNzMzLjMxIDUuMjQuMzY4IDYuNzg0LjM2OCAxLjU0NCAwIDUuMDUtLjA1IDYuNzg0LS4zNjguMzI5LS4wNiAxLjg2My0uMjkgMi43OS0xLjA1Ni41MDgtLjQxOS45NDYtLjgyNyAxLjQyNC0yLjIyMi4zNS0xLjAxNi42MjgtMi45NzkuNjk4LTMuNjM2LjEtLjk1Ny4yNzktMi4zMzIuMjk5LTQuMzYzLjA0LTEuMjI1LjAxLTIuMzcxLS4wOC0zLjI0OG0tMS4xNzYgNS40Yy0uMTkgMi41Ny0uNDE4IDQuMTA0LS43NDcgNS4yMi0uMjkuOTc2LS42MzcgMS42MjMtMS4xNjUgMi4wOTItLjg2Ny43ODctMi4wNjMuOTU2LTIuNzYgMS4wNTYtMS41MTQuMjMtNC4wNTUuMy02LjA1Ny4zLTIuMDAyIDAtNC41NDMtLjA4LTYuMDU3LS4zLS42OTctLjEtMS44OTMtLjI2OS0yLjc2LTEuMDU2LS41MTgtLjQ2OS0uODc2LTEuMTI2LTEuMTU1LTIuMDkzLS4zMjktMS4xMDUtLjU1OC0yLjY1LS43NDctNS4yMi0uMTEtMS41NDMtLjA5LTQuMDU0LjA4LTUuNC4yNTgtMi4wMTEgMS4yNTUtMy4wMTggMy4zODctMy4zOTYuOTk2LS4xOCAyLjM0LS4zMSAzLjYwNi0uMzcgMS4wMTYtLjA3IDIuNy0uMSAzLjYzNi0uMDkuOTM2LS4wMSAyLjYyLjAzIDMuNjM2LjA5IDEuMjc1LjA2IDIuNjEuMTkgMy42MDYuMzcgMi4xNDIuMzc4IDMuMTM5IDEuMzk1IDMuMzg4IDMuMzk3LjE5OSAxLjM0NS4yMjkgMy44NTYuMTEgNS40bS01LjIwMi04LjM5Yy0uNTQ4IDIuNDYyLS43NjcgMy41ODgtMS4yMTYgNS4zNy0uNDI4IDEuNzE1LS43NjcgMy4yOTgtMS4zMzUgNC4wNjUtLjU4Ny43NzctMS4zNjUuOTQ3LTEuODkzIDEuMDA2LS4yNzkuMDMtLjQ3OC4wNC0xLjA2Ni4wNS0uNTk2IDAtLjc5Ni0uMDItMS4wNzUtLjA1LS41MjgtLjA2LTEuMzE1LS4yMjktMS44OTItMS4wMDYtLjU3OC0uNzY3LS45MDctMi4zNS0xLjMzNS00LjA2NC0uNDctMS43NzMtLjY3OC0yLjkxLTEuMjM2LTUuMzcgMCAwLS41NDguMDItLjc5Ny4wNC0uMzI5LjAyLS41ODguMDUtLjg2Ny4wOS4zNDMgNS4zNzIuNjkyIDExLjA3OSAxLjEyNiAxNi4xM2EyMS45ODMgMjEuOTgzIDAgMDAyLjM5LjE2OWMuMzMtMS4yNjYuNzQ4LTMuMDIgMS4yMDctMy43NjcuMzc4LS42MDguOTY2LS42NzcgMS4yOTUtLjcxNy41MTgtLjA3Ljk1Ni0uMDggMS4xNjUtLjA4LjItLjAxLjYzNyAwIDEuMTY1LjA4LjMzLjA1LjkxNy4xMSAxLjI5NS43MTcuNDcuNzQ3Ljg3NyAyLjUgMS4yMDYgMy43NjYgMCAwIC4zNTgtLjAxIDEuMTY1LS4wNS40MS0uMDE4LjgyLS4wNTggMS4yMjYtLjEyLjQ1OC01LjM5Ljc4NS0xMC43MjggMS4xMjYtMTYuMTI4LS4yOC0uMDQtLjUzOC0uMDctLjg2Ny0uMDktLjIzLS4wMi0uNzg3LS4wNC0uNzg3LS4wNHoiIGZpbGw9IiMxMTEiLz48L3N2Zz4=" alt="Honda"></div>
-<div class="eg-item"><img class="eg-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTIxLjIyMjcgMjAuOTI3Yy0yLjAzMTYgMi4yNDY0LTYuMDk0NiAyLjk2OTEtOS4yMzk1IDIuOTQ5Ni0zLjE0NSAwLTcuMjA4LS43MDMyLTkuMjM5Ni0yLjk0OTZDLjYzNCAxOC42NDE1LS4xNjY5IDE0LjU5OC4wMjg0IDEwLjg4NjZjLjIxNS0zLjk0NTggMS41NjI3LTYuODM2OSAzLjM5OS04LjQxOTFDNS40MTk3Ljc2ODEgOS4xMzExLjEwMzkgMTIuMDAyNi4xMjM1YzIuODcxNS0uMDE5NiA2LjU4MjkuNjQ0NiA4LjU3NTMgMi4zNDQgMS44MzYyIDEuNTgyMiAzLjE4NCA0LjQ3MzMgMy4zOTkgOC40MTkuMTc1NyAzLjY5Mi0uNjQ0NyA3LjczNTUtMi43NTQzIDEwLjA0MDV6TTExLjI5OTUgOS43NTM2aDEuMzY3M2wtLjAxOTUtOC42MzRjLS40MTAyLS4wMTk1LS40ODgzLS4wMTk1LS42NjQxLS4wMTk1LS4xNzU5IDAtLjI3MzUgMC0uNjY0Mi4wMTk2LS4wMTk1IDAtLjAxOTUgOC42MzQtLjAxOTUgOC42MzR6bS01LjI5MzcgMTIuMDcyYy4xMTcyLTIuMDMxNi41Mjc0LTYuNzAwMi43NjE4LTguNTc1NC4zNzEyLTIuMjg1NS43NDIzLTMuMDA4MiAxLjE3Mi00LjI3OC4zNTE3LTEuMDM1MiAyLjE2ODMtNS42ODQzIDMuMDQ3My03Ljg1MjUgMCAwLTIuMjY1OS4wMzktNC4xNjA3LjcwMzJDNS40NTg4IDIuMjkxNyA0LjExMSAzLjE5MDMgMy4xOTMgNC41MzhjLTIuMTQ4NyAzLjA4NjMtMS42OTk0IDguNDk3Mi0xLjU4MjIgOS45ODE4LjMzMiAzLjc4OTUgMS44NTU3IDYuMDk0NSA0LjM5NTEgNy4zMDU2em0xMS42ODEyLjExNzFjLS41ODYtMS41NjI3LTMuMzk4OS04LjI4MjMtNC45MjI1LTEwLjg5OThoLTEuNTgyMkM5LjYzOSAxMy42NjA0IDYuODQ1OCAyMC4zOCA2LjI1OTcgMjEuOTQyN2MxLjczODUuNzQyMyAzLjkyNjMuOTE4MSA1LjcwNC45Mzc3IDEuNzk3LS4wMTk2IDMuOTY1My0uMTc1OCA1LjcyMzMtLjkzNzd6bTMuMDY2OC0xNy40MDQ2Yy0uOTE4LTEuMzI4My0yLjI2NTktMi4yNDY0LTMuNjMzMi0yLjcxNTItMS44OTQ4LS42NjQyLTQuMTYwOC0uNzAzMi00LjE2MDgtLjcwMzIuODc5IDIuMTY4MiAyLjY5NTcgNi44MTczIDMuMDQ3MyA3Ljg1MjYuNDI5OCAxLjI2OTcuODAxIDEuOTcyOSAxLjE3MiA0LjI3NzkuMjM0NSAxLjg3NTIuNjQ0NyA2LjU0MzguNzYxOSA4LjU3NTMgMi41Mzk0LTEuMjMwNiA0LjA2My0zLjUxNiA0LjM5NS03LjMyNTEuMTE3My0xLjQ2NS41NjY2LTYuODc2LTEuNTgyMi05Ljk2MjN6IiBmaWxsPSIjMTExIi8+PC9zdmc+" alt="Acura"></div>
-<div class="eg-item"><img class="eg-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTIwLjU3NiAxNC45NTVsLS4wMS4wMjhjLTEuMjQ3IDMuNjQzLTQuNjg1IDYuMDg2LTguNTYxIDYuMDg2LTMuODc2IDAtNy4zMi0yLjQ0OC04LjU2Mi02LjA5bC0uMDEtLjAyOUguNzF2LjMyOWwxLjEzMy4xMzNjLjcuMDguODQ3LjM5IDEuMDM4Ljc4bC4wNDguMDk2YzEuNjM4IDMuNDk1IDUuMjA0IDUuNzUyIDkuMDggNS43NTIgMy44NzcgMCA3LjQ0My0yLjI1NyA5LjA4MS01Ljc0N2wuMDQ4LS4wOTVjLjE5LS4zOS4zMzgtLjcgMS4wMzgtLjc4MWwxLjEzNC0uMTM0di0uMzI4ek0zLjQ0MyA5LjAxMmMxLjI0Ny0zLjY0MyA0LjY4Ni02LjA5IDguNTYyLTYuMDkgMy44NzYgMCA3LjMxOSAyLjQ0NyA4LjU2MiA2LjA5bC4wMS4wMjhoMi43Mjh2LS4zMjhsLTEuMTM0LS4xMzNjLS43LS4wODEtLjg0Ny0uMzktMS4wMzgtLjc4MWwtLjA0Ny0uMDk2QzE5LjQ0OCA0LjIxNyAxNS44OCAxLjk2IDEyLjAwNSAxLjk2Yy0zLjg4MSAwLTcuNDQzIDIuMjU3LTkuMDgxIDUuNzUybC0uMDQ4LjA5NWMtLjE5LjM5LS4zMzguNy0xLjAzOC43ODFsLTEuMTMzLjEzM3YuMzI5aDIuNzI0em0xMy44NjIgMS41ODZsLTEuNzQzIDIuNzk1aC43NTJsLjMxLS41aDIuMDMzbC4zMS41aC43NDdsLTEuNzQzLTIuNzk1em0xLjAzMyAxLjc2NmgtMS4zOTVsLjctMS4xMjR6bTIuODEtMS4wNjZsMi4wNzEgMi4wOTVIMjR2LTIuNzk1aC0uNjE0djIuMDg1bC0yLjA2Mi0yLjA4NWgtLjc5NXYyLjc5NWguNjE5ek0wIDEzLjM5M2guNjE5di0yLjA5NWwyLjA3NiAyLjA5NWguNzgxdi0yLjc5NWgtLjYxOXYyLjA4NUwuNzk1IDEwLjU5OEgwem00Ljg0My0yLjc5NWguNjE5djIuNzk1aC0uNjJ6bTQuNDg2IDIuMjA0Yy0uMDIuMDA1LS4wOTYuMDA1LS4xMjQuMDA1SDYuNzQzdi41NzJoMi41Yy4wMTkgMCAuMTY3IDAgLjE5NS0uMDA1LjUxLS4wNDguNzQzLS40NzIuNzQzLS44NDMgMC0uMzgxLS4yNDMtLjc5LS43MDUtLjgzMy0uMDktLjAxLS4xNjYtLjAxLS4yLS4wMUg3LjY0M2EuODMuODMgMCAwIDEtLjE4MS0uMDE0Yy0uMTI5LS4wMzQtLjE3Ni0uMTQ4LS4xNzYtLjI0MyAwLS4wODYuMDQ3LS4yLjE4LS4yMzhhLjY4LjY4IDAgMCAxIC4xNzItLjAxNGgyLjM1N3YtLjU2Mkg3LjZjLS4xIDAtLjE3Ni4wMDQtLjIzOC4wMTRhLjc5Mi43OTIgMCAwIDAtLjY5NS44MDVjMCAuMzQzLjIxNC43NDMuNjg1LjgxLjA4Ni4wMDkuMjA1LjAwOS4yNTguMDA5SDkuMmMuMDI5IDAgLjEgMCAuMTE0LjAwNS4xODEuMDIzLjI0My4xNTcuMjQzLjI3NmEuMjYyLjI2MiAwIDAgMS0uMjI4LjI2NnptNC42NTcgMGMtLjAyLjAwNS0uMDk2LjAwNS0uMTI5LjAwNUgxMS40di41NzJoMi41Yy4wMTkgMCAuMTY3IDAgLjE5NS0uMDA1LjUxLS4wNDguNzQzLS40NzIuNzQzLS44NDMgMC0uMzgxLS4yNDMtLjc5LS43MDUtLjgzMy0uMDktLjAxLS4xNjYtLjAxLS4yLS4wMUgxMi4zYS44My44MyAwIDAgMS0uMTgxLS4wMTRjLS4xMjktLjAzNC0uMTc2LS4xNDgtLjE3Ni0uMjQzIDAtLjA4Ni4wNDctLjIuMTgtLjIzOGEuNjguNjggMCAwIDEgLjE3Mi0uMDE0aDIuMzU3di0uNTYyaC0yLjM5NWMtLjEgMC0uMTc2LjAwNC0uMjM4LjAxNGEuNzkyLjc5MiAwIDAgMC0uNjk1LjgwNWMwIC4zNDMuMjE0Ljc0My42ODYuODEuMDg1LjAwOS4yMDQuMDA5LjI1Ny4wMDloMS41OWMuMDI5IDAgLjEgMCAuMTE0LjAwNS4xODEuMDIzLjI0My4xNTcuMjQzLjI3NmEuMjY3LjI2NyAwIDAgMS0uMjI4LjI2NloiIGZpbGw9IiMxMTEiLz48L3N2Zz4=" alt="Nissan"></div>
-<div class="eg-item"><img class="eg-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEuOTUzIDExLjY0M2MwIDEuNTEgMS44MyAyLjY5IDQuNjAxIDMuMzQ0bDQuODQxLTUuNTIzSDEybC00LjE5IDguMDZDMy4yNSAxNi43NDQgMCAxNC43MSAwIDEyLjIzM2MwLTMuMTg0IDUuMzc2LTUuNzU3IDEyLTUuNzU3czEyIDIuNTczIDEyIDUuNzU3YzAgMi40NzctMy4yNSA0LjUxMS03LjgxIDUuMjkzTDEyIDkuNDY0aC42MDVsNC44NCA1LjUyM2MyLjc3Mi0uNjU0IDQuNjAxLTEuODM0IDQuNjAxLTMuMzQ0IDAtMi42NjQtNC40ODQtNC44OC0xMC4wNDctNC44OC01LjU2MiAwLTEwLjA0NiAyLjIxNi0xMC4wNDYgNC44OHoiIGZpbGw9IiMxMTEiLz48L3N2Zz4=" alt="Infiniti"></div>
-<div class="eg-item"><img class="eg-text" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgNDYiPjx0ZXh0IHg9IjgwIiB5PSIzOCIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzIiIGZvbnQtd2VpZ2h0PSI5MDAiIGZpbGw9IiMxMTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk1BVFRFTDwvdGV4dD48L3N2Zz4=" alt="Mattel"></div>
-<div class="eg-item"><img class="eg-text" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgNDQiPjx0ZXh0IHg9IjgwIiB5PSIzNCIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkRJUkVDVFY8L3RleHQ+PC9zdmc+" alt="DirecTV"></div>
-<div class="eg-item"><img class="eg-text" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDAgNDYiPjx0ZXh0IHg9IjcwIiB5PSIzOCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMzIiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxMTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnRoZW9yeTwvdGV4dD48L3N2Zz4=" alt="Theory"></div>
-<div class="eg-item"><img class="eg-text" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNzAgNDIiPjx0ZXh0IHg9Ijg1IiB5PSIzMiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxMTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkN1aXNpbmFydDwvdGV4dD48L3N2Zz4=" alt="Cuisinart"></div>
-<div class="eg-item"><img class="eg-text" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgNjAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIGZpbGw9IndoaXRlIiByeD0iNCIvPjxwb2x5Z29uIHBvaW50cz0iMzAsMjggNjAsOCA5MCwyOCA4NiwyOCA4Niw1MiAzNCw1MiAzNCwyOCIgZmlsbD0iIzJkMmQ0YSIvPjx0ZXh0IHg9IjYwIiB5PSI1OCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMyZDJkNGEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIxIj5QYWNhc288L3RleHQ+PC9zdmc+" alt="Pacaso"></div>
-
-
-
-
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="hero paper">
+        <div class="wrap">
+          <div class="enter">
+            <div class="identity">
+              <img class="round" src="/assets/images/ivan-huang.jpg" width="56" height="56" alt="Ivan Huang" />
+              <div>
+                <p>Ivan Huang</p>
+                <p>Head of Paid Media &amp; Retention · Performance Marketing &amp; AI</p>
+              </div>
+            </div>
+            <p class="eyebrow">PORTFOLIO — 2026</p>
+            <h1>
+              Media, AI &amp;
+              <strong>Technology</strong>
+              <em>Transformation Leader</em>
+            </h1>
+            <p class="lead">
+              I build and lead media organizations, develop AI-powered technology, and transform how teams operate
+              at scale. My work spans executive leadership, product development, enterprise AI adoption and
+              commercial strategy.
+            </p>
+            <div class="actions">
+              <a href="mailto:ivan.t.huang@gmail.com" class="button primary">
+                <svg
+                  class="icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                </svg>
+                Get in touch
+              </a>
+              <a href="/resume/" class="button">
+                View resume
+                <svg
+                  class="icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <dl class="stats proof">
+            <div>
+              <dt>annual paid media spend owned</dt>
+              <dd>$90M+</dd>
+            </div>
+            <div>
+              <dt>annual client revenue driven</dt>
+              <dd>$450M+</dd>
+            </div>
+            <div>
+              <dt>person media organization built and led</dt>
+              <dd>25</dd>
+            </div>
+            <div>
+              <dt>internal apps — morpheus, built solo</dt>
+              <dd>#1 of 15</dd>
+            </div>
+          </dl>
         </div>
-      </div>
-      <div class="eg-section">
-        <p class="eg-label">Companies</p>
-        <div class="eg-grid eg-grid-companies">
-<a class="eg-item" href="https://www.linkedin.com/company/4100/" target="_blank" rel="noopener" title="Starcom"><img class="eg-img" src="data:image/png;base64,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" alt="Starcom"></a>
-<a class="eg-item" href="https://www.linkedin.com/company/resolutionagency-us/" target="_blank" rel="noopener" title="Resolution"><img class="eg-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFoElEQVR42u2ZT4jd1RXHP+fc3583b2JiEtNQdZA2AyYuqi00pdVSFQQ3rS5cdaEVF7ZgoXTRLs26oItC0kVJodm1i/6hYIuFiiBCQcSFrbioWFtjgrZJJpmZ3+/97j2ni9/vzcxLk8ybee/FCeTCm/eb+3i8+73nfM/9nu+V5e/tcW6oIe3LIqkoyeZWLrRzvuFz796Hw3fQvGv7JkZjNZnIhoVzheeN/++EeTFAEBREUW7wccMDyMbnjm4gyqxHAE9j/d5YAAylio66/1+aTnuYtOwtNaASJwQgAsmJ8z3iMycI8wcwqtllnhuiJfHiR+jPv09ZRQgC7hNEwME0pzjyNaT/ORL1FcrF1BAglLD8LmgOVNPjgK1eQnoXcG/ayMwoAkgPVpfH5tv4JFYF7cg1MwAgkiEqiE+7Cl31R73duW2pAp14M7KJc1Z6IMUVdMAmW40ANT4hp7JJdl4kZ3DmbeT0P9CQ46Qx5VjAUoPeeZjwmcWJeJVtf/0OUsLrvyI/9VOy3VvIJAVbgubpHyGPPY95jUi43inkKIEs69PrKVrmkOKoehxRkRsUmgZSryGFEkcmKsoTcwBP7dZb7J4vW7BfhfhmuNrENeTTFXNTkFbXAYDM8OSexjlwrQ0W7ZbuI3JGpPsjNnEYslnvf20BV1vvWqUto8kTiYwMnwjCbAB0Krae30367s+w3fvA4lq9cQFPkWz/QqtuNezACDikrMDu/gqhvB1oUATvItEmT4PS7MAIrNE3IfUKXiyDN6Q2f9rP3BER/NPVQuMKNu2SXy5j8s2mfhpqtJUGaLZe70VArSOn7FwAQsCammYlkYXUGglDuRMhFZdQ8xHjb+cAEMGpaRbupfrGo+Rz87jZGgBJiaq/h/lCCWPK7OsKQESBVfpHv4UdfaKzX0aJVWIINQmbWRs6UQoZgDeIxzXVM+rxyOz65+mQWEACLlMXmbMA4NcQ+bKJXpYtVTZ3mT4AQVtLe0Qi++YR2mJEHcHJxj6hszEThShOwDubz9u0cbnivcTlMRobhjsukbQFhZpt6vkohGqFlRe/TdQ5XFods2ZEDfWNt6AcUB+WWe90z5DU6xJCunl3H166dF82aCJZXbflzH3CCAiEJrL7vb+j0kphsbYE+VDmpO552CZ3GSaxcyBkfcGyockfAqab987HFQfJp5hCFoSBFBCAZoAUGSIBTZGBGbbrFuZWlxiEEnLIqgFOSdgFgyaiori1asMtIaIYCqkmoMS8JKzUWC5oilieU0paj/S2AQzt9f4tVE/+BC/nsHdeIdx5hLB3geavvyF84VGiOtVffkHvoaeQuT5Lr/2O7O6jZCd/jDz+LNV/PsEPLjCY38euhS8Sz52mWjpN/skH6P6D5J9/kKVXT5Efuo949n3Cnr3kfzyOXjw/HXvdiwI98nWSxTav7zjCaoxUTaR/12EsNthjPyReuETzr3/D4z8gSGL5s4vML95P3HeWucUvEX/7Amnxy6T33qTYf5D6kWcJS/+leuNlet98jtpqyoefIlv6mOalE2OlRzh2H8euGQGHlJfUt92OfPQ+9Qd/IwwuUhCpz58lM5jLgFd+TbjjEMVtB4h/PoncukA4/FWqd1+nuPdB0vkPyf9wnObAXWTvvIbh2Ol/kq98TH7PAwxe/SVy7gzNW39CPKd84/eE2IDKVZ2OFALi39m8YpkolQkySGivDzZo+WCO5wXeRLKqIfZzEEGrAU0REFc0NtDrQ6woHAYeCEFwczS25lbq9Qkry5AFiAkjo8hBide0auqiGA8ALphK19NaWxbbejqsfW20LHWkD4gb4o6JorYu5oZfc9lgKVrXO7iDgOObEHgdwHgnsbQXfCOH0sgNhG04zQS1dfmsPlz86JkglxtFw2bCt3Z+z6Cl9G14iNuXfzdv6m8CmHD8D0TzZzjBbnvuAAAAAElFTkSuQmCC" alt="Resolution"></a>
-<a class="eg-item" href="https://www.linkedin.com/company/omnicommediagroup/" target="_blank" rel="noopener" title="Omnicom Media Group"><img class="eg-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgNjAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHJ4PSI0IiBmaWxsPSIjMjMzNjY3Ii8+PHRleHQgeD0iNjAiIHk9IjI0IiBmb250LWZhbWlseT0iQXJpYWwgQmxhY2ssc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+T01HPC90ZXh0Pjx0ZXh0IHg9IjYwIiB5PSI0MiIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNyIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjAuNSI+T21uaWNvbU1lZGlhR3JvdXA8L3RleHQ+PC9zdmc+" alt="Omnicom Media Group"></a>
-<a class="eg-item" href="https://www.linkedin.com/company/phd-/" target="_blank" rel="noopener" title="PHD"><img class="eg-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAEU0lEQVR42u2YTYgcVRDHf/Xe656dnSQ7EtZEN9kkJkZJZBUEDX4cImJE1CCeAyLkIngQ0YsXDx4UEdaTCJ48KCjk5EEQBFGDJqKIIehBcEO+NslkdzKzM/35ykOPyc7sR7LZeFjoB83AVHW/95uqf1X1yD7zrrKGlzPesaYBYE0HAMMaXyVACVAClAAlQAlQApQAJcDaHqeXWQLG9I/bCoiAKmgu11wtCFrYAVVBfc9mQGRxW992AmIV1Z4f/XusGMArRPnSLhVyTA8myg2KzAutElKcMvYGv4Rt3m9FqkKW2b7vQ/Jl02TR04lArkJtU8STb02B8aBydac8FU5/X+evI6OoGgTPY2/+Q31Xh7RjCNflnD8+wm+f3IkAD71yitGJFumcJRj2NE6u5/jkFlwvKjZQ4tyy/fEGew+dJ25bjFU0tRx9Z5xuo4KVIjI3FgFRvBoqIxn3HT6D2nTgZuGBV0+x67PNfH14Dz427Hxhmjv2XSKeC6jWEtz6cY5+vBUDbHuqwa5nz9CdC6nUUk59u4mfJ8fAKJobuomhg6N+9xz3vzxFu+OwYY6PQn75cIxOQ0B00ZfHZVNIc6HbCBADfamooB72HDrLhV838OPkDtK2pdsMSNqOrGvYeG+LFz/9HQQ27JjjysUh8tjgPcRNi6BkucFUMh586RybH25Rv2uO5sUKWQo4g0bBolpZmYitgtUFeai5ELWFnQcvcWxyKwqYQDFOUQ+1LV12727jBbKOwaeCcXr18gjVesJzn59k+4EL5BHkqSGJBOMAq6jVVVah68B5D244x6L0aVIgzyCbdb0q1Csr8ypWgmP/63+z/enzNE+HGFdUKjGs6H+Gm+sDCj4VwmFl5mSNCIdx9OtEioMPHh6KeyskbDtwmahpsUERaTG3ug8sIXAEqqMJSaPKsQ+2YgEdKBHSq/8qivp+AlWwKCb0BbTo/9iJVXodpXdlDt8JOfvdKEeen2D6xAghvmg48/zUG/LEkccBeNNnM07pEtA4sY6w5tGk3953rTYCEuSo9WgmDNVzfnhjJye+GCM+Z/FYhqwnzUGcYgIPRglvS5n6ajPfvHYPBuXAR38y9sRF4qZDAo9YxaD89N444/tnGL69Q9y280pcIWLcKkWsHpLZELUWnxqcybgyVaV5rsr6IEFzj++JN2uFpJerpFccVizd6SqzU+sweKILVbLmEOmMw6gjbYYEeKb/GOHLZyZ49O0pNu5tIdYXyafFSOGj4LqjhDzC+0tjOs9QPUWQYo4xStxy+MheG4x6H5V6ig08qoKIkiWWpOUQINzQb8sTQ9wMMAYSX5SdWj3GBAoqxRzUa1zRTDjQhFaSQpmhc2looThZKNhoNuwf+HozDwO2+fOQeghNDgjRbGUJkerqNGAHKoQu8TwjykCzvhqh5Wz/VahBn+vtd8MAqjfeG/RmbCvxKd/ISoASoAQoAUqAEqAEKAFKgBLgVq5/Ad1s+my0oT6KAAAAAElFTkSuQmCC" alt="PHD"></a>
-<a class="eg-item" href="https://www.linkedin.com/company/rpa/" target="_blank" rel="noopener" title="RPA"><img class="eg-img" src="data:image/png;base64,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" alt="RPA"></a>
-<a class="eg-item" href="https://www.linkedin.com/company/3258534/" target="_blank" rel="noopener" title="Stripes"><img class="eg-img" src="data:image/png;base64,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" alt="Stripes"></a>
-<a class="eg-item" href="https://www.linkedin.com/company/18569652/" target="_blank" rel="noopener" title="jetfuel"><img class="eg-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAE5klEQVR42u2Z24tVdRTHP2v99tlzzly00XG8TClpL2UYkakJ2Uu3xyAKfIn+g6CneiwK6UYEoZVFVpYwGmSW0d2sTCxyiswItOjmJR1zLp05Z/9+a/VwJulCPcxFz8As2E+Hffb57LXW9/f9csTdnSlcyhSvaYBpgGmAaYD/LgcMwB3Hp2AH3DAM8AbIVAJwd8wSyQ13wZFJ6cGkAFgyRITHXtzOY89tRVQgxUl5UTKRVqIx7wlB+fX0MJffegeeany2bQPzZ7biCKravB1IgMeEiPDg5m38cuI3jvRXeeSZXkTD6Fo38Qh5MkLIOXD4F554eSetrRXa2jp47uU32H/4R1QDKaXmBQjumML9G5+l2g+ZZ7jmnBxx1q3fdEZamwbAcBINjU8pEbLAW/u/YuuufWim3LDmMubPKlMqV9i+az9v7u0jC4HCDNyapwMGIEI9GQ89volkLbgWrFl5Ca25gxmFtHDvhi1Ui9h4qKdzD6DeuFIygiovvrmLD/YdoNLSTntLCxf1zKNej0SUjrYKe/q+YdPO3QRVYmoCgIZXcFSEk0MDPLTxBbStizRidM/qZHHPPGJR4JqhqUaptcIjz2yl//RpCDkToeDjAkgqmCcyVda/9BoHDx2nvZxTq9dYuKCTObNnUEtO5pHCA+W8lUPfHePRza+SqWIWG0vtY9/ucQGIGSFkHD5yjPVb3iDvmI17BKtz8eLzqeQ5yUAxTJS6G6WZHTzZu4MDPx8hhAw3wwRMzgGApwIXYd3GXo72D5KXcgwHIpcuWUQQ/ZsLNXdKmfLrb1UeeKoXR7AUx2X2xgxgZoRSCx999S2bd7xHeWY7FiPRBfLAJUsWkSzx1xdbMkGLSGtHF72v72b3FwfJSjnESDibAA6ICNWUWLfheaKWCVkJNDJiwpwZ7Vx4wTxivUBUcElkJIIDEgiZkkLGPeufZ7goEEDO5g6YNdzmh31f8u6evcTaCCP9g6gJmiKL585iQecMiqKOSKMHqoKVhMJqDA4cJxZVPvn8IHv6vkayEsnGNkTZmCzDqKO8eulSPt78JG9/2sc7+z7jy29+ZOj7E3SvvBTVjBQTgiOiDA5XsVQwZ/ZMrrxyBddedTnXrVjGRT3d4COj35mfHYA/q1IOLF+6hOVLl3D37Tdz6Kej7Hh/Lz1z54zGSCFkJerDQ1x/zSpuu/EqVi9fxoXdXWeG0UctiSCMSYh8XGWeUvIYo7vZvz49MTDoM1bd4rfceZ/X/nrX6D0pmdv4foBn4zsHBVX5m0y6GSCEoFRHhlh74woevusO8hiJIgRVRHXMqjOpiewfraWWDM8CZR/BPKBaavJM7A1vmhyQhKSTaPVYw3ZINgVCvTtuCRdn4IdtHH3nJo69ezMDP79CkDgZiXKCM7FGREowfIT+vkc57/TXtP3+Kaf2P41VB2gcCd7MHRAQqNVOUKodp9qWMdxWpqV+mHr9JyYjU04ogLqSiGSts5BKJ5qMcrUNL59PqbLwT+FqXoDGhERayj1I9xUUKUfSENazmizvHA0w0rwApo0umAvnLVyLmlPPla4Fa88o1ERXNqErAKgFCnXKc1dzatFayDvIu5bhVkfDxJ8DE3qQOSDmJHEQRf133AOmOeIFQfLmBjgXNcn/0IwjrZ+LHfgPXZrKHWAaYBpgGmAa4P/rD/xC6D7N/V1yAAAAAElFTkSuQmCC" alt="jetfuel"></a>
-<a class="eg-item" href="https://www.linkedin.com/company/mutesix/" target="_blank" rel="noopener" title="MuteSix"><img class="eg-img" src="data:image/png;base64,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" alt="MuteSix"></a>
-<a class="eg-item" href="https://www.linkedin.com/company/dentsu/" target="_blank" rel="noopener" title="dentsu"><img class="eg-img" src="data:image/png;base64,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" alt="dentsu"></a>
-<a class="eg-item" href="https://www.linkedin.com/company/dealmakertech/" target="_blank" rel="noopener" title="DealMaker"><img class="eg-img" src="data:image/png;base64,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" alt="DealMaker"></a>
+      </section>
+      <section class="band work">
+        <div class="wrap">
+          <div class="heading reveal">
+            <p class="eyebrow blue">SELECTED WORK</p>
+            <h2>Three bodies of work, one through-line: build it, ship it, measure it.</h2>
+          </div>
+          <ul class="three">
+            <li class="reveal">
+              <a class="card chapter" href="/morpheus/">
+                <div class="flex">
+                  <p class="eyebrow blue">PLATFORM ENGINEERING</p>
+                  <span class="code">01</span>
+                </div>
+                <h3>morpheus</h3>
+                <p class="small">
+                  An AI-powered media intelligence platform I designed and built. Within four months it became the
+                  company's #1 internal tool, then DealMaker's most-used external product.
+                </p>
+                <div class="outcome flex">
+                  <div>
+                    <strong>6×</strong>
+                    <small>visits vs the prior leader</small>
+                  </div>
+                  <span class="circle">
+                    <svg
+                      class="icon"
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M7 7h10v10" />
+                      <path d="M7 17 17 7" />
+                    </svg>
+                  </span>
+                </div>
+              </a>
+            </li>
+            <li class="reveal">
+              <a class="card chapter" href="/ai-workflows/">
+                <div class="flex">
+                  <p class="eyebrow blue">AI &amp; AUTOMATION</p>
+                  <span class="code">02</span>
+                </div>
+                <h3>AI Workflows</h3>
+                <p class="small">
+                  AI operationalized across a 200-person company — production-grade skills, automations, and
+                  reporting that run weekly without my involvement.
+                </p>
+                <div class="outcome flex">
+                  <div>
+                    <strong>4</strong>
+                    <small>deployed skills in production</small>
+                  </div>
+                  <span class="circle">
+                    <svg
+                      class="icon"
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M7 7h10v10" />
+                      <path d="M7 17 17 7" />
+                    </svg>
+                  </span>
+                </div>
+              </a>
+            </li>
+            <li class="reveal">
+              <a class="card chapter" href="/transformation/">
+                <div class="flex">
+                  <p class="eyebrow blue">BUSINESS TRANSFORMATION</p>
+                  <span class="code">03</span>
+                </div>
+                <h3>Transformation &amp; Modeling</h3>
+                <p class="small">
+                  Four models built from scratch and adopted as planning baselines. Each one solved a problem that
+                  spreadsheets and intuition couldn't.
+                </p>
+                <div class="outcome flex">
+                  <div>
+                    <strong>4</strong>
+                    <small>models adopted as baselines</small>
+                  </div>
+                  <span class="circle">
+                    <svg
+                      class="icon"
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M7 7h10v10" />
+                      <path d="M7 17 17 7" />
+                    </svg>
+                  </span>
+                </div>
+              </a>
+            </li>
+          </ul>
         </div>
-      </div>
-    </div>
-  </section>
-
-<!-- ══════════════ MORPHEUS ══════════════ -->
-</section>
-
-<section id="morpheus" class="chapter">
-  <div class="chapter-header">
-    <div class="chapter-tag">Platform Engineering</div>
-    <div class="chapter-title">morpheus</div>
-    <p class="chapter-desc">Morpheus is an AI-powered media intelligence platform I designed and built to transform how DealMaker's marketing organization operates. It unifies campaign analytics, creative intelligence, media planning, and automated reporting into a single platform.<br><br>Within four months, Morpheus became the company's #1 internal tool and was subsequently productized into CIP, DealMaker's most-used external product.<br><br><span style="font-size:14px;color:#666;font-style:italic;">The demo below uses illustrative data for demonstration purposes only.</span></p>
-    <div class="chapter-meta">
-      <a href="https://morpheus-demo-kappa.vercel.app" target="_blank" rel="noopener" class="demo-btn" onclick="return openDemo(event)">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        View illustrative demo
-      </a>
-      <span class="demo-note">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        Best viewed on desktop
-      </span>
-    </div>
-  </div>
-
-  <section class="section fi">
-    <h2 class="section-h">What adoption looked like</h2>
-    <div class="ev-grid">
-      <div class="ev-cell fi"><div class="ev-n"><span>#1</span> of 15</div><div class="ev-l">Most-used internal app</div><div class="ev-s">Stoda quarterly review, July 2026. 64 unique users in a two-week window, up 20% month over month.</div></div>
-      <div class="ev-cell fi"><div class="ev-n">6<span>×</span></div><div class="ev-l">Visits vs the prior leader</div><div class="ev-s">Oct 2026: 6,375 visits vs CPT's 1,033 — a tool with a 14-month head start.</div></div>
-      <div class="ev-cell fi"><div class="ev-n">16<span>K</span></div><div class="ev-l">Product visits in 5 months</div><div class="ev-s">CPT needed 14 months to reach 5,730. CIP tripled that in a third of the time.</div></div>
-      <div class="ev-cell fi"><div class="ev-n">68<span>%</span></div><div class="ev-l">Of all Stoda internal traffic</div><div class="ev-s">morpheus and one other app accounted for 68% of visits across 15 production apps.</div></div>
-      <div class="ev-cell fi"><div class="ev-n">4<span style="font-size:.5em;vertical-align:7px">mo</span></div><div class="ev-l">To category leader</div><div class="ev-s">Displaced a 14-month incumbent.</div></div>
-      <div class="ev-cell fi"><div class="ev-n">CIP</div><div class="ev-l">Productized into a company product</div><div class="ev-s">DealMaker's product team launched CIP from morpheus in Sep 2026. By Oct 2026 it was the most-used tool company-wide — internal and external.</div></div>
-    </div>
-
-    <div class="chart-wrap fi">
-      <div class="chart-header">
-        <div><div class="chart-title-text">Monthly visits, Jul–Nov 2026</div><div class="chart-sub">Hover to explore</div></div>
-        <div class="legend">
-          <div class="leg"><div class="leg-dot" style="background:#4FE0AE"></div>CIP (productized)</div>
-          <div class="leg"><div class="leg-dot" style="background:#3B82F6"></div>CPT (prior leader)</div>
-          <div class="leg"><div class="leg-dot" style="background:#52525B"></div>morpheus (internal)</div>
-        </div>
-      </div>
-      <div class="chart-outer">
-        <canvas id="chart-canvas" height="260"></canvas>
-        <div id="chart-tooltip"></div>
-      </div>
-      <div style="font-size:11px;color:var(--dim);margin-top:10px;">*November through the 24th</div>
-    </div>
-  </section>
-  <section class="section fi" style="background:#F7F9FF;">
-    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:16px;">
-      <div>
-        <div style="font-size:12px;font-weight:600;color:#0066FF;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px;">Third-party measurement</div>
-        <h2 class="section-h" style="margin-bottom:0;"><a href="https://www.linkedin.com/company/stoda-ai/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1.5px solid var(--rule);">Stoda</a> usage reports</h2>
-      </div>
-      <p style="font-size:14px;color:var(--mid);max-width:48ch;line-height:1.65;margin:0;">Stoda tracks all DealMaker internal apps via Cloudflare edge analytics. morpheus held #1 across both windows as the portfolio more than doubled.</p>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 40px 1fr;gap:0;align-items:start;">
-      <div style="background:#fff;border:1px solid var(--rule);border-radius:12px;overflow:hidden;">
-        <div style="padding:14px 20px;border-bottom:1px solid var(--rule);">
-          <div style="font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px;">Jun 30 – Jul 13, 2026</div>
-          <div style="font-size:14px;font-weight:600;color:var(--text);">morpheus leads portfolio</div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;">
-          <div style="padding:16px 20px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);"><div style="font-size:28px;font-weight:800;color:#0066FF;letter-spacing:-.04em;line-height:1;margin-bottom:4px;">232</div><div style="font-size:12px;color:var(--mid);">visits · 14 days</div></div>
-          <div style="padding:16px 20px;border-bottom:1px solid var(--rule);"><div style="font-size:28px;font-weight:800;color:#0066FF;letter-spacing:-.04em;line-height:1;margin-bottom:4px;">64</div><div style="font-size:12px;color:var(--mid);">unique people</div></div>
-          <div style="padding:16px 20px;border-right:1px solid var(--rule);"><div style="font-size:28px;font-weight:800;color:var(--text);letter-spacing:-.04em;line-height:1;margin-bottom:4px;">678</div><div style="font-size:12px;color:var(--mid);">portfolio total</div></div>
-          <div style="padding:16px 20px;"><div style="font-size:28px;font-weight:800;color:var(--text);letter-spacing:-.04em;line-height:1;margin-bottom:4px;">15</div><div style="font-size:12px;color:var(--mid);">apps tracked</div></div>
-        </div>
-        <div style="padding:12px 20px;background:#EEF4FF;display:flex;align-items:center;gap:8px;">
-          <span style="font-size:12px;font-weight:700;color:#0066FF;background:#fff;border:1px solid #CCE0FF;border-radius:4px;padding:2px 8px;">#1 of 15</span>
-          <span style="font-size:12px;color:var(--mid);">34% of all portfolio traffic</span>
-        </div>
-      </div>
-      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:72px;gap:4px;">
-        <div style="width:7px;height:7px;border-radius:50%;background:#0066FF;"></div>
-        <div style="width:1px;height:40px;background:var(--rule);"></div>
-        <div style="font-size:10px;color:var(--dim);white-space:nowrap;writing-mode:initial;">6w</div>
-        <div style="width:1px;height:40px;background:var(--rule);"></div>
-        <div style="width:7px;height:7px;border-radius:50%;background:#0066FF;"></div>
-      </div>
-      <div style="background:#fff;border:1px solid var(--rule);border-radius:12px;overflow:hidden;">
-        <div style="padding:14px 20px;border-bottom:1px solid var(--rule);">
-          <div style="font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px;">Aug 7 – Aug 20, 2026</div>
-          <div style="font-size:14px;font-weight:600;color:var(--text);">Portfolio doubled — still #1</div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;">
-          <div style="padding:16px 20px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);"><div style="font-size:28px;font-weight:800;color:#0066FF;letter-spacing:-.04em;line-height:1;margin-bottom:4px;">192</div><div style="font-size:12px;color:var(--mid);">visits · 14 days</div></div>
-          <div style="padding:16px 20px;border-bottom:1px solid var(--rule);"><div style="font-size:28px;font-weight:800;color:#0066FF;letter-spacing:-.04em;line-height:1;margin-bottom:4px;">31</div><div style="font-size:12px;color:var(--mid);">clients (deduplicated)</div></div>
-          <div style="padding:16px 20px;border-right:1px solid var(--rule);"><div style="font-size:28px;font-weight:800;color:var(--text);letter-spacing:-.04em;line-height:1;margin-bottom:4px;">1,044</div><div style="font-size:12px;color:var(--mid);">portfolio total</div></div>
-          <div style="padding:16px 20px;"><div style="font-size:28px;font-weight:800;color:var(--text);letter-spacing:-.04em;line-height:1;margin-bottom:4px;">23</div><div style="font-size:12px;color:var(--mid);">apps tracked</div></div>
-        </div>
-        <div style="padding:12px 20px;background:#EEF4FF;display:flex;align-items:center;gap:8px;">
-          <span style="font-size:12px;font-weight:700;color:#0066FF;background:#fff;border:1px solid #CCE0FF;border-radius:4px;padding:2px 8px;">#1 of 23</span>
-          <span style="font-size:12px;color:var(--mid);">Portfolio +54% — morpheus held rank</span>
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:14px;font-size:13px;color:var(--dim);line-height:1.65;padding:12px 18px;background:#fff;border-radius:8px;border:1px solid var(--rule);">
-      Visit count dip (232→192) reflects methodology: Report 2 deduplicates by network not raw IP, making the audience figure more accurate. morpheus was active 10/14 days in both windows and ran an automated data pipeline — no other app in the portfolio did both.
-    </div>
-  </section>
-
-
-
-  <section class="section fi" id="build">
-    <h2 class="section-h">How it was built</h2>
-    <p class="section-sub">666 commits, 9 months, built alongside a VP-level day job.</p>
-    <div class="build-grid">
-      <div>
-        <div class="bar-section-label">Platform surface · estimated commits</div>
-        <div class="bars">
-          <div class="bar-row"><span class="bar-label">Publisher Hub</span><div class="bar-track"><div class="bar-fill" data-w="88"></div></div><span class="bar-val">~220</span></div>
-          <div class="bar-row"><span class="bar-label">Paid Media</span><div class="bar-track"><div class="bar-fill" data-w="72"></div></div><span class="bar-val">~180</span></div>
-          <div class="bar-row"><span class="bar-label">Planning Agent</span><div class="bar-track"><div class="bar-fill" data-w="52"></div></div><span class="bar-val">~130</span></div>
-          <div class="bar-row"><span class="bar-label">DIS Matching</span><div class="bar-track"><div class="bar-fill" data-w="48"></div></div><span class="bar-val">~120</span></div>
-          <div class="bar-row"><span class="bar-label">Infra / Deploy</span><div class="bar-track"><div class="bar-fill" data-w="24"></div></div><span class="bar-val">~16</span></div>
-        </div>
-        <div class="build-stats">
-          <div class="bs-cell"><div class="bs-n">159</div><div class="bs-l">production deploys to AWS ECS</div></div>
-          <div class="bs-cell"><div class="bs-n">32K</div><div class="bs-l">lines of TypeScript</div></div>
-          <div class="bs-cell"><div class="bs-n">9mo</div><div class="bs-l">Mar–Nov 2026 · solo</div></div>
-          <div class="bs-cell"><div class="bs-n">1</div><div class="bs-l">person who built it</div></div>
-        </div>
-      </div>
-      <div>
-        <div class="loop-label">The build loop — every feature</div>
-        <div class="loop-steps">
-          <div class="loop-step"><div class="loop-num">1</div><div class="loop-text"><h4>Identify the gap</h4><p>Campaign managers spending more time finding data than acting on it</p></div></div>
-          <div class="loop-step"><div class="loop-num">2</div><div class="loop-text"><h4>Write the spec</h4><p>User story, data model, edge cases, acceptance criteria — before any code</p></div></div>
-          <div class="loop-step"><div class="loop-num">3</div><div class="loop-text"><h4>Direct Claude Code</h4><p>One file, one problem, explicit criteria. Test locally before committing.</p></div></div>
-          <div class="loop-step"><div class="loop-num">4</div><div class="loop-text"><h4>Review every diff</h4><p>Architecture decisions stayed with me. The agent executed, I designed.</p></div></div>
-          <div class="loop-step"><div class="loop-num">5</div><div class="loop-text"><h4>Deploy to production</h4><p>GitHub Actions → Docker → AWS ECS. 159 times over 9 months.</p></div></div>
-        </div>
-        <div class="stack" style="margin-top:24px;padding-top:24px;">
-          <div class="stack-label">Integrations</div>
-          <div class="logo-strip" style="gap:24px;flex-wrap:wrap;">
-            <div class="logo-item logo-partner"><img class="logo-img" src="https://favicon.im/looker.com?larger=true" alt="Looker" onerror="this.style.display='none'"><span class="logo-name">Looker</span></div>
-            <div class="logo-item logo-partner"><img class="logo-img" src="https://favicon.im/meta.com?larger=true" alt="Meta" onerror="this.style.display='none'"><span class="logo-name">Meta</span></div>
-            <div class="logo-item logo-partner"><img class="logo-img" src="https://favicon.im/google.com?larger=true" alt="Google Sheets" onerror="this.style.display='none'"><span class="logo-name">Sheets</span></div>
-            <div class="logo-item logo-partner"><img class="logo-img" src="https://favicon.im/anthropic.com?larger=true" alt="Anthropic" onerror="this.style.display='none'"><span class="logo-name">Anthropic</span></div>
-            <div class="logo-item logo-partner"><img class="logo-img" src="https://favicon.im/hubspot.com?larger=true" alt="HubSpot" onerror="this.style.display='none'"><span class="logo-name">HubSpot</span></div>
-            <div class="logo-item logo-partner"><img class="logo-img" src="https://favicon.im/aws.amazon.com?larger=true" alt="AWS" onerror="this.style.display='none'"><span class="logo-name">AWS ECS</span></div>
-            <div class="logo-item logo-partner"><img class="logo-img" src="https://favicon.im/github.com?larger=true" alt="GitHub" onerror="this.style.display='none'"><span class="logo-name">GitHub</span></div>
-            <div class="logo-item logo-partner"><img class="logo-img" src="https://favicon.im/cloudflare.com?larger=true" alt="Cloudflare" onerror="this.style.display='none'"><span class="logo-name">Cloudflare</span></div>
-            <div class="logo-item logo-partner"><img class="logo-img" src="https://favicon.im/nextjs.org?larger=true" alt="Next.js" onerror="this.style.display='none'"><span class="logo-name">Next.js</span></div>
+      </section>
+      <section class="band paper">
+        <div class="wrap">
+          <div class="halves reveal">
+            <div>
+              <p class="eyebrow">BRANDS MANAGED</p>
+              <ul class="logos">
+                <li class="logo-tile" title="HP">
+                  <img class="mark" src="/assets/images/hp.svg" width="32" height="32" alt="HP" />
+                </li>
+                <li class="logo-tile" title="Honda">
+                  <img class="mark" src="/assets/images/honda.svg" width="32" height="32" alt="Honda" />
+                </li>
+                <li class="logo-tile" title="Acura">
+                  <img class="mark" src="/assets/images/acura.svg" width="32" height="32" alt="Acura" />
+                </li>
+                <li class="logo-tile" title="Nissan">
+                  <img class="mark" src="/assets/images/nissan.svg" width="32" height="32" alt="Nissan" />
+                </li>
+                <li class="logo-tile" title="Infiniti">
+                  <img class="mark" src="/assets/images/infiniti.svg" width="32" height="32" alt="Infiniti" />
+                </li>
+                <li class="logo-tile" title="Mattel">
+                  <img class="wordmark" src="/assets/images/mattel.svg" width="32" height="32" alt="Mattel" />
+                </li>
+                <li class="logo-tile" title="DirecTV">
+                  <img class="wordmark" src="/assets/images/directv.svg" width="32" height="32" alt="DirecTV" />
+                </li>
+                <li class="logo-tile" title="Theory">
+                  <img class="wordmark" src="/assets/images/theory.svg" width="32" height="32" alt="Theory" />
+                </li>
+                <li class="logo-tile" title="Cuisinart">
+                  <img class="wordmark" src="/assets/images/cuisinart.svg" width="32" height="32" alt="Cuisinart" />
+                </li>
+                <li class="logo-tile" title="Pacaso">
+                  <img class="wordmark" src="/assets/images/pacaso.svg" width="32" height="32" alt="Pacaso" />
+                </li>
+              </ul>
+            </div>
+            <div>
+              <p class="eyebrow">COMPANIES</p>
+              <ul class="logos">
+                <li>
+                  <a
+                    class="logo-tile"
+                    title="Starcom"
+                    href="https://www.linkedin.com/company/4100/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img class="company" src="/assets/images/starcom.png" width="36" height="36" alt="Starcom" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="logo-tile"
+                    title="Resolution"
+                    href="https://www.linkedin.com/company/resolutionagency-us/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img
+                      class="company"
+                      src="/assets/images/resolution.png"
+                      width="36"
+                      height="36"
+                      alt="Resolution"
+                    />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="logo-tile"
+                    title="Omnicom Media Group"
+                    href="https://www.linkedin.com/company/omnicommediagroup/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img
+                      class="company"
+                      src="/assets/images/omnicom-media-group.svg"
+                      width="36"
+                      height="36"
+                      alt="Omnicom Media Group"
+                    />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="logo-tile"
+                    title="PHD"
+                    href="https://www.linkedin.com/company/phd-/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img class="company" src="/assets/images/phd.png" width="36" height="36" alt="PHD" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="logo-tile"
+                    title="RPA"
+                    href="https://www.linkedin.com/company/rpa/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img class="company" src="/assets/images/rpa.png" width="36" height="36" alt="RPA" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="logo-tile"
+                    title="Stripes"
+                    href="https://www.linkedin.com/company/3258534/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img class="company" src="/assets/images/stripes.png" width="36" height="36" alt="Stripes" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="logo-tile"
+                    title="jetfuel"
+                    href="https://www.linkedin.com/company/18569652/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img class="company" src="/assets/images/jetfuel.png" width="36" height="36" alt="jetfuel" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="logo-tile"
+                    title="MuteSix"
+                    href="https://www.linkedin.com/company/mutesix/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img class="company" src="/assets/images/mutesix.png" width="36" height="36" alt="MuteSix" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="logo-tile"
+                    title="dentsu"
+                    href="https://www.linkedin.com/company/dentsu/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img class="company" src="/assets/images/dentsu.png" width="36" height="36" alt="dentsu" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    class="logo-tile"
+                    title="DealMaker"
+                    href="https://www.linkedin.com/company/dealmakertech/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <img
+                      class="company"
+                      src="/assets/images/dealmaker.png"
+                      width="36"
+                      height="36"
+                      alt="DealMaker"
+                    />
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-<!-- ══════════════ AI WORKFLOWS ══════════════ -->
-</section>
-
-<section id="aiworkflows" class="chapter">
-  <div class="chapter-header">
-    <div class="chapter-tag">AI & Automation</div>
-    <div class="chapter-title">AI Workflows</div>
-    
-    <p>Most leaders adopt AI as a personal productivity tool. I operationalized it across a 200-person company — building production-grade skills, automations, and reporting infrastructure that run weekly without my involvement.</p>
-  </div>
-
-  <section class="section fi">
-    <h2 class="section-h">What was built</h2>
-    <p class="section-sub">Four deployed skills, a skills hub, a daily automation, and a weekly adoption report — all in production, all actively used.</p>
-
-    <div class="ev-grid" style="margin-bottom:0;">
-      <div class="ev-cell fi">
-        <div class="ev-n" style="font-size:36px;margin-bottom:12px;">Meta LP<br>Audit</div>
-        <div class="ev-l">Pre-launch compliance skill</div>
-        <div class="ev-s">Built for the sales and creative team. Claude reviews a Meta landing page against DealMaker's compliance checklist before any campaign goes live. Catches issues that previously only surfaced after launch — after spend had already been wasted.</div>
-      </div>
-      <div class="ev-cell fi">
-        <div class="ev-n" style="font-size:36px;margin-bottom:12px;">Delegation<br>Brief</div>
-        <div class="ev-l">Work distribution skill</div>
-        <div class="ev-s">Structured prompt that takes a deliverable and generates a brief each recipient can upload into their own Claude session and execute independently. Used for documentation sprints, knowledge base builds, and any project requiring contributions from people who weren't in the original meetings.</div>
-      </div>
-      <div class="ev-cell fi">
-        <div class="ev-n" style="font-size:36px;margin-bottom:12px;">Daily<br>Standup</div>
-        <div class="ev-l">Slack canvas automation</div>
-        <div class="ev-s">Automated daily standup that writes directly to a Slack canvas used as a live task tracker. The canvas updates without anyone touching it — open it, see where things stand. Built to replace the weekly status meeting that produced the same information a day late.</div>
-      </div>
-      <div class="ev-cell fi">
-        <div class="ev-n" style="font-size:36px;margin-bottom:12px;">Intake<br>Triage</div>
-        <div class="ev-l">Inbound request management skill</div>
-        <div class="ev-s">Built for orgs where high-frequency, mixed-priority requests arrive without routing logic. The skill categorizes incoming asks into three lanes (immediate, scheduled, delegated) and surfaces the right next action without requiring a meeting to triage it.</div>
-      </div>
-      <div class="ev-cell fi">
-        <div class="ev-n" style="font-size:36px;margin-bottom:12px;">Skills<br>Hub</div>
-        <div class="ev-l">Internal deployment infrastructure</div>
-        <div class="ev-s">An HTML page deployed to Cloudflare Pages that surfaces all four skills in one place — instructions, trigger phrases, and usage examples. Built so any team member can find and use the right skill without asking Ivan what prompts to run. The distribution layer for everything above.</div>
-      </div>
-      <div class="ev-cell fi">
-        <div class="ev-n" style="font-size:36px;margin-bottom:12px;">Adoption<br>Report</div>
-        <div class="ev-l">Weekly product usage reporting</div>
-        <div class="ev-s">Automated weekly report posted to a Slack channel tracking adoption of CPT, CIP, and morpheus across the org via Userpilot. The report that surfaced the morpheus #1-of-15 stat and the CIP crossover moment — both of which became executive talking points.</div>
-      </div>
-    </div>
-  </section>
-
-<section class="section fi" style="background:#F7F9FF;">
-    <h2 class="section-h">The pattern</h2>
-    <p class="section-sub">Every workflow followed the same logic: identify where the team was spending time on something that shouldn't require a person, build the minimum viable automation, deploy it, and measure adoption.</p>
-    <div class="build-grid">
-      <div>
-        <div class="loop-label">How each workflow was built</div>
-        <div class="loop-steps">
-          <div class="loop-step"><div class="loop-num">1</div><div class="loop-text"><h4>Identify the friction</h4><p>Not "where can we use AI" but "where is the team doing something repetitive that produces a known output." Pre-launch reviews, status updates, request routing — all had predictable outputs.</p></div></div>
-          <div class="loop-step"><div class="loop-num">2</div><div class="loop-text"><h4>Write the skill in Claude</h4><p>Each skill is a Claude prompt with a trigger phrase, a structured output format, and a scope definition that tells it exactly what to include and exclude. No code, no API calls — just precise instruction sets.</p></div></div>
-          <div class="loop-step"><div class="loop-num">3</div><div class="loop-text"><h4>Deploy via skills hub</h4><p>Skills land in the hub so anyone can find them. The hub is a single HTML page on Cloudflare — no login, no onboarding. Open it, find the skill, run it.</p></div></div>
-          <div class="loop-step"><div class="loop-num">4</div><div class="loop-text"><h4>Measure and report</h4><p>The adoption report tracked weekly usage across all tools. That data became the evidence used to justify continued investment in internal tooling — and was cited directly in ELT conversations.</p></div></div>
-        </div>
-      </div>
-      <div>
-        <div class="bar-section-label">What each skill replaced</div>
-        <div class="bars">
-          <div class="bar-row">
-            <span class="bar-label">Meta LP Audit</span>
-            <div class="bar-track"><div class="bar-fill" data-w="85"></div></div>
-            <span class="bar-val">Manual review</span>
+      </section>
+      <section class="band last">
+        <div class="wrap">
+          <div class="heading reveal">
+            <p class="eyebrow blue">REFERENCES</p>
+            <h2>People who have worked with me</h2>
           </div>
-          <div class="bar-row">
-            <span class="bar-label">Delegation Brief</span>
-            <div class="bar-track"><div class="bar-fill" data-w="70"></div></div>
-            <span class="bar-val">Kick-off meetings</span>
+          <ul class="people reveal">
+            <li>
+              <a
+                class="person card"
+                href="https://www.linkedin.com/in/daniel-hernandez-omg23/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img class="round" src="/assets/images/daniel-hernandez.jpg" width="48" height="48" alt="" />
+                <span>
+                  <b>Daniel Hernandez</b>
+                  <small>EVP, Digital Strategy &amp; Operations · OMG23</small>
+                </span>
+                <svg
+                  class="icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 7h10v10" />
+                  <path d="M7 17 17 7" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                class="person card"
+                href="https://www.linkedin.com/in/edwinchoi/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img class="round" src="/assets/images/edwin-choi.jpg" width="48" height="48" alt="" />
+                <span>
+                  <b>Edwin Choi</b>
+                  <small>Founder · jetfuel.agency</small>
+                </span>
+                <svg
+                  class="icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 7h10v10" />
+                  <path d="M7 17 17 7" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                class="person card"
+                href="https://www.linkedin.com/in/angelscheid/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img class="round" src="/assets/images/angel-scheid.jpg" width="48" height="48" alt="" />
+                <span>
+                  <b>Angel Scheid</b>
+                  <small>Chief Growth Officer · jetfuel.agency</small>
+                </span>
+                <svg
+                  class="icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 7h10v10" />
+                  <path d="M7 17 17 7" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                class="person card"
+                href="https://www.linkedin.com/in/tommyswanson/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img class="round" src="/assets/images/tommy-swanson.jpg" width="48" height="48" alt="" />
+                <span>
+                  <b>Tommy Swanson</b>
+                  <small>CMO · Daily Wire</small>
+                </span>
+                <svg
+                  class="icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 7h10v10" />
+                  <path d="M7 17 17 7" />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer dark">
+      <div class="wrap">
+        <div class="flex">
+          <div>
+            <p class="eyebrow">Get in touch</p>
+            <a class="footer-email" href="mailto:ivan.t.huang@gmail.com">
+              <span>ivan.t.huang@gmail.com</span>
+              <svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </a>
           </div>
-          <div class="bar-row">
-            <span class="bar-label">Daily Standup</span>
-            <div class="bar-track"><div class="bar-fill" data-w="90"></div></div>
-            <span class="bar-val">Status meetings</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">Intake Triage</span>
-            <div class="bar-track"><div class="bar-fill" data-w="75"></div></div>
-            <span class="bar-val">Ad hoc Slack threads</span>
-          </div>
-          <div class="bar-row">
-            <span class="bar-label">Adoption Report</span>
-            <div class="bar-track"><div class="bar-fill" data-w="95"></div></div>
-            <span class="bar-val">Manual Userpilot pulls</span>
-          </div>
+          <ul class="footer-info">
+            <li>Los Angeles, CA</li>
+            <li><a href="tel:6265920334">626-592-0334</a></li>
+            <li>
+              <a href="https://www.linkedin.com/in/ivanthuang/" target="_blank" rel="noopener noreferrer">
+                linkedin.com/in/ivanthuang
+              </a>
+            </li>
+          </ul>
         </div>
-        <div style="margin-top:24px;padding:20px 24px;background:var(--bg);border-radius:10px;border:1px solid var(--rule);">
-          <div style="font-size:12px;font-weight:600;color:var(--mid);letter-spacing:.07em;text-transform:uppercase;margin-bottom:12px;">The distinction</div>
-          <p style="font-size:14px;color:var(--mid);line-height:1.72;">Most performance leaders are using AI to write emails faster. This is different — structured skills that run on a schedule, produce a consistent output, and don't require me to touch them. The question isn't whether you can use AI. It's whether you can build something with it that works when you're not in the room.</p>
-        </div>
+        <p class="disclosure">
+          This portfolio contains redacted versions of real work. Client names and financial figures have been
+          anonymized or scaled where noted.
+        </p>
       </div>
-    </div>
-  </section>
-
-<!-- ══════════════ MODELS ══════════════ -->
-</section>
-
-<section id="modeling" class="chapter">
-  <div class="chapter-header">
-    <div class="chapter-tag">Business Transformation</div>
-    <div class="chapter-title">Business Transformation &amp; Modeling</div>
-
-    <p>Four models built from scratch and adopted as planning baselines. Each one solved a problem that spreadsheets and intuition couldn't.</p>
-  </div>
-
-  <div style="padding:14px 80px;background:#EEF4FF;border-bottom:2px solid #CCE0FF;display:flex;align-items:center;gap:10px;">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0066FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-    <span style="font-size:13px;color:#0052CC;font-weight:500;">All numbers are made up. The inputs, outputs, and labels exist to demonstrate structure and logic — not to represent real company data.</span>
-  </div>
-
-  <!-- ── CASE STUDY 01 ── -->
-  <section class="section fi" style="border-bottom:2px solid var(--rule);">
-    <div class="cs-label">Case study 01</div>
-    <h3 class="cs-h">Media Fee Scenario Planner</h3>
-    <p class="cs-p">Built in response to a quarterly fee shortfall — the existing model had no way to stress-test alternatives. Models four fee structures against a configurable goal, spend mix, and deal count.</p>
-
-    <div class="cs-layout">
-      <div class="cs-left">
-        <div class="sc-row">
-          <label class="sc-label">Quarterly fee goal</label>
-          <div class="sc-input-wrap"><span class="sc-prefix">$</span><input class="sc-input sc-dollar" id="sc-goal" type="number" value="850000" step="50000" oninput="calcScenario()"></div>
-        </div>
-        <div class="sc-row">
-          <label class="sc-label">Total paid spend</label>
-          <div class="sc-input-wrap"><span class="sc-prefix">$</span><input class="sc-input sc-dollar" id="sc-spend" type="number" value="22000000" step="1000000" oninput="calcScenario()"></div>
-        </div>
-        <div class="sc-row">
-          <label class="sc-label">Ad network share</label>
-          <div class="sc-input-wrap"><input class="sc-input" id="sc-anshare" type="number" value="18" step="1" min="1" max="100" oninput="calcScenario()"><span class="sc-suffix">%</span></div>
-        </div>
-        <div class="sc-row">
-          <label class="sc-label">Active deals</label>
-          <div class="sc-input-wrap"><input class="sc-input" id="sc-deals" type="number" value="35" step="1" oninput="calcScenario()"></div>
-        </div>
-      </div>
-      <div class="cs-right">
-        <div class="sc-tabs-row">
-          <button class="sc-tab2 active" onclick="setScenario('today',this)">Baseline<span>15% AN only</span></button>
-          <button class="sc-tab2" onclick="setScenario('flat',this)">Flat rate<span>5% all spend</span></button>
-          <button class="sc-tab2" onclick="setScenario('tworate',this)">Two-rate<span>10% AN · 3% other</span></button>
-          <button class="sc-tab2" onclick="setScenario('agency',this)">Agency<span>9% all spend</span></button>
-        </div>
-        <div class="sc-results2" id="sc-results"></div>
-        <div class="sc-formula" id="sc-formula"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── CASE STUDY 02 ── -->
-  <section class="section fi" style="border-bottom:2px solid var(--rule);">
-    <div class="cs-label">Case study 02</div>
-    <h3 class="cs-h">Revenue Forecasting</h3>
-    <p class="cs-p">Dual-view forecast — top-down (strategy target) and bottom-up (confirmed client budgets) — with a weekly pacing log tracking changes Monday to Monday. Built when no planning baseline existed. Data below uses fictional names and scaled figures.</p>
-
-    <div class="cs-layout">
-      <div class="cs-left">
-        <div class="fc-tabs-col">
-          <button class="fc-tab2 active" onclick="setForecast('mix',this)">Channel mix</button>
-          <button class="fc-tab2" onclick="setForecast('gap',this)">Top-down vs bottom-up</button>
-        </div>
-      </div>
-      <div class="cs-right">
-        <div class="channel-bars" id="fc-bars"></div>
-        <div class="forecast-summary" id="fc-summary"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── CASE STUDY 03 ── -->
-  <section class="section fi" style="border-bottom:2px solid var(--rule);">
-    <div class="cs-label">Case study 03</div>
-    <h3 class="cs-h">Revenue Expansion</h3>
-    <p class="cs-p">Led an org-wide recovery plan to close a material gap between forecast and goal — diversifying accountability across four strategy director pods rather than concentrating on one account. Numbers below are illustrative.</p>
-
-    <div class="cs-layout">
-      <div class="cs-left">
-        <div class="cs-stats-grid">
-          <div class="cs-stat"><div class="cs-stat-n">$X.XM</div><div class="cs-stat-l">gap to close</div></div>
-          <div class="cs-stat"><div class="cs-stat-n">4</div><div class="cs-stat-l">strategy director pods</div></div>
-          <div class="cs-stat"><div class="cs-stat-n">$XXXK</div><div class="cs-stat-l">fee target set</div></div>
-          <div class="cs-stat"><div class="cs-stat-n">3</div><div class="cs-stat-l">workstreams</div></div>
-        </div>
-      </div>
-      <div class="cs-right">
-        <div class="cs-bar-label">Recovery levers by workstream</div>
-        <div class="cs-bars">
-          <div class="cs-bar-row"><span class="cs-bar-name">Affiliate growth</span><div class="cs-bar-track"><div class="cs-bar-fill" style="width:72%;background:#0066FF;"></div></div><span class="cs-bar-tag cs-tag-primary">Primary</span></div>
-          <div class="cs-bar-row"><span class="cs-bar-name">BD publisher ramp</span><div class="cs-bar-track"><div class="cs-bar-fill" style="width:58%;background:#0066FF;"></div></div><span class="cs-bar-tag cs-tag-primary">Primary</span></div>
-          <div class="cs-bar-row"><span class="cs-bar-name">Strategy director pods</span><div class="cs-bar-track"><div class="cs-bar-fill" style="width:85%;background:#0066FF;"></div></div><span class="cs-bar-tag cs-tag-acct">Accountability</span></div>
-          <div class="cs-bar-row"><span class="cs-bar-name">Legal unblocking</span><div class="cs-bar-track"><div class="cs-bar-fill" style="width:40%;background:#F59E0B;"></div></div><span class="cs-bar-tag cs-tag-en">Enabler</span></div>
-          <div class="cs-bar-row"><span class="cs-bar-name">Publisher reallocation</span><div class="cs-bar-track"><div class="cs-bar-fill" style="width:30%;background:#F59E0B;"></div></div><span class="cs-bar-tag cs-tag-en">Structural</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- ── CASE STUDY 04 ── -->
-  <section class="section fi">
-    <div class="cs-label">Case study 04</div>
-    <h3 class="cs-h">Org Capacity Model</h3>
-    <p class="cs-p">Built to answer a question leadership kept asking informally: do we have enough people? Pulled 8 weeks of Toggl time-tracking data across three teams, extracted overhead rates and hours-per-deal by deal tier, and built a live calculator — enter active deal counts and current headcount, it flags whether each team is short, at capacity, or has room to grow.</p>
-  </section>
-
-<!-- ══════════════ RESUME ══════════════ -->
-</section>
-
-<section id="resume" class="chapter">
-  <div class="chapter-header">
-    <div class="chapter-tag">Experience</div>
-    <div class="chapter-title">Resume</div>
-  </div>
-<div class="resume-wrap">
-  <div class="resume-actions">
-    <button class="resume-print" onclick="window.print()">Print / Save PDF</button>
-  </div>
-
-  <div class="resume-name">Ivan Huang</div>
-  <div class="resume-contact">
-    <span>Los Angeles, CA</span>
-    <a href="tel:6265920334">626-592-0334</a>
-    <a href="mailto:ivan.t.huang@gmail.com">ivan.t.huang@gmail.com</a>
-    <a href="https://www.linkedin.com/in/ivanthuang/" target="_blank">linkedin.com/in/ivanthuang</a>
-  </div>
-
-  <div class="resume-section-head">Experience</div>
-
-  <div class="resume-role">
-    <div class="resume-role-header">
-      
-      <div class="resume-role-header-text">
-        <div class="resume-company">DealMaker</div>
-        <div class="resume-title">VP, Head of Paid Media &amp; Retention</div>
-      </div>
-      <div class="resume-dates">March 2025 – Present</div>
-    </div>
-    <ul class="resume-bullets">
-      <li>Own integrated paid media strategy and performance for $90M+ in annual spend across paid social (Meta, TikTok, Snapchat), paid search (Google, YouTube, Microsoft Ads), programmatic, CTV/OTT, newsletter, and retention channels, driving $450M+ in annual client revenue at ~5× ROAS for the market leader in online capital raising ($2.4B+ raised on platform).</li>
-      <li>Built and lead a 25-person cross-channel media organization spanning paid social, search, channel network, and retention; hire and mentor directors, set performance and QA standards, and serve as escalation point on the most complex accounts.</li>
-      <li>Act as senior strategic advisor across a rolling portfolio of 40 active client accounts, engaging founder and C-suite stakeholders to align full-funnel media plans to revenue targets and reporting performance weekly and monthly.</li>
-      <li>Own forecasting, budget oversight, and measurement standards for the business: built the top-down/bottom-up revenue model used as the company's annual planning baseline, authored the executive-adopted media efficiency framework, and identified $4.5M in annualized incremental capital through media mix reallocation.</li>
-      <li>Built the pricing model and ELT decision memo to restructure the channel network fee onto all managed paid spend, turning a $284K quarterly shortfall into a projected $3.3–3.9M annual surplus against FY28–FY29 goals.</li>
-      <li>Co-founded and scaled a proprietary publisher network from a single-channel concept into a 75+ publisher marketplace transacting $25M+ in annual media; negotiated seven-figure contracts with national media brands.</li>
-      <li>Shipped morpheus, a production LLM-powered analytics platform integrating Meta, Looker, and Slack — adopted by 60+ employees as the most-used internal tool within 90 days, now rebranded as the company's #1 external product (Campaign Intelligence Platform).</li>
-    </ul>
-  </div>
-
-  <div class="resume-role">
-    <div class="resume-role-header">
-      
-      <div class="resume-role-header-text">
-        <div class="resume-company">dentsu (MuteSix)</div>
-        <div class="resume-title">SVP, Head of Paid Media</div>
-      </div>
-      <div class="resume-dates">Jan 2023 – Nov 2024</div>
-    </div>
-    <ul class="resume-bullets">
-      <li>Oversaw MuteSix's digital and paid media practice under dentsu — 60% profit margin, generating 75% of agency revenue through holistic P&amp;L oversight.</li>
-      <li>Managed 70 performance marketers from VP to Junior Associate across paid social, SEM, programmatic display, retail media, and ad operations for mid-market and enterprise clients including Conair, Cuisinart, Theory (Fast Retailing), and DirecTV.</li>
-      <li>Spearheaded holistic media strategies and planning, fostering stronger integrations between digital planning and buying, CRM, CRO, data analytics, and advanced measurement and attribution.</li>
-      <li>Orchestrated RFI/RFP process, formulated staff plans, and reformed agency fee model for new business pitches; rehashed agency UVP to align with dentsu career frameworks and financial goals.</li>
-    </ul>
-  </div>
-
-  <div class="resume-role">
-    <div class="resume-role-header">
-      
-      <div class="resume-role-header-text">
-        <div class="resume-company">jetfuel.agency</div>
-        <div class="resume-title">Head of Paid Media</div>
-      </div>
-      <div class="resume-dates">Feb 2021 – Dec 2022</div>
-    </div>
-    <ul class="resume-bullets">
-      <li>Oversaw agency's performance media and account management arm — paid social (FB/IG, TikTok, Pinterest, YouTube), SEM (Google, Bing), and lifecycle/retention marketing (Klaviyo, Attentive) for full-funnel D2C and retail clients, primarily CPG.</li>
-      <li>Managed marketing department P&amp;L; drove 45% YoY increase in net revenue and 300% increase in profit margin within the first year.</li>
-      <li>Assisted in business development and contract negotiations; refined business operations, workflows, and integrations between digital planning, data management, and attribution.</li>
-    </ul>
-  </div>
-
-  <div class="resume-role">
-    <div class="resume-role-header">
-      
-      <div class="resume-role-header-text">
-        <div class="resume-company">Stripes Agency</div>
-        <div class="resume-title">Group Director → Director, Performance Media</div>
-      </div>
-      <div class="resume-dates">Jun 2019 – Jan 2021</div>
-    </div>
-    <ul class="resume-bullets">
-      <li>Led all performance media functions; scaled agency media spend 70% YoY and grew direct media management income 59% YoY — CY20 wins produced a 116-point swing in profit margin from Q1 to Q4.</li>
-      <li>Spearheaded agency structural revamp: crystallized employee remit, framed organizational hierarchy, and monetized new and existing lines of business across 25+ client portfolio.</li>
-    </ul>
-  </div>
-
-  <div class="resume-role">
-    <div class="resume-role-header">
-      
-      <div class="resume-role-header-text">
-        <div class="resume-company">Rubin Postaer and Associates (RPA)</div>
-        <div class="resume-title">Associate Director, Paid Social — American Honda Motors Company</div>
-      </div>
-      <div class="resume-dates">May 2018 – May 2019</div>
-    </div>
-    <ul class="resume-bullets">
-      <li>Directed paid social media planning and strategy for American Honda Motors Company (Tier 1 &amp; 2); incubated RPA's in-house paid social team primed to oversee $30M in AHM fiscal paid social investment.</li>
-    </ul>
-  </div>
-
-  <div class="resume-section-head">Earlier experience (2013–2017)</div>
-
-  <div class="resume-role">
-    <div class="resume-role-header">
-      
-      <div class="resume-role-header-text">
-        <div class="resume-company">Resolution Media / PHD</div>
-        <div class="resume-title">Sr. Paid Social Strategist &amp; Supervisor · 2016–2017</div>
-      </div>
-    </div>
-    <ul class="resume-bullets">
-      <li>Hewlett-Packard paid social — managed campaigns across Facebook and Instagram, $XM budget</li>
-      <li>Nissan paid social — Strategist on cross-platform social campaigns for North American market</li>
-    </ul>
-  </div>
-
-  <div class="resume-role">
-    <div class="resume-role-header">
-      
-      <div class="resume-role-header-text">
-        <div class="resume-company">SHE Media (SheKnows)</div>
-        <div class="resume-title">Digital Sales Planner · 2015</div>
-      </div>
-    </div>
-    <ul class="resume-bullets">
-      <li>Digital sales planning across SHE Media's owned and operated properties</li>
-    </ul>
-  </div>
-
-  <div class="resume-role">
-    <div class="resume-role-header">
-      
-      <div class="resume-role-header-text">
-        <div class="resume-company">Starcom Mediavest</div>
-        <div class="resume-title">Media Associate · 2013–2014</div>
-      </div>
-    </div>
-    <ul class="resume-bullets">
-      <li>Mattel account — media planning and buying across digital channels</li>
-    </ul>
-  </div>
-
-  <div class="resume-section-head">References</div>
-  <div class="ref-grid">
-  <a class="ref-card" href="https://www.linkedin.com/in/daniel-hernandez-omg23/" target="_blank" rel="noopener"><img class="ref-avatar" src="data:image/jpeg;base64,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" alt="Daniel Hernandez"><div><div class="ref-name">Daniel Hernandez</div><div class="ref-role">EVP, Digital Strategy & Operations · OMG23</div></div></a>
-  <a class="ref-card" href="https://www.linkedin.com/in/edwinchoi/" target="_blank" rel="noopener"><img class="ref-avatar" src="data:image/jpeg;base64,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" alt="Edwin Choi"><div><div class="ref-name">Edwin Choi</div><div class="ref-role">Founder · jetfuel.agency</div></div></a>
-  <a class="ref-card" href="https://www.linkedin.com/in/angelscheid/" target="_blank" rel="noopener"><img class="ref-avatar" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCACgAKADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD2V3CA55xUkUm5Ac4FQO3OMinxnB25zX0TV0cdyxnKYzUTryOakBwgqJZMuTkcVCuguJIwC7T1qG7I+xyDGQB0FMvpcsGXoOtVfNbZywxmtYQbsxORXs5MBQy7V7etfL3xHhmvfiJqsVvG0rmbAAHtX0nrWp2ulwvdzPkAfIg6sfSvCfFt+8n2qawtRvuJS0sirzn69TXDmleEEorc2w9B1HfoczbadbQtslud7r/rPKXKofTJ61p6WLSOUMiyttPUf5NUHsjHEkPmR7iMvuz1NXtH8P6jDcLOIZ4l6rLE25P0rwZV5NbnoRoQ7Hsvwx8XxaNFN9psZZraUj99AwJTtgjofzz7V69pupWWp2aXdjOs0TdwMEH0IPIPsa8G8PIS6Q3a/Z5nXak8YBWQe/r9DXQ6Xqtz4Z1dDJgQy8Oq5KOPUf4dvpXyGd5T9avWg/e/M9Gg1BcqPX2YGpUbCiqFndRXdtHcQOHjdcgiraH5a/OOeUJNS3O5rQlD08NmoCaVTzRCoPlJ80E0wNQWrRVSbMeOlLmmA0A5qHUbY+U5csShIwAP1pBKFG7P4VWaX94BuGKas25go2jJ5r+peU+HuaZmzEOxqh5rKxxk5NWpRhAR2HWs0PJvI2jdmkog2S3Ss7AswUYqoWRVZyxwOSewFS3Mhfhh064rG1q5MNjKFIGR09fapq1vYU3N9Bxi5ySRwnjS6k1G8mlMhEUa4A9B6f57msXwPoN14o1XyoGEdjG37yQIDk+gJ/pT/iXcf2X4fEKtiechSe+WP+Feq/CDTI9P8J2oRBvdQztjvXxVatKpJye7PpMNSilYfJ8MPDd1arDPbmRlGN7Hmua1f4d6v4cV7vw5fPJbLybSX5l/A9V/CvYIlbvxmpjGG+V8EGsb6anY6ULaHgGk6zFdvNYX9sYmB2zR4w0bdnHp+H/1qm1G4eSze0vcTeWPlk7svZh74r0Xxx4IstVH22z222oxZaKVRw3+yw7g/wD168qv98O6GUGMhijKesUncfTNKWxzzhyu513wq8SvZ366JfTh4J/+PeRj37c/p+VetjIHNfLVlI8cpiBZXRvNhI/hI+8o/nX0T4K1n+2/DVnfMR5rJtlHo68H/PvX55xPgI0p+3it9zroSurG5u5pVeo8ihOtfFKbidJOrZp2aYvSnL0rWE9QHA04dqaKctdEZ33EeZyTMLhmVvl7VPay5dTnJNUEAIV3PB6j0q1Z7Tc7geB0r+t5WSsfnik2zcWc+SUZuex9KzpGcSZGcZ61ZDAElip9KRFWQEA89q546GruQSbzExAPSue1W5WS+ittwwsg3Z9q7CKMmExlRxXmvihpLPXL2THClmUevynH614+dVH7JJdzrwcbz1PPfihO2r+LtL0uI/LJdbm9gP8A9f6V7Ra3C6b4bgW41z+zgifIqgdB3JPJP8q8c+GmnP4h+Jk89xu22RYqSfov869k8R/Diy8QzwS311c+TCQywRkFXI6bgeoHpXyd1dJn0VKHutmLaeKNf+1iaz1231O0HXgdPw6V6lpdwbvSVu1YEMm4EHiuW8N/D/RNEtylrZEMxBZ3ky3HYY6Dk8dK6zT4ktbGSBFCIASABgCnO3Q3pJtJPQ8q8beINVur+W2g1Y2FjA+2SSMck9CMjk1wd/r3haW7EenanJdzSsI7sSqyMW6Bvm754z7CvZo/Dukal5i3FlDPuJDLITtIJz+Bz361g658IvDV7AzfYBaSIhEUqTFtgPJAGOmfWknHl13CpTk5WS0PMrlWikEozvibdnHUeteqfBK9Hk6hYB8pvE0Yz0zwa8wvIrjTb2XTbwh5rchGf++p+6/4jg+4rs/hA3keJHVf9XLA2Pwx/n8K+Z4khz4Cb6pX+4VKLjOx7Hv96ljbIqqDk81Yir8Zp1pc2p6EkWE6U/oKYhqTtXpU53ZmANOB4ptKeldPNYDyu2R2weuOlWof9bhvlapYxhGZFwD0pLSMNMfM4PrX9ct3PzuKLCs2cYye/tVu0TOD0qKOJi+VPy9/ersEO3+LPf6VnJ6GyRKcqRjvXEfECwW5MxhyZViLH3wf8Ca7qSSONN7YwO9cssZutXuZ5D8gjZcfhk/0r53OayUFHqd+Dg23I4X4XWyaR4sutygNeweYh91YBh/I17fYPlAWPGK8s1yzWw1nwxcwgK7XTxMB3R4xn9cV1d7rX2GyaQg7UXJr5xn0OFd1ZnT6hqdvBtiyDI7YGTUEuqadbwSpc3SiRM7gO1cl4fVtSafUNRaOIOCqxu4+Rff0JrF1XRNJjWWHTtVtbZZW3THJJb3znrVRV1dnU4O/unQaR4jsI5XlSdZoWY5AIygB9q6S/voJ7HfbyBlI4INeX6MvhDw/DJDb39spfhiwwGp+n6qztcQ6ZIJ7dDkNG25R7ZFYzjZGy91+8cX8Z7s6fqWl38S5Z7g28y/3oypOPwIzWl8NdWSz12zmaQPbu2M+gPGf8+lYvxcjkuoNIEgxI16SB9I2ql4FsZW1C4tTIyxPEzoP7siDJ+mRXHjqEKuFlCWzTRw1Kn75n1CmcnNWIzisXwpdSXmg2c0v+t8sK/uRxn9K2Fr8BxFJ0K0oPo7HoJ3RYVhinq9QLzxT1DCqpVpX0JsTgjrRu5qPnFOHArs55SFY4QB44VQp+NJAM539c9qUzboU8w0lg7SXJUr8vY1/Yreh+erc0YY2IOGwMcVOreTGWbAA6k1XMTh+GIJ6VHrkrQaYpJx+8UMfauatU9nByNoR5pJEGoXrODj/AICvv/jUKqYbQrkGaQ7SR6nr+VQxsPKjnb70o8wew7VQ8Q+ILTw/pZvrv57lwVtbfPOfU/1r4vGznUneW57WHiorQ8t/aH8Y3Ph/xF4ajs5XVLKcXFyAOo3L8v8A3yD+dexWIttSt4LqJlmtpwsqkcgqRkH9a8j+Jfh6HxJ8PRq7IHvZE+0qxHJcZ3D8ga0/gjrU9l4dsdMu2Z7fyh5Lsc7OPu/Ss7J013OulJqb7Ha6z8P9P/tq11m1eVShPn28kjNDODzkrnhvcV0MFh4aEXlHRLAFWVjumHIU+p9u3etfTpob22CEjOMGq934Z0+4yZW59qqM7RsdseWXxHAeLNP0fXgdJi0y0t4pJACbdRv25JI3dsk9vSulXTNL0fw1baVpdrDaRRqIwsagcDr9ST3NWRo1hpsnmxgAjp0/OuF+I3jOLR9NuLmMea0EZ8tAfvMKxm3N2NqjhCN0rHKeM7mC/wDiPpWixsGSzVpJSD/GwwB/Oug0HRRb6kZSjKu8Akdj0/IjivG/AV5dyeIIdcvpDJLcETTOfdufw5Ar6Us1jWM3AQSKyjcB3BHUe9RXp3jydDzIy5pcx1fh+H7PpkSAADkj8WJ/rWmprkdH15EcW7MHhJxHIO3sw7GupjcMoIOfp3r8S4iymthMTKb1i2etRmpxLcRGamJqtGKmWvAhUaWiLaJAaQ9KQHFGa6aVUk5KC1jeAI+OKfDbhJMKMCljBjA3GrCEE59a/sZtnwFgZX4CGq2uWzXOkSxDlwNy/UVcJA9qazVhVjzwaZcHaSZydzdRwWFnI3GyBRk9M/5Brx/xJf3OueIlnkLGMPtRfQdB/jXq3iuDcv2eNv3auQPYN1H864CDSDFcSM4x5bNn6A4r4rEz/etHvUY+4mbV27W3w9jXj91O+wH0LA4/U1S8Daeh0qKNRwjMqj2zUXiSVjocVgo5ZfMZR2y2QPyArrPA+nmK0MRBzkP09QKjm6HRSRdsLm80+QbSxUVek8XSKCG5/GrNzZqEPHIrnNUtwGIwPyqmmaxnqV9f8S3N0jJGSgYY4615v4i059Ts54ppAglGzexwEB4z9K7o2TSMcDikn0E3FjJEU4cbTx2qVoaT95WPPvDHh+XSha299ECYGa2lHZl6Zz75FenaVey6bCdKu28wIubeVh96M+vrjofpWZpXgrXtLspTrcwbSrlNsJJ3SxYHysfQY/HGKY968yy6Dq22PVLMb4Zv4ZVPAcEdjwCPXmqkr7nAnYuz3T296L+2bbhh5i/yb3r1TwveR6jpMd5EAufldB/Cw6/geteI6fcyyCSGYHO3Bz6f/rr1H4SyzR6LK4J2u+CPcd6+ezPIf7YfsFLlfc3+s+whzs7ZcbRg+1WI0ym52CKO9NjELpvaVV9RVK/uvNkCxkhUFfNcPeHuKnj5Qx0bU49e5GKzanGknTerL/7lzhJOffvR5Umfu1kiRywA4pGupUfZvb86+3xvhjl1afNRk4LscFLOakV76uUJIc8E8U5SqLg0/l2CqCSTgAdTXR6H4fKn7TfJ86/djPIHufU1+i1KqgtTyUrmHbWN3dMBFGdp/jbgVen0ZLO1Z5pBNK33QBgL/jXSSRBXBwAO1E1qJXV5F/dopdifavLr4qco2Wh0U6aTuzzXxXaafpdoounAlncDnsT0+lcnrenbwzxIAjwiQ/7Rz0qT4w3L3cr722c7kA4x/d/xqLRdWhudKg885dQUfHcev6frXy9WSlN2PcowaijnbWwku9dKygYA/wAMV6ZounGG4chWGVAGe/H/ANauSieEeJJljGUbbtI78D/69exw2Im8MxXkagSW+d3P8BP9DzTpR53p0NOf2dvM5m7gwhJHaudubFppDjp9K7G+UNFx3FVre0VV3HBre9zRQ6nNwaSsYX5ck+1aMWnoIyu3t1xxWubcE5qxbwNPPHbRj5pGCj296lq5otFdmhq8Nre+CY5jBszZgkN13KuM/jXz5cWZ1OOO5AIkgLmEj7yD+KP6d6+mr/TvtenTxRKVt4oCqD14x/Svmq+v/wCxPENvYTIV/wBLeOUdOo4/nV4m8WjzcPaakSnS2ttNuLucbXAJz+AP869F+GMa3Xh+N7fC7gWJPTNcn4tvYb/Rpre1Kgyvsx7bea774HfZo9Ajt1QMd/zZ7DHH9azwk3GvGcS8RC9JpmlMXtz5cqkH17H8arv907Tya7m7sFkT5lDDsCOMVy2pWT28xlhAKNklf8K+uw+LUmoy0Z89Uw7jqimFYooBwag2nz8MaSNmdy4OB6VIFCuWJzxXfqc9zV8F2pm1XzmHyRDgn+8eldhKvluwBBGc+9Y/g6ydNPV84aQl/wAO1dFexqyeYDgFcH6ivGxM+aZ3U42RmqokIkbG1OtOvmcafMxGAUwBS3ChI14+9JzT9RjY2Ew3ElhtXPqf8/pXLL4TZbnzx8RkaWfb95nOSfctXDTzPZzLHC5KW+5WCnIJJHH516T8SI3gmiuI0J25ZR2yBhQfxI/KuOstDZbW1VyGaWFp39yTx/n6181PSTPep6xRLolw8n9nzqx80NIhU99oyPz5r6V8HPDdaFAuPllh2sPYj/A14bHoq2aaYqKPMiieVz+IxXqfw5vQlt9lJ/1RwvPbqv6Gu3CLlqWZzYrWF0VLmBre5ltX+9E5U5/SmAYGK3vGduI76K8T7lwuG9mH+IrFqqkeWVj0KM1OCkNA4xWx4Wtt881zjlF8tOP4j1/T+dZC5Y7QDuPAHqa7rQLA2tvGjNwnzSe7nt+HArShDmkc2Nq8lO3VlydDDZeTFgPJ8gJ7e9fPn7QPgIrt1rTQfPjdQ+Ty20Zz9Rn9K+hVDTXJlf7o+4K5P4madJqGnLZW74kMnmr6ZA/r0/GumtT542PJo1OSdz5w8OwzXS/aG5G7bIueFYjnPpkevBr074aytpup/ZHGwsduDwCCcqfzyPxrz/zZNB1SaFodjhipVhw69dp9SO3sa7TwxrFleLG45aMjyznJX2z6fWvHj7k0z1JPnhY9qilDWkjDPCMRntgVmpBuuFyMCIbj9MU22v0n0uSaI5zGSeepp80ptrAsxPmTAH8Owr3oyuro8ZxaepxV4I4tRnEZ2x7zgUsK5c/NmodXic3hbGA2Tj8ajEvlgBM5PFfSUHzUos8uorTaPR7UeTGiKSNqgcHpitGCRDYzJ2UZHHSqatHG21VMjr3PCioncxM7dipIrwJanoLYtTR+cuwEAqd1O1EYsVC9RnP5Y/rUTeYGjkUr82PyNX5ohNFtA4xhgewxUy2KTPGPiTbJLPLGpz9nz8vbcyZWsvS9PE8VnCww/lIjDrnavI/Ous1bRp5NU1GKRS00kcbAdjtyM1leHIZLW+ENypDqccjHWvBrQbne3U9elJcm5o3Wnq9+XUDaIFix9R/9ajw+32C9iZiwSRdj+zDp+hFdNa2aiSaKRRtcAo3sKz7vTSSRtIZWzj1+ldbpNWkjH2ya5WdNq0a6h4fkjA3SxjzE98c/yzXGJIp+nWui0G8uE/cSruCjapx1HpXPatb/AGPVZotpOTuiB/uk8D+lPEapSOnAzteDNzwlYvdXTXWNqwHCk9Nx/wAK7EtHa2+1SW/Hqao6HZmy06GB8Btu5z/tHr/h+FT3KiWZYS+3PXiuujDkijz8VV9pUbJLYu3znrnJrPuRv1qPep+RST+NarkQwhFIAHJJrNUia+aYcYGBn861OY8/+Lvw/TV7dtQ0zaLpR80OceYPY9mHY/hXiFqdS8NayVuYXCliHBXAf1x/teq/lX1rJ82VbvXD+OPCNpqlylwVKuQVbgFX7jIPWuOvhefWO51UcTyaPYyfCeqxXFkvlSb4psEYOfqK6q+n+0MGKj5a4bR9Ei0O43xIdrSAFQTjOeortWU+Tujyyd/UVph4ShC0iKsoyldGRqMaFlYdQOlZYUlydvTpWnqXqCMVUJBUY9K9/Azfs7djy8TG0j0QRKJWYkncTz6VUmDmORGXlc4PXIq4Tg/SoZJXEixALtbrn3rzDrI9PdpBBI3XYv8AKtiFmAyKx7DCrGo7LitSFg3DfKR057UMm5HcadbXF3FeOp82EEZ6ZB6g006bZG6+0Nbxs+AAxXpVpnIO0HGOT70D7u7IFZuKL5mVNTgDwApGoZTngYyKotakqHC7k28j0rV3EkLjr69hULwlrhmjZoyOmBxQojuQQ28YaNwvGKg1bRxea3pl8ApigY+aDxnHK/rWlDloXWRU3o2ckYqWM7oyq8Ht/wDWqZ01JWLhUcXdEu/PJI9eKgiAMpnJ6/d9qSQgRhVyzE4A71LAMMcYLgfgPaqIGTspUq+cv19hVaCMx7i/3qtNGDDls7jz71DOyLGkbdD1PpQK5Asw81iefQVT1F/NtiO/b60+UiN2BPI7+tZ012EhxnexPQcUxFG8hR7uzgwMiQs34VZMLCZWH3MZqjpZkm1pnkbhY+ABgDJrbRQ0xBPy96rcdzn9YTfCHVQoPBA9awVlbByeldTriBXdQPkIyK4OWeRJGH+0a9LLbtyicuLdkmf/2Q==" alt="Angel Scheid"><div><div class="ref-name">Angel Scheid</div><div class="ref-role">Chief Growth Officer · jetfuel.agency</div></div></a>
-  <a class="ref-card" href="https://www.linkedin.com/in/tommyswanson/" target="_blank" rel="noopener"><img class="ref-avatar" src="data:image/jpeg;base64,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" alt="Tommy Swanson"><div><div class="ref-name">Tommy Swanson</div><div class="ref-role">CMO · Daily Wire</div></div></a>
-</div>
-  </div>
-
-<script>
-// ── SCROLL NAV ──
-function scrollToId(id) {
-  var el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: 'smooth' });
-}
-// anchor nav click handler
-document.querySelectorAll('.nav-link[href^="#"]').forEach(function(a) {
-  a.addEventListener('click', function(e) {
-    e.preventDefault();
-    scrollToId(this.getAttribute('href').slice(1));
-  });
-});
-// legacy showPage calls from work cards
-function showPage(id) { scrollToId(id); }
-
-// ── SCROLL SPY ──
-var sections = ['home','morpheus','aiworkflows','modeling','resume'];
-var navIds   = ['nav-home','nav-morpheus','nav-aiworkflows','nav-models','nav-resume'];
-var mnavIds  = ['mnav-home','mnav-morpheus','mnav-aiworkflows','mnav-models','mnav-resume'];
-function updateNav() {
-  var scrollY = window.scrollY + 80;
-  var active = 0;
-  sections.forEach(function(id, i) {
-    var el = document.getElementById(id);
-    if (el && el.offsetTop <= scrollY) active = i;
-  });
-  navIds.forEach(function(nid, i) {
-    var el = document.getElementById(nid);
-    if (el) el.classList.toggle('active', i === active);
-  });
-  mnavIds.forEach(function(nid, i) {
-    var el = document.getElementById(nid);
-    if (el) el.classList.toggle('active', i === active);
-  });
-}
-window.addEventListener('scroll', updateNav, { passive: true });
-updateNav();
-
-// ── INTERSECTION OBSERVER — fade-in + init triggers ──
-var inited = { chart: false, bars: false, scenario: false, forecast: false };
-var sectionObs = new IntersectionObserver(function(entries) {
-  entries.forEach(function(e) {
-    if (!e.isIntersecting) return;
-    var id = e.target.id;
-    if (id === 'morpheus' && !inited.chart) { inited.chart = true; setTimeout(initChart, 100); }
-    if ((id === 'morpheus' || id === 'aiworkflows') && !inited.bars) { inited.bars = true; setTimeout(initBars, 200); }
-    if (id === 'modeling' && !inited.scenario) { inited.scenario = true; setTimeout(initScenario, 100); setTimeout(initForecast, 150); }
-  });
-}, { threshold: 0.05 });
-sections.forEach(function(id) {
-  var el = document.getElementById(id);
-  if (el) sectionObs.observe(el);
-});
-
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); } });
-}, { threshold: .08 });
-document.querySelectorAll('.fi').forEach(el => obs.observe(el));
-
-// ── BAR CHART ──
-function initBars() {
-  document.querySelectorAll('.bar-fill').forEach((b, i) => {
-    b.style.width = '0%';
-    setTimeout(() => { b.style.width = b.dataset.w + '%'; }, i * 120);
-  });
-}
-
-// ── ADOPTION CHART ──
-let chartInited = false;
-function initChart() {
-  if (chartInited) return; chartInited = true;
-  const canvas = document.getElementById('chart-canvas');
-  const tooltip = document.getElementById('chart-tooltip');
-  if (!canvas) return;
-  const dpr = window.devicePixelRatio || 1;
-  const DATA = {
-    months: ['Jul 2026','Aug 2026','Sep 2026','Oct 2026','Nov 2026*'],
-    series: [
-      {label:'CIP',      color:'#4FE0AE', values:[919,983,1731,6375,6134], r:5},
-      {label:'CPT',      color:'#3B82F6', values:[735,644,644,1033,788],   r:4},
-      {label:'morpheus', color:'#AAAAAA', values:[381,603,493,223,165],    r:3}
-    ]
-  };
-  const PAD = {top:48,right:20,bottom:40,left:60};
-  let W=0, H=260;
-  function getW(){ return canvas.parentElement.clientWidth - 56; }
-  function xS(i){ return PAD.left + (i/(DATA.months.length-1))*(W-PAD.left-PAD.right); }
-  function yS(v){ return PAD.top + (H-PAD.top-PAD.bottom)*(1-v/7000); }
-  function draw(hi){
-    hi = hi === undefined ? -1 : hi;
-    const ctx = canvas.getContext('2d');
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.scale(dpr,dpr);
-    // Grid lines
-    [0,1000,2000,3500,5000,7000].forEach(v=>{
-      const y=yS(v);
-      ctx.beginPath(); ctx.strokeStyle=v===0?'#E5E5E5':'#F0F0F0'; ctx.lineWidth=1;
-      ctx.moveTo(PAD.left,y); ctx.lineTo(W-PAD.right,y); ctx.stroke();
-      ctx.fillStyle='#888'; ctx.font='11px Inter,sans-serif'; ctx.textAlign='right';
-      ctx.fillText(v>=1000?(v/1000)+'K':v, PAD.left-8, y+4);
-    });
-    // X-axis labels
-    ctx.fillStyle='#888'; ctx.textAlign='center';
-    DATA.months.forEach((m,i)=>ctx.fillText(m,xS(i),H-8));
-    // Sep 2026 cutover annotation (index 2)
-    const cutX = xS(2);
-    // Label first — sits at the very top of the chart area
-    ctx.fillStyle='#0066FF'; ctx.font='600 10px Inter,sans-serif'; ctx.textAlign='center';
-    ctx.fillText('CIP productized', cutX, PAD.top-6);
-    // Dashed vertical line from just below the label down to x-axis
-    ctx.beginPath(); ctx.strokeStyle='#0066FF'; ctx.lineWidth=1.5; ctx.setLineDash([5,4]);
-    ctx.moveTo(cutX, PAD.top+2); ctx.lineTo(cutX, H-PAD.bottom); ctx.stroke(); ctx.setLineDash([]);
-    // Hover crosshair
-    if(hi>=0){
-      ctx.beginPath(); ctx.strokeStyle='#D0D0D0'; ctx.lineWidth=1; ctx.setLineDash([4,3]);
-      ctx.moveTo(xS(hi),PAD.top); ctx.lineTo(xS(hi),H-PAD.bottom); ctx.stroke(); ctx.setLineDash([]);
-    }
-    DATA.series.forEach(s=>{
-      const pts=s.values.map((v,i)=>({x:xS(i),y:yS(v)}));
-      ctx.beginPath(); ctx.strokeStyle=s.color; ctx.lineWidth=s===DATA.series[0]?2.5:1.8;
-      ctx.lineJoin="round"; ctx.lineCap="round";
-      pts.forEach((p,i)=>{ if(i===0){ctx.moveTo(p.x,p.y);}else{const pv=pts[i-1],cpx=(pv.x+p.x)/2;ctx.bezierCurveTo(cpx,pv.y,cpx,p.y,p.x,p.y);}});
-      ctx.stroke();
-      pts.forEach((p,i)=>{
-        const r=hi===i?s.r+2:s.r;
-        ctx.beginPath(); ctx.fillStyle=s.color; ctx.arc(p.x,p.y,r,0,Math.PI*2); ctx.fill();
-        if(hi===i){ctx.beginPath();ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.stroke();}
-      });
-    });
-    ctx.setTransform(1,0,0,1,0,0);
-  }
-  function findIdx(cx){const rect=canvas.getBoundingClientRect();let best=-1,bestD=50;DATA.months.forEach((_,i)=>{const d=Math.abs(xS(i)-(cx-rect.left));if(d<bestD){bestD=d;best=i;}});return best;}
-  function showTip(cx,cy,idx){
-    if(idx<0){tooltip.style.opacity=0;return;}
-    let h='<div style="font-size:11px;font-weight:600;color:#0066FF;letter-spacing:.06em;margin-bottom:8px;">'+DATA.months[idx].toUpperCase()+'</div>';
-    DATA.series.forEach(s=>{h+='<div style="display:flex;align-items:center;gap:8px;padding:2px 0;"><div style="width:8px;height:8px;border-radius:50%;background:'+s.color+';flex-shrink:0;"></div><span style="color:#555;min-width:76px;font-size:12px;">'+s.label+'</span><strong style="color:#0A0A0A;margin-left:auto;font-size:13px;">'+s.values[idx].toLocaleString()+'</strong></div>';});
-    tooltip.style.background='#fff'; tooltip.style.boxShadow='0 4px 16px rgba(0,0,0,.1)'; tooltip.innerHTML=h; tooltip.style.opacity=1;
-    const cr=tooltip.parentElement.getBoundingClientRect();
-    let left=(cx-cr.left)+16; if(left+190>cr.width-28) left=(cx-cr.left)-200;
-    tooltip.style.left=Math.max(0,left)+'px'; tooltip.style.top=(cy-cr.top-60)+'px';
-  }
-  canvas.addEventListener('mousemove',e=>{const i=findIdx(e.clientX);draw(i);showTip(e.clientX,e.clientY,i);});
-  canvas.addEventListener('mouseleave',()=>{draw(-1);tooltip.style.opacity=0;});
-  canvas.addEventListener('touchmove',e=>{e.preventDefault();const t=e.touches[0];const i=findIdx(t.clientX);draw(i);showTip(t.clientX,t.clientY,i);},{passive:false});
-  canvas.addEventListener('touchend',()=>{draw(-1);tooltip.style.opacity=0;});
-  function resize(){W=getW();canvas.style.width=W+'px';canvas.style.height=H+'px';canvas.width=W*dpr;canvas.height=H*dpr;draw(-1);}
-  window.addEventListener('resize',resize); resize();
-}
-
-// ── SCENARIO PLANNER ──
-var currentScenario = 'today';
-var scenarioDefs = {
-  today:   {anRate:0.15, otherRate:0, label:'15% on channel network spend only', color:'#E5675E'},
-  flat:    {anRate:0.05, otherRate:0.05, label:'5% flat on all paid spend', color:'#4FE0AE'},
-  tworate: {anRate:0.10, otherRate:0.03, label:'10% on channel network, 3% on other paid', color:'#3B82F6'},
-  agency:  {anRate:0.09, otherRate:0.09, label:'9% flat, no marketing retainer', color:'#F59E0B'}
-};
-function setScenario(id, el) {
-  currentScenario = id;
-  document.querySelectorAll('.sc-tab2').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active');
-  calcScenario();
-}
-function fmt(n){ return '$'+Math.round(n).toLocaleString(); }
-function calcScenario() {
-  const goal = parseFloat(document.getElementById('sc-goal').value)||700000;
-  const spend = parseFloat(document.getElementById('sc-spend').value)||16000000;
-  const anShare = (parseFloat(document.getElementById('sc-anshare').value)||20)/100;
-  const deals = parseFloat(document.getElementById('sc-deals').value)||30;
-  const sc = scenarioDefs[currentScenario];
-  const anSpend = spend * anShare;
-  const otherSpend = spend * (1-anShare);
-  const danFee = anSpend*sc.anRate + otherSpend*sc.otherRate;
-  const diff = danFee - goal;
-  const reach = 10000*3*deals;
-  const platform = 2000*3*deals;
-  const totalRev = danFee + reach + platform;
-  const isPos = diff >= 0;
-  document.getElementById('sc-results').innerHTML =
-    '<div class="sc-result"><div class="sc-result-n '+(isPos?'positive':'negative')+'">'+(isPos?'+':'')+fmt(diff)+'</div><div class="sc-result-l">vs. fee goal ('+fmt(goal)+')</div></div>'+
-    '<div class="sc-result"><div class="sc-result-n" style="color:#0066FF">'+fmt(danFee)+'</div><div class="sc-result-l">media fees this quarter</div></div>'+
-    '<div class="sc-result"><div class="sc-result-n" style="color:var(--text)">'+fmt(totalRev)+'</div><div class="sc-result-l">total DealMaker revenue</div></div>'+
-    '<div class="sc-result"><div class="sc-result-n" style="color:var(--text)">'+(Math.round(anShare*100))+'/'+(Math.round((1-anShare)*100))+'</div><div class="sc-result-l">channel network / other paid split</div></div>';
-  document.getElementById('sc-formula').innerHTML = '<strong style="color:var(--text)">Structure:</strong> '+sc.label+'<br>Ad network: '+fmt(anSpend)+' · Other paid: '+fmt(otherSpend)+'<br>Reach ('+deals+' deals × 3mo): '+fmt(reach)+' · Platform: '+fmt(platform);
-}
-
-// ── Q2 FORECAST ──
-var currentForecast = 'mix';
-function setForecast(id, el) {
-  currentForecast = id;
-  document.querySelectorAll('.fc-tab2').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active');
-  renderForecast();
-}
-// Redacted proportional data: channel mix and gap data, scaled
-var fcData = {
-  mix: [
-    {label:'Paid Social', pct:60, val:'~60%', color:'blue'},
-    {label:'channel network',  pct:34, val:'~34%',  color:'blue'},
-    {label:'Email & SMS', pct:22, val:'~22%',  color:'gold'},
-    {label:'Search',      pct:8,  val:'~8%',  color:'blue'},
-    {label:'Programmatic',pct:10, val:'~10%',  color:'blue'},
-    {label:'Affiliate',   pct:22, val:'~22%',  color:'gold'},
-  ],
-  gap: [
-    {label:'Deal Group A', pct:88, val:'Above target', color:'blue'},
-    {label:'Deal Group B', pct:72, val:'Above target',  color:'blue'},
-    {label:'Deal Group C', pct:55, val:'Near target',  color:'gold'},
-    {label:'Deal Group D', pct:45, val:'Below target',  color:'gold'},
-    {label:'Deal Group E', pct:30, val:'Below target',  color:'gold'},
-    {label:'Others',       pct:20, val:'Below target',  color:'gold'},
-  ]
-};
-var fcSummary = {
-  mix:  [{n:'~$XXM', l:'Illustrative total budget'},{n:'~2.X×', l:'Illustrative blended ROAS'},{n:'50+', l:'Account groups modeled'}],
-  gap:  [{n:'~$XM',  l:'Illustrative bottom-up gap'},{n:'~$XXM', l:'Illustrative top-down target'},{n:'~$XXM', l:'Illustrative bottom-up total'}]
-};
-function renderForecast() {
-  const rows = fcData[currentForecast];
-  document.getElementById('fc-bars').innerHTML = rows.map(r=>
-    '<div class="ch-row"><span class="ch-label">'+r.label+'</span><div class="ch-track"><div class="'+(r.color==='blue'?'ch-fill-blue':'ch-fill-gold')+'" style="width:'+r.pct+'%"></div></div><span class="ch-val">'+r.val+'</span></div>'
-  ).join('');
-  const sum = fcSummary[currentForecast];
-  document.getElementById('fc-summary').innerHTML = sum.map(s=>
-    '<div class="fs-cell"><div class="fs-n">'+s.n+'</div><div class="fs-l">'+s.l+'</div></div>'
-  ).join('');
-}
-function initForecast() { calcScenario(); renderForecast(); }
-function initScenario() { calcScenario(); }
-
-// init on load
-document.addEventListener('DOMContentLoaded', () => {
-  calcScenario();
-  renderForecast();
-});
-
-
-
-
-
-
-</script>
-
-<style>
-/* MOBILE BOTTOM NAV */
-
-
-/* ── Logo strips ── */
-.logo-strip{display:flex;flex-wrap:wrap;align-items:center;gap:32px;margin-top:32px;}
-.logo-strip-label{font-size:12px;font-weight:600;color:var(--mid);letter-spacing:.07em;text-transform:uppercase;margin-bottom:16px;}
-.logo-item{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.7;transition:opacity .2s;}
-.logo-item:hover{opacity:1;}
-.logo-img{width:36px;height:36px;object-fit:contain;border-radius:6px;filter:grayscale(100%);}
-.logo-item:hover .logo-img{filter:grayscale(0%);}
-.logo-name{font-size:11px;color:var(--mid);font-weight:500;text-align:center;}
-/* Employer logos — slightly larger */
-.logo-employer .logo-img{width:32px;height:32px;}
-/* Partner logos */
-.logo-partner .logo-img{width:28px;height:28px;}
-/* Logo row for resume roles */
-.resume-role-logo{width:28px;height:28px;object-fit:contain;border-radius:5px;border:1px solid var(--rule);flex-shrink:0;filter:grayscale(20%);}
-.resume-role-header{display:flex;align-items:center;gap:14px;}
-.resume-role-header-text{flex:1;}
-/* Home career strip */
-.career-logo-strip{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px;}
-.career-logo-pill{display:flex;align-items:center;gap:8px;padding:7px 12px;background:#fff;border:1px solid var(--rule);border-radius:8px;font-size:12px;font-weight:500;color:var(--mid);transition:border-color .15s,color .15s;}
-.career-logo-pill:hover{border-color:#0066FF;color:#0066FF;}
-.career-logo-pill img{width:18px;height:18px;object-fit:contain;border-radius:3px;}
-
-
-/* ── Case study layout ── */
-.cs-label{font-size:12px;font-weight:700;color:#0066FF;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;}
-.cs-h{font-family:'Inter',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.03em;margin-bottom:10px;color:var(--text);}
-.cs-p{font-size:15px;color:var(--mid);line-height:1.72;margin-bottom:36px;max-width:72ch;}
-.cs-layout{display:grid;grid-template-columns:380px 1fr;gap:48px;align-items:start;}
-.cs-left{}
-.cs-right{}
-/* Input rows */
-.sc-row{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
-.sc-input-wrap{position:relative;display:flex;align-items:center;}
-.sc-prefix{position:absolute;left:12px;font-size:14px;color:var(--mid);pointer-events:none;}
-.sc-suffix{position:absolute;right:12px;font-size:14px;color:var(--mid);pointer-events:none;}
-.sc-dollar{padding-left:28px !important;}
-/* Scenario tabs — card style */
-.sc-tabs-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px;}
-.sc-tab2{background:#fff;border:1.5px solid var(--rule);border-radius:8px;padding:12px 10px 10px;cursor:pointer;transition:border-color .15s,background .15s;text-align:center;display:flex;flex-direction:column;gap:4px;}
-.sc-tab2:hover{border-color:var(--rule);}
-.sc-tab2.active{border-color:#0066FF;background:#EEF4FF;}
-.sc-tab2{font-size:13px;font-weight:600;color:var(--text);}
-.sc-tab2 span{font-size:11px;font-weight:400;color:var(--dim);display:block;}
-.sc-tab2.active span{color:#0066FF;}
-/* Results */
-.sc-results2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px;}
-.sc-result{background:#F7F9FF;border-radius:8px;padding:16px 20px;}
-/* Forecast tabs — vertical */
-.fc-tabs-col{display:flex;flex-direction:column;gap:8px;}
-.fc-tab2{background:#fff;border:1.5px solid var(--rule);border-radius:8px;padding:14px 18px;cursor:pointer;text-align:left;font-size:14px;font-weight:500;color:var(--mid);transition:all .15s;}
-.fc-tab2:hover{border-color:var(--rule);color:var(--text);}
-.fc-tab2.active{border-color:#0066FF;background:#EEF4FF;color:#0066FF;font-weight:600;}
-/* Q3 stats */
-.cs-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border-radius:10px;overflow:hidden;}
-.cs-stat{background:#fff;padding:20px 22px;}
-.cs-stat-n{font-family:'Inter',sans-serif;font-size:28px;font-weight:800;color:#0066FF;letter-spacing:-.04em;line-height:1;margin-bottom:5px;}
-.cs-stat-l{font-size:13px;color:var(--mid);}
-/* Q3 bars */
-.cs-bar-label{font-size:12px;font-weight:600;color:var(--mid);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;}
-.cs-bars{display:flex;flex-direction:column;gap:0;}
-.cs-bar-row{display:grid;grid-template-columns:180px 1fr 110px;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--rule);}
-.cs-bar-row:last-child{border-bottom:1px solid var(--rule);}
-.cs-bar-name{font-size:14px;color:var(--text);}
-.cs-bar-track{background:#E5E5E5;border-radius:3px;height:8px;overflow:hidden;}
-.cs-bar-fill{height:100%;border-radius:3px;}
-.cs-bar-tag{font-size:12px;font-weight:500;text-align:right;}
-.cs-tag-primary{color:#0066FF;}
-.cs-tag-acct{color:#0066FF;}
-.cs-tag-en{color:#F59E0B;}
-/* Note */
-.cs-note{font-size:13px;color:var(--dim);line-height:1.65;padding:14px 18px;background:#F7F7F7;border-radius:8px;border-left:2px solid var(--rule);}
-
-
-.work-card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid var(--rule);}
-.work-card-stat{font-size:13px;color:var(--mid);}
-.work-card-stat strong{color:var(--text);font-weight:700;}
-.work-card-arrow{width:28px;height:28px;border-radius:50%;background:#EEF4FF;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.work-card-arrow svg{width:14px;height:14px;stroke:#0066FF;fill:none;}
-
-</style>
-</section>
-
-<nav class="mobile-nav" id="mobile-nav">
-  <button class="mobile-nav-btn active" id="mnav-home" onclick="scrollToId('home')">
-    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke-linecap="round" stroke-linejoin="round"/><polyline points="9 22 9 12 15 12 15 22" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Home
-  </button>
-  <button class="mobile-nav-btn" id="mnav-morpheus" onclick="scrollToId('morpheus')">
-    <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    morpheus
-  </button>
-  <button class="mobile-nav-btn" id="mnav-aiworkflows" onclick="scrollToId('aiworkflows')">
-    <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    AI
-  </button>
-  <button class="mobile-nav-btn" id="mnav-models" onclick="scrollToId('modeling')">
-    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="3" width="7" height="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="14" width="7" height="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="14" width="7" height="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Models
-  </button>
-  <button class="mobile-nav-btn" id="mnav-resume" onclick="scrollToId('resume')">
-    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="7" r="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Resume
-  </button>
-
-
-</nav>
-<footer style="padding:20px 80px;border-top:1px solid var(--rule);background:var(--bg);"><p style="font-size:12px;color:var(--dim);margin:0;">This portfolio contains redacted versions of real work. Client names and financial figures have been anonymized or scaled where noted.</p></footer>
-
-<!-- Mobile gate for Morpheus demo -->
-<div id="mobile-gate" style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,0.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:24px;">
-  <div style="background:#fff;border-radius:16px;padding:32px 28px;max-width:340px;width:100%;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,0.25);">
-    <div style="width:48px;height:48px;background:#EEF2FF;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B5BDB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-    </div>
-    <p style="font-size:18px;font-weight:700;color:#111;margin:0 0 10px;line-height:1.3;">Built for desktop</p>
-    <p style="font-size:14px;color:#666;line-height:1.6;margin:0 0 24px;">Morpheus is a data-dense analytics platform. It's not optimized for mobile — open it on a laptop or desktop for the full experience.</p>
-    <div style="display:flex;flex-direction:column;gap:10px;">
-      <button onclick="closeMobileGate()" style="padding:12px;background:#111;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">Got it, go back</button>
-      <button onclick="proceedToDemo()" style="padding:12px;background:transparent;color:#888;border:1px solid #ddd;border-radius:8px;font-size:13px;cursor:pointer;">Open anyway</button>
-    </div>
-  </div>
-</div>
-
-<script>
-var _demoUrl='https://morpheus-demo-kappa.vercel.app';
-function openDemo(e){
-  var mobile=window.innerWidth<1024||/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
-  if(mobile){
-    e.preventDefault();
-    var g=document.getElementById('mobile-gate');
-    g.style.display='flex';
-    return false;
-  }
-  return true;
-}
-function closeMobileGate(){
-  document.getElementById('mobile-gate').style.display='none';
-}
-function proceedToDemo(){
-  document.getElementById('mobile-gate').style.display='none';
-  window.open(_demoUrl,'_blank','noopener');
-}
-document.getElementById('mobile-gate').addEventListener('click',function(e){
-  if(e.target===this)closeMobileGate();
-});
-</script>
-
-</body>
+    </footer>
+  </body>
 </html>

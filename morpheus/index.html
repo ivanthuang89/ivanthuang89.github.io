@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>morpheus | Ivan Huang</title>
+    <meta
+      name="description"
+      content="Morpheus is an AI-powered media intelligence platform I designed and built to transform how DealMaker&#x27;s marketing organization operates. It unifies campaign analytics, creative intelligence, media planning, and automated reporting into a single platform."
+    />
+    <link rel="canonical" href="https://ivanthuang89.github.io/morpheus/" />
+    <meta property="og:title" content="morpheus | Ivan Huang" />
+    <meta
+      property="og:description"
+      content="Morpheus is an AI-powered media intelligence platform I designed and built to transform how DealMaker&#x27;s marketing organization operates. It unifies campaign analytics, creative intelligence, media planning, and automated reporting into a single platform."
+    />
+    <meta property="og:image" content="https://ivanthuang89.github.io/og-portfolio-v2.jpg" />
+    <meta property="og:url" content="https://ivanthuang89.github.io/morpheus/" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://ivanthuang89.github.io/og-portfolio-v2.jpg" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="stylesheet" href="/assets/site.css" />
+    <script defer src="/assets/site.js"></script>
+    <script defer src="/assets/morpheus.js"></script>
+  </head>
+  <body class="morpheus">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/" aria-label="Ivan Huang — home">
+          <span class="monogram">I</span>
+          Ivan Huang
+        </a>
+        <nav id="navigation" aria-label="Main">
+          <a href="/">Home</a>
+          <a href="/morpheus/" aria-current="page">morpheus</a>
+          <a href="/ai-workflows/">AI Workflows</a>
+          <a href="/transformation/">Transformation</a>
+          <a href="/resume/">Resume</a>
+        </nav>
+        <div class="contact-links">
+          <a
+            href="https://www.linkedin.com/in/ivanthuang/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
+            <svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+              />
+            </svg>
+          </a>
+          <a href="mailto:ivan.t.huang@gmail.com" aria-label="Email">
+            <svg
+              class="icon"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+            </svg>
+          </a>
+          <a href="sms:16265920334" aria-label="Text me">
+            <svg
+              class="icon"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"
+              />
+            </svg>
+          </a>
+        </div>
+        <button
+          type="button"
+          id="menu"
+          aria-label="Open navigation"
+          aria-controls="navigation"
+          aria-expanded="false"
+        >
+          <svg
+            class="icon"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 5h16" />
+            <path d="M4 12h16" />
+            <path d="M4 19h16" /></svg
+          ><svg
+            class="icon"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="hero paper sub">
+        <div class="wrap">
+          <div class="enter">
+            <p class="eyebrow blue">PLATFORM ENGINEERING</p>
+            <h1>morpheus</h1>
+            <p class="lead">
+              Morpheus is an AI-powered media intelligence platform I designed and built to transform how
+              DealMaker's marketing organization operates. It unifies campaign analytics, creative intelligence,
+              media planning, and automated reporting into a single platform.
+            </p>
+            <p class="lead">
+              Within four months, Morpheus became the company's #1 internal tool and was subsequently productized
+              into CIP, DealMaker's most-used external product.
+            </p>
+            <p class="small"><em>The demo below uses illustrative data for demonstration purposes only.</em></p>
+            <div class="actions">
+              <a
+                class="button primary"
+                href="https://morpheus-demo-kappa.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg
+                  class="icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M15 3h6v6" />
+                  <path d="M10 14 21 3" />
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                </svg>
+                View illustrative demo
+              </a>
+              <span class="desktop-hint">
+                <svg
+                  class="icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="20" height="14" x="2" y="3" rx="2" />
+                  <line x1="8" x2="16" y1="21" y2="21" />
+                  <line x1="12" x2="12" y1="17" y2="21" />
+                </svg>
+                Best viewed on desktop
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="band">
+        <div class="wrap">
+          <div class="heading reveal"><h2>What adoption looked like</h2></div>
+          <ul class="adoption reveal">
+            <li>
+              <p class="big">
+                #1
+                <span class="blue">of 15</span>
+              </p>
+              <h3>Most-used internal app</h3>
+              <p class="small">
+                Stoda quarterly review, July 2026. 64 unique users in a two-week window, up 20% month over month.
+              </p>
+            </li>
+            <li>
+              <p class="big">6<span class="blue">×</span></p>
+              <h3>Visits vs the prior leader</h3>
+              <p class="small">Oct 2026: 6,375 visits vs CPT's 1,033 — a tool with a 14-month head start.</p>
+            </li>
+            <li>
+              <p class="big">16<span class="blue">K</span></p>
+              <h3>Product visits in 5 months</h3>
+              <p class="small">CPT needed 14 months to reach 5,730. CIP tripled that in a third of the time.</p>
+            </li>
+            <li>
+              <p class="big">68<span class="blue">%</span></p>
+              <h3>Of all Stoda internal traffic</h3>
+              <p class="small">morpheus and one other app accounted for 68% of visits across 15 production apps.</p>
+            </li>
+            <li>
+              <p class="big">4<span class="blue">mo</span></p>
+              <h3>To category leader</h3>
+              <p class="small">Displaced a 14-month incumbent.</p>
+            </li>
+            <li>
+              <p class="big">
+                CIP
+                <span class="blue"></span>
+              </p>
+              <h3>Productized into a company product</h3>
+              <p class="small">
+                DealMaker's product team launched CIP from morpheus in Sep 2026. By Oct 2026 it was the most-used
+                tool company-wide — internal and external.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="band dark chart">
+        <div class="wrap">
+          <div class="chart-top flex">
+            <div>
+              <h2>Monthly visits, Jul–Nov 2026</h2>
+              <p>Hover or tap to explore</p>
+            </div>
+            <ul class="legend">
+              <li>CIP (productized)</li>
+              <li>CPT (prior leader)</li>
+              <li>morpheus (internal)</li>
+            </ul>
+          </div>
+          <div
+            id="plot"
+            role="group"
+            tabindex="0"
+            aria-label="Monthly visits. Use left and right arrow keys to explore each month."
+          >
+            <svg aria-hidden="true"></svg>
+            <div id="tooltip" aria-live="polite" hidden></div>
+          </div>
+          <table class="sr-only" id="visits">
+            <caption>Monthly visits, July to November 2026</caption>
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>CIP</th>
+                <th>CPT</th>
+                <th>morpheus</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Jul 2026</td>
+                <td>919</td>
+                <td>735</td>
+                <td>381</td>
+              </tr>
+              <tr>
+                <td>Aug 2026</td>
+                <td>983</td>
+                <td>644</td>
+                <td>603</td>
+              </tr>
+              <tr>
+                <td>Sep 2026</td>
+                <td>1731</td>
+                <td>644</td>
+                <td>493</td>
+              </tr>
+              <tr>
+                <td>Oct 2026</td>
+                <td>6375</td>
+                <td>1033</td>
+                <td>223</td>
+              </tr>
+              <tr>
+                <td>Nov 2026*</td>
+                <td>6134</td>
+                <td>788</td>
+                <td>165</td>
+              </tr>
+            </tbody>
+          </table>
+          <small>*November through the 24th</small>
+        </div>
+      </section>
+      <section class="band blue-wash">
+        <div class="wrap">
+          <div class="report-title reveal">
+            <div>
+              <p class="eyebrow blue">THIRD-PARTY MEASUREMENT</p>
+              <h2>
+                <a href="https://www.linkedin.com/company/stoda-ai/" target="_blank" rel="noopener noreferrer">
+                  Stoda
+                </a>
+                usage reports
+              </h2>
+            </div>
+            <p class="intro">
+              Stoda tracks all DealMaker internal apps via Cloudflare edge analytics. morpheus held #1 across both
+              windows as the portfolio more than doubled.
+            </p>
+          </div>
+          <div class="reports reveal">
+            <article class="card report">
+              <p class="eyebrow">JUN 30 – JUL 13, 2026</p>
+              <h3>morpheus leads portfolio</h3>
+              <dl class="stats">
+                <div>
+                  <dt>visits · 14 days</dt>
+                  <dd>232</dd>
+                </div>
+                <div>
+                  <dt>unique people</dt>
+                  <dd>64</dd>
+                </div>
+                <div>
+                  <dt>portfolio total</dt>
+                  <dd>678</dd>
+                </div>
+                <div>
+                  <dt>apps tracked</dt>
+                  <dd>15</dd>
+                </div>
+              </dl>
+              <p class="rank">
+                <strong>#1 of 15</strong>
+                34% of all portfolio traffic
+              </p>
+            </article>
+            <span class="bridge" aria-hidden="true">6w</span>
+            <article class="card report">
+              <p class="eyebrow">AUG 7 – AUG 20, 2026</p>
+              <h3>Portfolio doubled — still #1</h3>
+              <dl class="stats">
+                <div>
+                  <dt>visits · 14 days</dt>
+                  <dd>192</dd>
+                </div>
+                <div>
+                  <dt>clients (deduplicated)</dt>
+                  <dd>31</dd>
+                </div>
+                <div>
+                  <dt>portfolio total</dt>
+                  <dd>1,044</dd>
+                </div>
+                <div>
+                  <dt>apps tracked</dt>
+                  <dd>23</dd>
+                </div>
+              </dl>
+              <p class="rank">
+                <strong>#1 of 23</strong>
+                Portfolio +54% — morpheus held rank
+              </p>
+            </article>
+          </div>
+          <p class="small report-note">
+            Visit count dip (232→192) reflects methodology: Report 2 deduplicates by network not raw IP, making the
+            audience figure more accurate. morpheus was active 10/14 days in both windows and ran an automated data
+            pipeline — no other app in the portfolio did both.
+          </p>
+        </div>
+      </section>
+      <section class="band">
+        <div class="wrap">
+          <div class="heading reveal">
+            <h2>How it was built</h2>
+            <p class="intro">666 commits, 9 months, built alongside a VP-level day job.</p>
+          </div>
+          <div class="halves reveal">
+            <div>
+              <p class="eyebrow">PLATFORM SURFACE · ESTIMATED COMMITS</p>
+              <ul class="bars reveal">
+                <li>
+                  <span>Publisher Hub</span>
+                  <span class="track" aria-hidden="true"><i style="--width: 88%" class="blue"></i></span>
+                  <span class="code">~220</span>
+                </li>
+                <li>
+                  <span>Paid Media</span>
+                  <span class="track" aria-hidden="true"><i style="--width: 72%" class="blue"></i></span>
+                  <span class="code">~180</span>
+                </li>
+                <li>
+                  <span>Planning Agent</span>
+                  <span class="track" aria-hidden="true"><i style="--width: 52%" class="blue"></i></span>
+                  <span class="code">~130</span>
+                </li>
+                <li>
+                  <span>DIS Matching</span>
+                  <span class="track" aria-hidden="true"><i style="--width: 48%" class="blue"></i></span>
+                  <span class="code">~120</span>
+                </li>
+                <li>
+                  <span>Infra / Deploy</span>
+                  <span class="track" aria-hidden="true"><i style="--width: 24%" class="blue"></i></span>
+                  <span class="code">~16</span>
+                </li>
+              </ul>
+              <dl class="stats build-stats">
+                <div>
+                  <dt>production deploys to AWS ECS</dt>
+                  <dd>159</dd>
+                </div>
+                <div>
+                  <dt>lines of TypeScript</dt>
+                  <dd>32K</dd>
+                </div>
+                <div>
+                  <dt>Mar–Nov 2026 · solo</dt>
+                  <dd>9mo</dd>
+                </div>
+                <div>
+                  <dt>person who built it</dt>
+                  <dd>1</dd>
+                </div>
+              </dl>
+            </div>
+            <div>
+              <p class="eyebrow">THE BUILD LOOP — EVERY FEATURE</p>
+              <ol class="steps">
+                <li>
+                  <h3>Identify the gap</h3>
+                  <p class="small">Campaign managers spending more time finding data than acting on it</p>
+                </li>
+                <li>
+                  <h3>Write the spec</h3>
+                  <p class="small">User story, data model, edge cases, acceptance criteria — before any code</p>
+                </li>
+                <li>
+                  <h3>Direct Claude Code</h3>
+                  <p class="small">One file, one problem, explicit criteria. Test locally before committing.</p>
+                </li>
+                <li>
+                  <h3>Review every diff</h3>
+                  <p class="small">Architecture decisions stayed with me. The agent executed, I designed.</p>
+                </li>
+                <li>
+                  <h3>Deploy to production</h3>
+                  <p class="small">GitHub Actions → Docker → AWS ECS. 159 times over 9 months.</p>
+                </li>
+              </ol>
+              <div class="integrations">
+                <p class="eyebrow">INTEGRATIONS</p>
+                <ul>
+                  <li>
+                    <svg aria-hidden="true" fill="#4285f4" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M11.9475 0c-1.1598.0021-2.0982.944-2.096 2.1038a2.1 2.1 0 00.356 1.166l.895-.8959a.884.884 0 11.565.564l-.895.895c.9593.6478 2.2621.3953 2.91-.564.6478-.9593.3953-2.262-.564-2.91A2.096 2.096 0 0011.9475 0zm-.835 6.1128a3.2629 3.2629 0 00-.653-1.965l-1.164 1.162a1.667 1.667 0 01-.318 2.012l.632 1.5449a3.2819 3.2819 0 001.503-2.754zm-3.2499 1.666h-.03c-.9217.0009-1.6697-.7455-1.6707-1.6673-.001-.9217.7454-1.6697 1.6672-1.6707a1.669 1.669 0 01.9195.275l1.152-1.152c-1.4069-1.141-3.4724-.9257-4.6135.4811s-.9257 3.4723.481 4.6135a3.2799 3.2799 0 002.7275.6652l-.633-1.5439v-.001zm4.1279 1.3359c-.728 0-1.452.106-2.15.315l.922 2.2519c2.6872-.6819 5.4184.9438 6.1002 3.631.6818 2.6873-.9439 5.4184-3.6311 6.1002s-5.4184-.9439-6.1002-3.631c-.5682-2.2394.4655-4.5774 2.5041-5.6643l-.91-2.2449c-3.6908 1.808-5.2173 6.2657-3.4093 9.9567l.0005.001c1.808 3.6909 6.2657 5.2173 9.9567 3.4093l.001-.0005c3.6913-1.8071 5.2187-6.2645 3.4116-9.9558a7.4417 7.4417 0 00-6.6865-4.1696h-.008l-.001.001z"
+                      />
+                    </svg>
+                    Looker
+                  </li>
+                  <li>
+                    <svg aria-hidden="true" fill="#0081fb" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"
+                      />
+                    </svg>
+                    Meta
+                  </li>
+                  <li>
+                    <svg aria-hidden="true" fill="#4285f4" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"
+                      />
+                    </svg>
+                    Sheets
+                  </li>
+                  <li>
+                    <svg aria-hidden="true" fill="#111111" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"
+                      />
+                    </svg>
+                    Anthropic
+                  </li>
+                  <li>
+                    <svg aria-hidden="true" fill="#ff7a59" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"
+                      />
+                    </svg>
+                    HubSpot
+                  </li>
+                  <li>
+                    <b aria-hidden="true" class="aws">aws</b>
+                    AWS ECS
+                  </li>
+                  <li>
+                    <svg aria-hidden="true" fill="#181717" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                      />
+                    </svg>
+                    GitHub
+                  </li>
+                  <li>
+                    <svg aria-hidden="true" fill="#f48120" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"
+                      />
+                    </svg>
+                    Cloudflare
+                  </li>
+                  <li>
+                    <svg aria-hidden="true" fill="#151515" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"
+                      />
+                    </svg>
+                    Next.js
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <a class="next-page" href="/ai-workflows/">
+        <div class="wrap flex">
+          <div>
+            <p class="eyebrow">Next chapter</p>
+            <strong>AI Workflows</strong>
+          </div>
+          <span class="circle">
+            <svg
+              class="icon"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </span>
+        </div>
+      </a>
+    </main>
+    <footer class="site-footer dark">
+      <div class="wrap">
+        <div class="flex">
+          <div>
+            <p class="eyebrow">Get in touch</p>
+            <a class="footer-email" href="mailto:ivan.t.huang@gmail.com">
+              <span>ivan.t.huang@gmail.com</span>
+              <svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </a>
+          </div>
+          <ul class="footer-info">
+            <li>Los Angeles, CA</li>
+            <li><a href="tel:6265920334">626-592-0334</a></li>
+            <li>
+              <a href="https://www.linkedin.com/in/ivanthuang/" target="_blank" rel="noopener noreferrer">
+                linkedin.com/in/ivanthuang
+              </a>
+            </li>
+          </ul>
+        </div>
+        <p class="disclosure">
+          This portfolio contains redacted versions of real work. Client names and financial figures have been
+          anonymized or scaled where noted.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
