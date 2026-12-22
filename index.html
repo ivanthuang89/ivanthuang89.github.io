@@ -85,18 +85,14 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;-webkit-transfor
 .hero-left-top{}
 .hero-eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:36px;}
 .hero-identity{display:flex;align-items:center;gap:14px;margin-bottom:28px;}
-.byline-avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--surface);outline:1px solid var(--rule);flex-shrink:0;}
-.byline-name{font-size:14px;font-weight:600;color:var(--ink);letter-spacing:-.01em;}
-.byline-role{font-size:12px;color:var(--dim);margin-top:1px;}
-h1{font-size:clamp(36px,4.2vw,72px);font-weight:300;line-height:.98;letter-spacing:-.04em;color:var(--ink);margin-bottom:0;}
+.byline-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1.5px solid var(--rule);flex-shrink:0;}
+.byline-name{font-size:13px;font-weight:600;color:var(--ink);letter-spacing:-.01em;}
+.byline-role{font-size:11px;color:var(--dim);margin-top:1px;}
+h1{font-size:clamp(32px,3.6vw,52px);font-weight:300;line-height:1.02;letter-spacing:-.03em;color:var(--ink);margin-bottom:0;}
 h1 strong{font-weight:800;}
 h1 em{font-style:normal;color:var(--blue);font-weight:300;}
-.hero-sub{font-size:15px;color:var(--mid);line-height:1.75;max-width:46ch;margin-top:28px;}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px;}
-.btn-pill-primary{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;text-decoration:none;padding:11px 24px;border-radius:999px;background:var(--ink);color:#fff;border:none;cursor:pointer;transition:background .15s;font-family:inherit;letter-spacing:-.01em;}
-.btn-pill-primary:hover{background:#333;}
-.btn-pill-ghost{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:11px 24px;border-radius:999px;border:1px solid var(--rule);color:var(--mid);background:none;cursor:pointer;transition:all .15s;font-family:inherit;text-decoration:none;}
-.btn-pill-ghost:hover{border-color:var(--ink);color:var(--ink);}
+.hero-sub{font-size:14px;color:var(--mid);line-height:1.75;max-width:44ch;margin-top:24px;}
+.hero-actions{display:none;}
 .btn-primary{font-size:13px;font-weight:600;text-decoration:none;padding:9px 22px;border-radius:5px;background:var(--ink);color:#fff;border:none;cursor:pointer;transition:background .15s;font-family:inherit;letter-spacing:-.01em;}
 .btn-primary:hover{background:#333;}
 .btn-ghost{font-size:13px;font-weight:500;padding:9px 22px;border-radius:5px;border:1px solid var(--rule);color:var(--mid);background:none;cursor:pointer;transition:all .15s;font-family:inherit;}
@@ -113,32 +109,31 @@ h1 em{font-style:normal;color:var(--blue);font-weight:300;}
 .cl-name{font-size:10px;font-weight:500;color:var(--dim);text-align:center;}
 
 /* ── STAT RAIL ── */
-.stat-rail{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border-radius:16px;overflow:hidden;border:1px solid var(--rule);margin:0 80px;}
-.sr-stat{padding:24px 20px;background:var(--surface);display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;}
-.sr-n{font-size:clamp(28px,3vw,42px);font-weight:800;letter-spacing:-.05em;color:var(--ink);line-height:1;}
-.sr-l{font-size:13px;color:var(--mid);line-height:1.3;max-width:16ch;}
+.stat-rail{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--surface);}
+.sr-stat{padding:28px 24px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;}
+.sr-stat:last-child{border-right:none;}
+.sr-n{font-size:clamp(32px,3.5vw,48px);font-weight:800;letter-spacing:-.05em;color:var(--blue);line-height:1;}
+.sr-l{font-size:13px;color:var(--mid);line-height:1.3;max-width:14ch;text-align:center;}
 
 /* ── WORK GRID ── */
 .work-section{padding:64px 80px;background:var(--surface);border-top:1px solid var(--rule);}
-.work-section-eyebrow{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:14px;}
-.work-section-heading{font-size:clamp(22px,2.4vw,32px);font-weight:800;letter-spacing:-.04em;color:var(--ink);margin-bottom:36px;max-width:50ch;}
-.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
-.wcard{background:var(--surface);cursor:pointer;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s,border-color .15s;position:relative;overflow:hidden;border:1px solid var(--rule);border-radius:16px;padding:24px 28px;}
-.wcard:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,87,255,.1);border-color:rgba(0,87,255,.35);}
-.wcard-head{padding:0;border:none;background:none;border-radius:0;}
-.wcard-tag{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:0;}
-.wcard-num{font-size:11px;font-weight:500;color:var(--dim);font-family:'Courier New',monospace;}
-.wcard-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
-.wcard-title{font-size:28px;font-weight:800;letter-spacing:-.04em;color:var(--ink);line-height:1.05;margin-bottom:10px;}
-.wcard-body{padding:0;flex:1;display:flex;flex-direction:column;}
-.wcard-body p{font-size:13px;color:var(--mid);line-height:1.7;flex:1;}
-.wcard-foot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:28px;padding-top:20px;border-top:1px solid var(--rule);}
-.wcard-metric{display:flex;flex-direction:column;gap:2px;min-width:0;}
-.wcard-metric strong{font-size:30px;font-weight:800;letter-spacing:-.04em;color:var(--blue);line-height:1;}
-.wcard-metric span{font-size:12px;color:var(--mid);line-height:1.3;}
-.wcard-arrow{width:36px;height:36px;border-radius:50%;border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s,border-color .15s;}
-.wcard:hover .wcard-arrow{background:var(--blue);border-color:var(--blue);}
-.wcard-arrow svg{width:14px;height:14px;stroke:var(--mid);transition:stroke .15s;}
+.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;background:transparent;border:none;border-radius:0;box-shadow:none;}
+.wcard{background:var(--surface);cursor:pointer;display:flex;flex-direction:column;transition:background .15s,box-shadow .15s;position:relative;overflow:hidden;border:1.5px solid var(--rule);border-radius:12px;}
+.wcard:hover{background:#FAFBFF;box-shadow:0 4px 20px rgba(0,87,255,.08);border-color:#C0CCFF;}
+.wcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue);opacity:0;transition:opacity .2s;}
+.wcard:hover::before{opacity:1;}
+.wcard-head{padding:20px 24px 16px;border-bottom:1px solid var(--rule);background:var(--ink);border-radius:10px 10px 0 0;}
+.wcard-tag{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:6px;}
+.wcard-title{font-size:20px;font-weight:700;letter-spacing:-.03em;color:#fff;line-height:1.15;}
+.wcard-body{padding:20px 24px 20px;flex:1;display:flex;flex-direction:column;}
+.wcard-body p{font-size:14px;color:var(--mid);line-height:1.68;flex:1;}
+.wcard-foot{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);}
+.wcard-metric{display:flex;align-items:baseline;gap:6px;min-width:0;overflow:hidden;}
+.wcard-metric strong{font-size:20px;font-weight:800;letter-spacing:-.03em;color:var(--blue);line-height:1;white-space:nowrap;}
+.wcard-metric span{font-size:13px;color:var(--mid);line-height:1.2;white-space:nowrap;}
+.wcard-arrow{width:30px;height:30px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .15s;}
+.wcard:hover .wcard-arrow{background:var(--blue);}
+.wcard-arrow svg{width:14px;height:14px;stroke:var(--blue);transition:stroke .15s;}
 .wcard:hover .wcard-arrow svg{stroke:#fff;}
 .career-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;}
 .cpill{display:flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid var(--rule);border-radius:20px;font-size:12px;color:var(--mid);background:var(--surface);}
@@ -385,9 +380,7 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
 
   /* ── HOME WORK CARDS ── */
   .work-section{padding:32px 16px;}
-  .work-grid{grid-template-columns:1fr;gap:12px;}
-  .stat-rail{margin:0 16px !important;}
-  .wcard{padding:18px 20px;}
+  .work-grid{grid-template-columns:1fr;gap:10px;}
   .wcard-metric strong{font-size:18px;}
   .wcard-body p{font-size:13px;}
 
@@ -535,15 +528,12 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
           <div class="byline-role">Head of Paid Media & Retention · Performance Marketing & AI</div>
         </div>
         </div>
-        <h1>Media, AI &amp;<br><strong>Operations</strong><br><em>Transformation Leader</em></h1>
+        <h1>Media, AI &amp;<br><strong>Technology</strong><br><em>Transformation Leader</em></h1>
         <p class="hero-sub">I build and lead media organizations, develop AI-powered technology, and transform how teams operate at scale. My work spans executive leadership, product development, enterprise AI adoption and commercial strategy.</p>
       </div>
       <div class="hero-actions">
-        <a href="mailto:ivan.t.huang@gmail.com" class="btn-pill-primary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          Get in touch
-        </a>
-        <button class="btn-pill-ghost" onclick="scrollToId('resume')">View resume <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        <a href="mailto:ivan.t.huang@gmail.com" class="btn-primary">Get in touch</a>
+        <button class="btn-ghost" onclick="scrollToId('resume')">View Resume</button>
       </div>
     </div>
     <div class="hero-col-right">
@@ -583,72 +573,6 @@ footer{padding:28px 80px;border-top:1px solid var(--rule);display:flex;align-ite
       </div>
     </div>
   </section>
-
-  <!-- PROOF STATS -->
-  <div style="padding:40px 80px 0;background:var(--surface);">
-    <div class="stat-rail">
-      <div class="sr-stat"><div class="sr-n">$90M+</div><div class="sr-l">annual paid media spend owned</div></div>
-      <div class="sr-stat"><div class="sr-n">$450M+</div><div class="sr-l">annual client revenue driven</div></div>
-      <div class="sr-stat"><div class="sr-n">25</div><div class="sr-l">person media organization built and led</div></div>
-      <div class="sr-stat"><div class="sr-n">#1 of 15</div><div class="sr-l">internal apps — morpheus, built solo</div></div>
-    </div>
-  </div>
-
-  <!-- SELECTED WORK -->
-  <div class="work-section">
-    <p class="work-section-eyebrow">Selected work</p>
-    <p class="work-section-heading">Three bodies of work, one through-line: build it, ship it, measure it.</p>
-    <ul class="work-grid" style="list-style:none;padding:0;margin:0;">
-      <li>
-        <a href="#morpheus" class="wcard" onclick="scrollToId('morpheus');return false;">
-          <div class="wcard-head">
-            <div class="wcard-row">
-              <span class="wcard-tag">Platform Engineering</span>
-              <span class="wcard-num">01</span>
-            </div>
-          </div>
-          <h3 class="wcard-title">morpheus</h3>
-          <div class="wcard-body"><p>An AI-powered media intelligence platform I designed and built. Within four months it became the company's #1 internal tool, then DealMaker's most-used external product.</p></div>
-          <div class="wcard-foot">
-            <div class="wcard-metric"><strong>6×</strong><span>visits vs the prior leader</span></div>
-            <div class="wcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
-          </div>
-        </a>
-      </li>
-      <li>
-        <a href="#aiworkflows" class="wcard" onclick="scrollToId('aiworkflows');return false;">
-          <div class="wcard-head">
-            <div class="wcard-row">
-              <span class="wcard-tag">AI & Automation</span>
-              <span class="wcard-num">02</span>
-            </div>
-          </div>
-          <h3 class="wcard-title">AI Workflows</h3>
-          <div class="wcard-body"><p>AI operationalized across a 200-person company — production-grade skills, automations, and reporting that run weekly without my involvement.</p></div>
-          <div class="wcard-foot">
-            <div class="wcard-metric"><strong>4</strong><span>deployed skills in production</span></div>
-            <div class="wcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
-          </div>
-        </a>
-      </li>
-      <li>
-        <a href="#modeling" class="wcard" onclick="scrollToId('modeling');return false;">
-          <div class="wcard-head">
-            <div class="wcard-row">
-              <span class="wcard-tag">Business Transformation</span>
-              <span class="wcard-num">03</span>
-            </div>
-          </div>
-          <h3 class="wcard-title">Transformation &amp; Modeling</h3>
-          <div class="wcard-body"><p>Four models built from scratch and adopted as planning baselines. Each one solved a problem that spreadsheets and intuition couldn't.</p></div>
-          <div class="wcard-foot">
-            <div class="wcard-metric"><strong>4</strong><span>models adopted as baselines</span></div>
-            <div class="wcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></div>
-          </div>
-        </a>
-      </li>
-    </ul>
-  </div>
 
 <!-- ══════════════ MORPHEUS ══════════════ -->
 </section>
