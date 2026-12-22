@@ -390,10 +390,14 @@ nav a:not([aria-current]):hover,
   letter-spacing: -0.04em;
   margin-top: 20px;
 }
+.home h1 > span {
+  white-space: nowrap;
+}
 .home h1 strong {
   font-weight: 800;
 }
 .home h1 em {
+  display: block;
   font:
     italic 400 1em/0.98 "Instrument Serif",
     Georgia,
@@ -1551,7 +1555,6 @@ blockquote {
   }
   .home h1 em {
     font-size: min(1em, 11vw);
-    display: block;
   }
   .lead {
     font-size: 16px;
