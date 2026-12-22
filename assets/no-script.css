@@ -1,0 +1,43 @@
+@media screen and (max-width: 1023px) {
+  .site-nav {
+    position: static;
+  }
+  .nav-inner {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: 8px;
+  }
+  .site-nav nav {
+    order: 3;
+    position: static;
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    padding: 6px 0;
+    border: none;
+    box-shadow: none;
+    max-height: none;
+  }
+  .site-nav nav a {
+    padding: 8px;
+  }
+  #menu {
+    display: none;
+  }
+}
+#plot,
+.chart-top p,
+.legend,
+.planner,
+.forecast,
+#print {
+  display: none;
+}
+#visits {
+  clip-path: none;
+  position: static;
+  width: 100%;
+  height: auto;
+  text-align: left;
+  font-size: 14px;
+}
