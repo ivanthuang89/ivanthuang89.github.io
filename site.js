@@ -5,7 +5,7 @@ document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('show')){toggle(false);menu.focus()}})
 document.addEventListener('focusin',e=>{if(!e.target.closest('.mast'))toggle(false)})
 const main=document.querySelector('main'),overview=document.querySelector('#overview'),details=[...document.querySelectorAll('.detail')]
-const aliases={publisher:'morpheus',modeling:'transformation',strategy:'transformation',growth:'pricing',ai:'ai-workflows',aiworkflows:'ai-workflows',resume:'experience'}
+const aliases={about:'experience',publisher:'morpheus',modeling:'transformation',strategy:'transformation',growth:'pricing',ai:'ai-workflows',aiworkflows:'ai-workflows',resume:'experience'}
 const title=document.title
 function route(){
  const hash=location.hash.slice(1)
@@ -281,3 +281,20 @@ document.querySelectorAll('.mx').forEach(preview=>{
   })
  }))
 })
+
+const mast = document.querySelector('.mast')
+const workStart = document.getElementById('work')
+const experienceStart = document.getElementById('experience')
+function updateNavigation(){
+  mast.classList.toggle('scrolled',scrollY>2)
+  const edge = mast.offsetHeight + 42
+  const current = overview.hidden ? details.find(section=>!section.hidden)?.id :
+    experienceStart.getBoundingClientRect().top <= edge ? 'about' :
+    workStart.getBoundingClientRect().top <= edge ? 'work' : ''
+  for(const link of links.querySelectorAll('a')){
+    if(link.hash === '#'+current) link.setAttribute('aria-current',overview.hidden?'location':'page')
+    else link.removeAttribute('aria-current')
+  }
+}
+for(const event of ['scroll','resize','hashchange','pageshow']) window.addEventListener(event,updateNavigation,{passive:true})
+updateNavigation()
