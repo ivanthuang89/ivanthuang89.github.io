@@ -1,0 +1,3017 @@
+
+.detail {
+  color-scheme: light;
+  --ink: oklch(0.2 0.006 270);
+  --muted: oklch(0.46 0.008 270);
+  --blue: oklch(0.5 0.255 263);
+  --deep: #0039ae;
+  --tint: #e6f1ff;
+  --paper: #fff;
+  --canvas: oklch(0.985 0.003 95);
+  --rule: oklch(0.912 0.004 95);
+  --track: #f3f2ef;
+  --dark: #101317;
+  --dim: #a9aeb6;
+  --mono: "JetBrains Mono", monospace;
+  --gutter: 32px;
+  --header: 64px;
+  --inset: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --space: 96px;
+  --radius: 20px;
+  --lift: 0 14px 30px -12px rgb(14 64 187 / 0.23);
+  --outline: 0 1px 2px #15181d12, 0 1px 3px #15181d09;
+}
+:where(.detail) *,
+:where(.detail) ::before,
+:where(.detail) ::after {
+  box-sizing: border-box;
+  border: 0 solid var(--rule);
+}
+.detail,
+:where(.detail) h1,
+:where(.detail) h2,
+:where(.detail) h3,
+:where(.detail) p,
+:where(.detail) ul,
+:where(.detail) ol,
+:where(.detail) dl,
+:where(.detail) dd,
+:where(.detail) figure,
+:where(.detail) blockquote {
+  margin: 0;
+}
+.detail {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header) + env(safe-area-inset-top, 0px) + 14px);
+}
+.detail {
+  overflow-wrap: break-word;
+  font:
+    400 16px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+}
+:where(.detail) button,
+:where(.detail) input {
+  font: inherit;
+  color: inherit;
+  background: none;
+  padding: 0;
+}
+:where(.detail) button,
+:where(.detail) a {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+:where(.detail) a {
+  color: inherit;
+  text-decoration: none;
+}
+:where(.detail) a,
+:where(.detail) button,
+:where(.detail) .circle {
+  transition:
+    background-color 0.18s,
+    color 0.18s,
+    box-shadow 0.2s,
+    border-color 0.18s,
+    transform 0.2s;
+}
+:where(.detail) :focus-visible {
+  outline: 3px solid #589af6;
+  outline-offset: 4px;
+}
+:where(.detail) main:focus {
+  outline: 0;
+}
+:where(.detail) [hidden] {
+  display: none !important;
+}
+:where(.detail) ul,
+:where(.detail) ol {
+  list-style: none;
+  padding: 0;
+}
+:where(.detail) img,
+:where(.detail) svg {
+  display: block;
+  max-width: 100%;
+  flex: none;
+}
+:where(.detail) .icon {
+  width: 16px;
+  height: 16px;
+}
+:where(.detail) .round {
+  border-radius: 50%;
+  object-fit: cover;
+}
+:where(.detail) h1,
+:where(.detail) h2,
+:where(.detail) h3 {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+:where(.detail) h1 {
+  font-size: 72px;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  max-width: 896px;
+}
+:where(.detail) h2 {
+  text-wrap: balance;
+  font-size: 36px;
+  line-height: 40px;
+}
+:where(.detail) h3 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+:where(.detail) strong,
+:where(.detail) b {
+  font-weight: 600;
+}
+:where(.detail) small {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+}
+:where(.detail) .small {
+  font-size: 14px;
+  line-height: 1.625;
+  color: var(--muted);
+}
+:where(.detail) .intro,
+:where(.detail) .lead {
+  color: var(--muted);
+  line-height: 1.625;
+}
+:where(.detail) .lead {
+  font-size: 18px;
+  max-width: 672px;
+}
+:where(.detail) .eyebrow {
+  font: 500 11px/1.5 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+:where(.detail) .code {
+  font: 400 12px/16px var(--mono);
+  color: var(--muted);
+}
+:where(.detail) .blue {
+  color: var(--blue);
+}
+:where(.detail) .blue-wash {
+  background: #f1f6fd;
+}
+:where(.detail) .paper {
+  background: var(--paper);
+}
+:where(.detail) .dark {
+  background: var(--dark);
+  color: #fafaf9;
+}
+:where(.detail) .dark :is(.eyebrow, small) {
+  color: var(--dim);
+}
+:where(.detail) .sr-only,
+:where(.detail) .skip:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+}
+:where(.detail) .skip:focus {
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  padding: 10px 16px;
+  background: white;
+  color: var(--blue);
+  z-index: 50;
+}
+:where(.detail) .wrap {
+  width: 100%;
+  max-width: 1152px;
+  margin-inline: auto;
+  padding-inline: max(var(--gutter), calc(var(--inset) + 12px));
+}
+:where(.detail) .band,
+:where(.detail) .hero,
+:where(.detail) .resume-head {
+  padding-block: var(--space);
+  border-bottom-width: 1px;
+}
+:where(.detail) .band.last {
+  border: 0;
+}
+:where(.detail) .flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+:where(.detail) .halves,
+:where(.detail) .three,
+:where(.detail) .people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px;
+}
+:where(.detail) .three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+:where(.detail) .heading {
+  max-width: 672px;
+  margin-bottom: 48px;
+}
+:where(.detail) .heading .eyebrow,
+:where(.detail) .report-title .eyebrow,
+:where(.detail) .case-title .eyebrow {
+  margin-bottom: 12px;
+}
+:where(.detail) .heading .intro,
+:where(.detail) .case-title .intro {
+  margin-top: 16px;
+}
+:where(.detail) .card {
+  background: var(--paper);
+  border-width: 1px;
+  border-radius: var(--radius);
+}
+:where(.detail) .site-nav {
+  padding-top: env(safe-area-inset-top, 0px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom-width: 1px;
+  background: rgb(251 250 248 / 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+:where(.detail) .nav-inner,
+:where(.detail) .brand,
+:where(.detail) .contact-links,
+:where(.detail) nav,
+:where(.detail) .monogram,
+:where(.detail) #menu,
+:where(.detail) .button,
+:where(.detail) .circle,
+:where(.detail) .actions,
+:where(.detail) .identity {
+  display: flex;
+  align-items: center;
+}
+:where(.detail) .nav-inner {
+  height: var(--header);
+  justify-content: space-between;
+  font-size: 14px;
+  line-height: 20px;
+}
+:where(.detail) .brand {
+  min-height: 44px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  gap: 10px;
+}
+:where(.detail) .monogram,
+:where(.detail) .contact-links a,
+:where(.detail) #menu,
+:where(.detail) .button,
+:where(.detail) .circle {
+  justify-content: center;
+}
+:where(.detail) .monogram {
+  width: 32px;
+  height: 32px;
+  border-radius: 11px;
+  color: white;
+  background: var(--blue);
+  font-weight: 800;
+}
+:where(.detail) nav {
+  gap: 4px;
+}
+:where(.detail) nav a {
+  border-radius: 99px;
+  color: var(--muted);
+  padding: 12px;
+}
+:where(.detail) nav a[aria-current] {
+  background: var(--tint);
+  color: var(--deep);
+  font-weight: 600;
+}
+:where(.detail) .contact-links {
+  gap: 2px;
+}
+:where(.detail) .contact-links a,
+:where(.detail) #menu {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  border-radius: 50%;
+  color: var(--muted);
+}
+:where(.detail) #menu,
+:where(.detail) #menu[aria-expanded="false"] .icon:last-child,
+:where(.detail) #menu[aria-expanded="true"] .icon:first-child {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+:where(.detail) nav a:not([aria-current]):hover,
+:where(.detail) .contact-links a:hover,
+:where(.detail) #menu:hover {
+    color: var(--ink);
+    background: #eeedea;
+  }
+}
+:where(.detail) .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+:where(.detail) .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle, #15182012 0.95px, transparent 1.2px) 0 10px/22px 22px;
+  mask-image: radial-gradient(ellipse at top right, black, transparent 65%);
+}
+:where(.detail) .identity {
+  gap: 16px;
+  margin-bottom: 28px;
+}
+:where(.detail) .identity img {
+  box-shadow:
+    0 0 0 2px var(--canvas),
+    0 0 0 3px var(--rule);
+}
+:where(.detail) .identity p:first-child {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+:where(.detail) .identity p + p {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
+}
+:where(.detail) .home h1 {
+  font-size: min(7.6vw, 85px);
+  max-width: 1088px;
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  margin-top: 20px;
+}
+:where(.detail) .home h1 > span {
+  display: inline-block;
+}
+:where(.detail) .home h1 strong {
+  font-weight: 800;
+}
+:where(.detail) .home h1 em {
+  display: block;
+  font:
+    italic 400 1em/0.98 "Instrument Serif",
+    Georgia,
+    serif;
+  color: var(--blue);
+  letter-spacing: -0.02em;
+}
+:where(.detail) .home .lead {
+  margin-top: 32px;
+  max-width: 660px;
+}
+:where(.detail) .actions {
+  margin-top: 36px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+:where(.detail) .button {
+  gap: 8px;
+  width: fit-content;
+  padding: 0 24px;
+  height: 48px;
+  border-radius: 100px;
+  background: var(--canvas);
+  border-width: 1px;
+  font-weight: 500;
+  box-shadow: var(--outline);
+}
+:where(.detail) .button.primary {
+  border-width: 0;
+  border-color: transparent;
+  background: var(--blue);
+  color: white;
+  box-shadow: var(--lift);
+}
+@media (hover: hover) and (pointer: fine) {
+:where(.detail) .button:hover {
+    background: #efeeeb;
+  }
+:where(.detail) .button.primary:hover {
+    background: var(--deep);
+    transform: translateY(-1px);
+  }
+}
+:where(.detail) .stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  border-width: 1px;
+  border-radius: var(--radius);
+  background: var(--rule);
+  overflow: hidden;
+}
+:where(.detail) .stats > div {
+  padding: 20px;
+  background: var(--paper);
+}
+:where(.detail) .stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+}
+:where(.detail) .stats dd,
+:where(.detail) .outcome strong,
+:where(.detail) .chapter h3,
+:where(.detail) .skill h3 {
+  font-weight: 800;
+  font-size: 30px;
+  line-height: 36px;
+  letter-spacing: -0.04em;
+}
+:where(.detail) .stats dt {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+:where(.detail) .proof {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 64px;
+}
+:where(.detail) .proof > div {
+  padding: 24px;
+  gap: 8px;
+}
+:where(.detail) .proof dd {
+  font-size: 36px;
+  line-height: 40px;
+}
+:where(.detail) .proof dt {
+  font-size: 14px;
+  line-height: 1.375;
+}
+:where(.detail) .work {
+  padding-block: 112px 96px;
+}
+:where(.detail) .chapter,
+:where(.detail) .skill {
+  padding: 28px;
+}
+:where(.detail) .chapter {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+:where(.detail) .chapter .flex {
+  gap: 12px;
+}
+:where(.detail) .chapter h3 {
+  margin-top: 24px;
+}
+:where(.detail) .chapter .small {
+  margin-top: 12px;
+  letter-spacing: -0.006em;
+  padding-bottom: 10px;
+}
+:where(.detail) .outcome {
+  padding-top: 24px;
+  border-top-width: 1px;
+  margin-top: auto;
+  align-items: flex-end;
+}
+:where(.detail) .outcome strong {
+  color: var(--blue);
+  display: block;
+}
+:where(.detail) .outcome small {
+  margin-top: 4px;
+}
+:where(.detail) .circle {
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  height: 40px;
+  width: 40px;
+  flex: none;
+}
+@media (hover: hover) and (pointer: fine) {
+:where(.detail) .chapter:hover,
+:where(.detail) .person:hover,
+:where(.detail) a.logo-tile:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--blue) 40%, transparent);
+    box-shadow: var(--lift);
+  }
+:where(.detail) .chapter:is(:hover, :focus-visible) .circle,
+:where(.detail) .next-page:hover .circle {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+  }
+}
+:where(.detail) .logos {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+:where(.detail) .logo-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-width: 1px;
+  border-radius: 16px;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+:where(.detail) .logo-tile img {
+  object-fit: contain;
+}
+:where(.detail) .logo-tile .wordmark {
+  width: 74%;
+  height: 20px;
+}
+:where(.detail) .logo-tile .company {
+  border-radius: 9px;
+}
+:where(.detail) .people {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+:where(.detail) .person {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  height: 100%;
+  padding: 16px;
+  font-size: 14px;
+  line-height: 20px;
+}
+:where(.detail) .person span {
+  flex: 1;
+}
+:where(.detail) .person .icon {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+:where(.detail) .sub h1 {
+  letter-spacing: -0.045em;
+  max-width: 896px;
+  margin: 20px 0 28px;
+}
+:where(.detail) .sub .lead + .lead,
+:where(.detail) .sub .small {
+  margin-top: 16px;
+}
+:where(.detail) .next-page {
+  display: block;
+  background: white;
+  padding-block: 80px;
+}
+:where(.detail) .next-page strong,
+:where(.detail) .big {
+  display: block;
+  letter-spacing: -0.045em;
+  font-size: 60px;
+  line-height: 1;
+  font-weight: 800;
+}
+:where(.detail) .next-page strong {
+  margin-top: 12px;
+}
+:where(.detail) .next-page .circle {
+  width: 64px;
+  height: 64px;
+}
+:where(.detail) .next-page .icon {
+  width: 24px;
+  height: 24px;
+}
+@media (hover: hover) and (pointer: fine) {
+:where(.detail) .next-page:hover strong {
+    color: var(--blue);
+  }
+:where(.detail) .next-page:hover .circle {
+    transform: translateX(4px);
+  }
+}
+:where(.detail) .site-footer {
+  padding: 80px 0 48px;
+}
+:where(.detail) .site-footer .flex {
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+:where(.detail) .footer-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 36px;
+  line-height: 40px;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+:where(.detail) .footer-email span {
+  border-bottom: 2px solid #ffffff24;
+  padding-bottom: 3px;
+}
+:where(.detail) .footer-email .icon {
+  width: 24px;
+  height: 24px;
+  color: #417fff;
+}
+:where(.detail) .footer-info,
+:where(.detail) .resume-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 20px;
+  align-items: center;
+}
+:where(.detail) .footer-info {
+  padding-bottom: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+:where(.detail) .site-footer a:hover {
+    color: #8db5ff;
+  }
+}
+:where(.detail) .disclosure {
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 48px;
+  border-top: 1px solid #ffffff26;
+  padding-top: 24px;
+  color: var(--dim);
+}
+:where(.detail) .chart {
+  border: none;
+}
+:where(.detail) .chart-top {
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+:where(.detail) .chart h2,
+:where(.detail) .job h3 {
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.03em;
+}
+:where(.detail) .chart-top p,
+:where(.detail) .legend {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--dim);
+}
+:where(.detail) .chart-top p {
+  margin-top: 4px;
+}
+:where(.detail) .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+:where(.detail) .legend li,
+:where(.detail) #tooltip div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+:where(.detail) .legend li:before,
+:where(.detail) #tooltip div:before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #46dfb4;
+}
+:where(.detail) .legend li:nth-child(2):before,
+:where(.detail) #tooltip div:nth-of-type(2):before {
+  background: #5299f7;
+}
+:where(.detail) .legend li:nth-child(3):before,
+:where(.detail) #tooltip div:nth-of-type(3):before {
+  background: #9fa3a9;
+}
+:where(.detail) #plot {
+  height: 292px;
+  position: relative;
+  touch-action: pan-y pinch-zoom;
+  cursor: crosshair;
+}
+:where(.detail) #plot svg {
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+:where(.detail) #plot text {
+  font: 11px var(--mono);
+  fill: var(--dim);
+}
+:where(.detail) #plot .milestone {
+  font:
+    600 11px Inter,
+    sans-serif;
+  fill: #46dfb4;
+}
+:where(.detail) #tooltip {
+  position: absolute;
+  background: white;
+  padding: 12px;
+  border-radius: 16px;
+  box-shadow: var(--lift);
+  min-width: 172px;
+  top: 4px;
+  pointer-events: none;
+}
+:where(.detail) #tooltip div {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+:where(.detail) #tooltip div:before {
+  width: 8px;
+  height: 8px;
+}
+:where(.detail) #tooltip b {
+  font: 600 14px var(--mono);
+  color: var(--ink);
+  margin-left: auto;
+}
+:where(.detail) .chart small {
+  margin-top: 18px;
+}
+:where(.detail) .report-title {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 40px;
+}
+:where(.detail) .report-title a {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+:where(.detail) .report-title a:hover {
+    color: var(--blue);
+  }
+}
+:where(.detail) .reports {
+  display: grid;
+  grid-template-columns: 1fr 46px 1fr;
+}
+:where(.detail) .report {
+  overflow: hidden;
+  box-shadow: 0 6px 16px #19234309;
+}
+:where(.detail) .report > .eyebrow {
+  margin: 16px 20px 4px;
+}
+:where(.detail) .report h3 {
+  margin: 0 20px 16px;
+}
+:where(.detail) .report .stats {
+  border-radius: 0;
+  border-inline: 0;
+}
+:where(.detail) .report .stats > div {
+  padding: 16px 20px;
+}
+:where(.detail) .report .stats > div:nth-child(-n + 2) dd {
+  color: var(--blue);
+}
+:where(.detail) .rank {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  line-height: 16px;
+  gap: 10px;
+  background: var(--tint);
+  padding: 12px 20px;
+  color: var(--muted);
+}
+:where(.detail) .rank strong {
+  background: var(--blue);
+  color: white;
+  border-radius: 99px;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+:where(.detail) .bridge {
+  margin: auto;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  color: var(--muted);
+  font: 12px var(--mono);
+  height: 135px;
+  background:
+    linear-gradient(var(--rule), var(--rule)) center 20px/1px 32px no-repeat,
+    linear-gradient(var(--rule), var(--rule)) center bottom 20px/1px 32px no-repeat;
+}
+:where(.detail) .bridge:before,
+:where(.detail) .bridge:after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+:where(.detail) .bridge:before {
+  align-self: start;
+}
+:where(.detail) .bridge:after {
+  align-self: end;
+}
+:where(.detail) .report-note {
+  margin-top: 24px;
+  padding: 16px;
+  background: white;
+  border-radius: 16px;
+  border-width: 1px;
+}
+:where(.detail) .bars,
+:where(.detail) .steps {
+  margin-top: 24px;
+}
+:where(.detail) .bars {
+  display: grid;
+  gap: 16px;
+}
+:where(.detail) .bars li {
+  display: grid;
+  grid-template-columns: 130px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+:where(.detail) .track {
+  height: 8px;
+  background: var(--track);
+  border-radius: 100px;
+  overflow: hidden;
+}
+:where(.detail) .track i {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  width: var(--width);
+  border-radius: inherit;
+  transform-origin: left;
+}
+:where(.detail) .gold {
+  color: #e9a32b;
+}
+:where(.detail) .steps {
+  counter-reset: item;
+}
+:where(.detail) .steps li {
+  padding-left: 48px;
+  position: relative;
+  counter-increment: item;
+}
+:where(.detail) .steps li:not(:last-child) {
+  padding-bottom: 28px;
+}
+:where(.detail) .steps li:before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--rule);
+}
+:where(.detail) .steps li:last-child:before {
+  bottom: 8px;
+}
+:where(.detail) .steps li:after {
+  content: counter(item);
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  background: #fff;
+  border-width: 1px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  font: 500 12px var(--mono);
+  color: var(--blue);
+}
+:where(.detail) .steps .small {
+  margin-top: 4px;
+}
+:where(.detail) .skill h3 {
+  margin: 16px 0 8px;
+}
+:where(.detail) .skill .code {
+  display: block;
+}
+:where(.detail) .skill .small {
+  margin-top: 16px;
+}
+:where(.detail) .quote figure {
+  max-width: 896px;
+}
+:where(.detail) blockquote {
+  margin-top: 20px;
+  font-size: 30px;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+:where(.detail) .notice {
+  background: var(--tint);
+  color: var(--deep);
+  padding-block: 16px;
+  border-bottom-width: 1px;
+}
+:where(.detail) .notice .wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+:where(.detail) .notice .icon {
+  margin-top: 2px;
+}
+:where(.detail) .case-title {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: 32px;
+}
+:where(.detail) .case-title > span {
+  font: 500 60px/1 var(--mono);
+  color: color-mix(in srgb, var(--blue) 25%, transparent);
+}
+:where(.detail) .case-title .intro {
+  max-width: 768px;
+}
+:where(.detail) .case-title + * {
+  margin-top: 40px;
+}
+:where(.detail) .planner {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+}
+:where(.detail) .planner .card,
+:where(.detail) .forecast {
+  padding: 24px;
+  box-shadow:
+    0 5px 16px #171d2708,
+    0 1px 2px #171d2706;
+  min-width: 0;
+}
+:where(.detail) .inputs label {
+  display: block;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+:where(.detail) .field {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  border-radius: 11px;
+  border-width: 1px;
+  padding-inline: 12px;
+  box-shadow: var(--outline);
+  font: 400 16px var(--mono);
+}
+:where(.detail) .field:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--tint);
+}
+:where(.detail) .field input {
+  height: 46px;
+  min-width: 0;
+  width: 100%;
+  color: var(--ink);
+  outline: none;
+}
+:where(.detail) .field span:not(:empty):first-child {
+  margin-right: 8px;
+}
+:where(.detail) .scenarios {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+:where(.detail) .scenarios button {
+  border-radius: 16px;
+  background: var(--canvas);
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  border-width: 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+:where(.detail) .scenarios button:hover {
+    border-color: var(--blue);
+  }
+}
+:where(.detail) .scenarios [aria-pressed="true"] {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+:where(.detail) .scenarios [aria-pressed="true"] small {
+  color: #d1e4ff;
+}
+:where(.detail) .results-grid {
+  margin-top: 24px;
+  border-radius: 16px;
+}
+:where(.detail) .results-grid > div:nth-child(2) {
+  color: var(--blue);
+}
+:where(.detail) .results-grid > div:first-child {
+  color: #c82d2d;
+}
+:where(.detail) .results-grid > div.positive:first-child {
+  color: #087854;
+}
+:where(.detail) .results-grid dd {
+  overflow-wrap: anywhere;
+}
+:where(.detail) .calculation {
+  white-space: pre-line;
+  background: var(--track);
+  color: var(--muted);
+  font: 12px/1.625 var(--mono);
+  padding: 16px;
+  border-radius: 16px;
+  margin-top: 20px;
+  overflow-wrap: anywhere;
+}
+:where(.detail) .calculation b {
+  color: var(--ink);
+}
+:where(.detail) .forecast-toggle {
+  display: flex;
+  width: fit-content;
+  background: var(--track);
+  padding: 4px;
+  border-radius: 24px;
+  gap: 4px;
+}
+:where(.detail) .forecast-toggle button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 22px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--muted);
+}
+:where(.detail) .forecast-toggle [aria-pressed="true"] {
+  background: white;
+  color: var(--ink);
+  box-shadow: var(--outline);
+}
+:where(.detail) .forecast .bars {
+  margin-top: 28px;
+}
+:where(.detail) .summary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 28px;
+  border-radius: 16px;
+}
+:where(.detail) .summary dd {
+  font-size: 20px;
+  line-height: 28px;
+}
+:where(.detail) .summary > div {
+  padding: 16px;
+}
+:where(.detail) .recovery {
+  align-items: center;
+}
+:where(.detail) .resume-head,
+:where(.detail) .history {
+  padding-block: 80px;
+}
+:where(.detail) .resume-head .flex {
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+:where(.detail) .resume-head h1 {
+  margin: 16px 0 12px;
+}
+:where(.detail) .resume-head .button {
+  height: 44px;
+  font-size: 14px;
+  padding-inline: 20px;
+}
+:where(.detail) .resume-contact {
+  margin-top: 32px;
+  color: var(--muted);
+  gap: 12px 24px;
+}
+:where(.detail) .resume-contact li,
+:where(.detail) .resume-contact a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+:where(.detail) .resume-contact a:hover,
+:where(.detail) .resume-contact .icon {
+  color: var(--blue);
+}
+:where(.detail) .jobs,
+:where(.detail) .history .people {
+  margin-top: 40px;
+}
+:where(.detail) .jobs + h2 {
+  padding-top: 64px;
+  border-top-width: 1px;
+  margin-top: 64px;
+}
+:where(.detail) .job {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 60px;
+}
+:where(.detail) .job:not(:last-child) > div {
+  padding-bottom: 48px;
+}
+:where(.detail) .dates {
+  text-align: right;
+  position: relative;
+  padding: 3px 20px 0 0;
+  letter-spacing: 0.025em;
+}
+:where(.detail) .dates:after,
+:where(.detail) .dates:before {
+  content: "";
+  position: absolute;
+  top: 6px;
+}
+:where(.detail) .dates:after {
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  background: var(--blue);
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px var(--canvas);
+}
+:where(.detail) .dates:before {
+  background: var(--rule);
+  width: 1px;
+  right: 0;
+  bottom: -8px;
+}
+:where(.detail) .job:last-child .dates:before {
+  display: none;
+}
+:where(.detail) .job-title {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  margin-top: 4px;
+  color: var(--blue);
+}
+:where(.detail) .job ul {
+  margin-top: 16px;
+  display: grid;
+  gap: 12px;
+  list-style: disc;
+  padding-left: 16px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.625;
+}
+:where(.detail) .job li::marker {
+  color: #d6d6d6;
+}
+:where(.detail) .home h1 {
+  text-wrap: balance;
+}
+:where(.detail) .home .hero {
+  padding-block: 64px;
+}
+:where(.detail) .proof dt span {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+  margin: 0 0 3px;
+}
+:where(.detail) .chapters {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+:where(.detail) .chapters .chapter {
+  height: 100%;
+}
+:where(.detail) .chapter .small {
+  font-size: 16px;
+  padding-bottom: 24px;
+}
+:where(.detail) .chapter .outcome {
+  padding-top: 18px;
+}
+:where(.detail) .outcome small,
+:where(.detail) .person small {
+  font-size: 13px;
+  line-height: 1.4;
+}
+:where(.detail) .leadership-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 36px;
+  max-width: 896px;
+}
+:where(.detail) .leadership-stats dt {
+  font-size: 14px;
+  line-height: 1.4;
+}
+:where(.detail) .leadership-stats dd {
+  color: var(--blue);
+}
+:where(.detail) .leadership-copy h3 {
+  font-size: 22px;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+:where(.detail) .leadership-copy p,
+:where(.detail) .profile p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+:where(.detail) .leadership-copy > div {
+  border-top-width: 1px;
+  padding-top: 24px;
+}
+:where(.detail) .profile {
+  padding-bottom: 42px;
+  max-width: 760px;
+}
+:where(.detail) .profile p,
+:where(.detail) .pilot .intro {
+  margin-top: 14px;
+}
+:where(.detail) .pilot h2 {
+  margin-top: 12px;
+}
+:where(.detail) .pilot .steps,
+:where(.detail) .recovery .steps {
+  margin-top: 0;
+}
+:where(.detail) .pilot .eyebrow {
+  margin-top: 4px;
+}
+:where(.detail) .skill .code {
+  float: right;
+  margin-left: 6px;
+}
+:where(.detail) .skill h3 {
+  margin: 0 0 10px;
+  font-size: 26px;
+  line-height: 1.18;
+}
+:where(.detail) .skill .small,
+:where(.detail) .steps .small {
+  font-size: 15px;
+}
+:where(.detail) .jump-links,
+:where(.detail) .resume-actions,
+:where(.detail) .input-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+:where(.detail) .jump-links {
+  margin-top: 24px;
+}
+:where(.detail) .jump-links a,
+:where(.detail) #reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--deep);
+}
+:where(.detail) .jump-links a {
+  padding: 8px 16px;
+  border-radius: 24px;
+  background: var(--tint);
+}
+:where(.detail) .input-head {
+  justify-content: space-between;
+  margin-top: -6px;
+  margin-bottom: -8px;
+}
+:where(.detail) #reset {
+  min-width: 52px;
+}
+:where(.detail) #gap p {
+  margin-top: 20px;
+}
+:where(.detail) #gap .bars {
+  margin-top: 16px;
+}
+:where(.detail) .field {
+  border-color: #9298a4;
+  background: white;
+}
+:where(.detail) .field input {
+  font-size: 16px;
+  scroll-margin-block: 30px;
+}
+:where(.detail) .field input::-webkit-inner-spin-button {
+  appearance: none;
+}
+:where(.detail) .field input[type="number"] {
+  appearance: textfield;
+}
+:where(.detail) .calculation {
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+}
+:where(.detail) .calculation div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+:where(.detail) .calculation div:first-of-type {
+  border-top: 1px solid #dadada;
+  margin-top: 10px;
+  padding-top: 10px;
+}
+:where(.detail) .calculation div + div {
+  margin-top: 6px;
+}
+:where(.detail) .calculation b {
+  font-variant-numeric: tabular-nums;
+}
+:where(.detail) .footer-email,
+:where(.detail) .footer-info a,
+:where(.detail) .report-title a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+:where(.detail) .site-footer {
+  padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+}
+:where(.detail) .report-title a {
+  color: var(--deep);
+  text-decoration-color: currentColor;
+}
+:where(.detail) a:active,
+:where(.detail) button:active {
+  opacity: 0.75;
+}
+:where(.detail) .brand,
+:where(.detail) .contact-links,
+:where(.detail) #menu {
+  flex: none;
+}
+:where(.detail) :focus-visible {
+  outline-color: #2563cc;
+}
+:where(.detail) .dark :focus-visible {
+  outline-color: #8db5ff;
+}
+
+
+@media (max-width: 1099px) {
+:where(.detail) .people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+:where(.detail) .halves {
+    gap: 36px;
+  }
+:where(.detail) .planner {
+    grid-template-columns: 230px 1fr;
+    gap: 16px;
+  }
+:where(.detail) .scenarios button {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 1023px) {
+:where(.detail) .home h1 {
+    font-size: 72px;
+  }
+:where(.detail) .proof {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+:where(.detail) .three {
+    grid-template-columns: 1fr;
+  }
+:where(.detail) .chapter .small {
+    padding-bottom: 24px;
+  }
+:where(.detail) .three .chapter {
+    height: auto;
+  }
+:where(.detail) .halves {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+:where(.detail) .logos .wordmark {
+    width: 78px;
+  }
+:where(.detail) .planner {
+    grid-template-columns: 1fr;
+  }
+:where(.detail) .inputs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+:where(.detail) .input-head {
+    grid-column: 1/-1;
+  }
+:where(.detail) .job {
+    grid-template-columns: 180px 1fr;
+    gap: 36px;
+  }
+:where(.detail) .report-title {
+    grid-template-columns: 1fr;
+  }
+:where(.detail) .case-title {
+    grid-template-columns: 92px 1fr;
+    gap: 24px;
+  }
+:where(.detail) .work {
+    padding-block: var(--space);
+  }
+}
+@media (max-width: 1023px) {
+.detail {
+    --gutter: 24px;
+  }
+:where(.detail) .nav-inner {
+    justify-content: flex-start;
+  }
+:where(.detail) .brand {
+    margin-right: auto;
+  }
+:where(.detail) #menu {
+    display: flex;
+    margin-left: 4px;
+  }
+:where(.detail) #menu svg {
+    width: 22px;
+    height: 22px;
+  }
+:where(.detail) nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    max-height: calc(100vh - var(--header) - 2px);
+    max-height: calc(100dvh - var(--header) - 2px - env(safe-area-inset-top, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px max(var(--gutter), calc(var(--inset) + 12px)) calc(16px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 18px 25px #1c254112;
+    border-block-width: 1px;
+    z-index: 5;
+    background: var(--canvas);
+  }
+:where(.detail) nav.open {
+    display: grid;
+    gap: 4px;
+  }
+:where(.detail) nav a {
+    padding: 12px 16px;
+  }
+:where(.detail) .reports {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+:where(.detail) .bridge {
+    display: none;
+  }
+:where(.detail) .sub h1,
+:where(.detail) .resume h1 {
+    font-size: 60px;
+  }
+:where(.detail) .footer-info {
+    width: 100%;
+  }
+}
+@media (max-width: 767px) {
+.detail {
+    --space: 64px;
+  }
+:where(.detail) .home h1 {
+    font-size: clamp(44px, 9.3vw, 68px);
+  }
+:where(.detail) .sub h1,
+:where(.detail) .resume h1 {
+    font-size: clamp(36px, 8.3vw, 56px);
+    line-height: 1.02;
+  }
+:where(.detail) .sub h1 {
+    margin: 16px 0 24px;
+  }
+:where(.detail) .people {
+    grid-template-columns: 1fr;
+  }
+:where(.detail) .heading {
+    margin-bottom: 32px;
+  }
+:where(.detail) h2 {
+    font-size: 30px;
+    line-height: 1.14;
+  }
+:where(.detail) .next-page {
+    padding-block: 56px;
+  }
+:where(.detail) .next-page strong,
+:where(.detail) .big {
+    font-size: 44px;
+  }
+:where(.detail) .next-page .circle {
+    height: 48px;
+    width: 48px;
+  }
+:where(.detail) .scenarios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+:where(.detail) .scenarios button {
+    padding: 10px 12px;
+  }
+:where(.detail) .case-title {
+    grid-template-columns: 1fr;
+  }
+:where(.detail) .case-title > span {
+    display: none;
+  }
+:where(.detail) .job {
+    display: block;
+    position: relative;
+    padding-left: 24px;
+  }
+:where(.detail) .dates {
+    text-align: left;
+    padding: 0 0 12px;
+  }
+:where(.detail) .dates:after {
+    left: -24px;
+    top: 3px;
+  }
+:where(.detail) .dates:before {
+    display: none;
+  }
+:where(.detail) .job:not(:last-child):before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    bottom: -4px;
+    border-left-width: 1px;
+  }
+:where(.detail) .job:not(:last-child) > div {
+    padding-bottom: 36px;
+  }
+:where(.detail) .resume-head,
+:where(.detail) .history,
+:where(.detail) .site-footer {
+    padding-block: 56px;
+  }
+:where(.detail) .resume-head .flex {
+    align-items: flex-start;
+    gap: 24px;
+  }
+:where(.detail) .footer-email {
+    font-size: clamp(19px, 5.9vw, 32px);
+    line-height: 1.25;
+    gap: 6px;
+  }
+:where(.detail) .footer-email .icon {
+    width: 20px;
+    height: 20px;
+  }
+:where(.detail) .footer-info {
+    gap: 12px 20px;
+  }
+:where(.detail) .bars li {
+    grid-template-columns: 1fr auto;
+    gap: 7px 12px;
+  }
+:where(.detail) .track {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+:where(.detail) .logos {
+    gap: 8px;
+  }
+:where(.detail) blockquote {
+    font-size: 24px;
+  }
+}
+@media (max-width: 639px) {
+.detail {
+    --gutter: 20px;
+    --space: 56px;
+  }
+:where(.detail) .home .hero {
+    padding-bottom: 64px;
+  }
+:where(.detail) .home h1 {
+    font-size: 44px;
+    max-width: 510px;
+  }
+:where(.detail) .home h1 em {
+    font-size: min(1em, 11vw);
+  }
+:where(.detail) .lead {
+    font-size: 16px;
+  }
+:where(.detail) .chapter,
+:where(.detail) .skill {
+    padding: 24px;
+  }
+:where(.detail) .identity {
+    gap: 14px;
+  }
+:where(.detail) .contact-links {
+    gap: 0;
+  }
+:where(.detail) .actions {
+    gap: 10px;
+  }
+:where(.detail) .button {
+    font-size: 15px;
+    padding-inline: 18px;
+  }
+:where(.detail) .proof > div {
+    padding: 20px;
+  }
+:where(.detail) .proof dd {
+    font-size: 30px;
+    line-height: 36px;
+  }
+:where(.detail) .chapter h3,
+:where(.detail) .skill h3 {
+    font-size: 28px;
+    line-height: 1.13;
+  }
+:where(.detail) .logo-tile {
+    aspect-ratio: 1;
+    border-radius: 13px;
+  }
+:where(.detail) .logo-tile .wordmark {
+    width: 86%;
+  }
+:where(.detail) .logo-tile .company {
+    width: 32px;
+    height: 32px;
+  }
+:where(.detail) .forecast,
+:where(.detail) .stats:not(.proof, .results-grid) > div {
+    padding: 16px;
+  }
+:where(.detail) .planner .card {
+    padding: 16px;
+  }
+:where(.detail) .inputs {
+    column-gap: 12px;
+  }
+:where(.detail) .field {
+    padding-inline: 8px;
+  }
+:where(.detail) .field span:not(:empty):first-child {
+    margin-right: 3px;
+  }
+:where(.detail) .results-grid dd {
+    font-size: clamp(17px, 5.2vw, 26px);
+    line-height: 1.24;
+  }
+:where(.detail) .results-grid > div {
+    padding: 14px 10px;
+  }
+:where(.detail) .summary {
+    grid-template-columns: 1fr;
+  }
+:where(.detail) .summary > div {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+  }
+:where(.detail) .summary dd {
+    white-space: nowrap;
+  }
+:where(.detail) .forecast-toggle {
+    border-radius: 16px;
+  }
+:where(.detail) .forecast-toggle button {
+    font-size: 13px;
+    padding-inline: 9px;
+    border-radius: 14px;
+  }
+:where(.detail) .chart-top {
+    margin-bottom: 24px;
+  }
+:where(.detail) .legend {
+    font-size: 12px;
+    gap: 4px 12px;
+  }
+:where(.detail) #plot {
+    height: 248px;
+  }
+:where(.detail) .resume-contact,
+:where(.detail) .footer-info {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+:where(.detail) .resume-contact {
+    margin-top: 24px;
+  }
+:where(.detail) .jobs + h2 {
+    padding-top: 40px;
+    margin-top: 40px;
+  }
+:where(.detail) .history .people,
+:where(.detail) .jobs {
+    margin-top: 28px;
+  }
+:where(.detail) .disclosure {
+    margin-top: 32px;
+  }
+:where(.detail) .rank {
+    padding-inline: 14px;
+  }
+:where(.detail) .next-page strong {
+    font-size: clamp(28px, 8.6vw, 44px);
+  }
+:where(.detail) .next-page .flex {
+    gap: 8px;
+  }
+:where(.detail) .case-title + * {
+    margin-top: 28px;
+  }
+}
+@media (max-width: 379px) {
+.detail {
+    --gutter: 16px;
+  }
+:where(.detail) .identity p + p {
+    font-size: 13px;
+  }
+:where(.detail) .home h1 {
+    font-size: 39px;
+  }
+:where(.detail) .proof > div {
+    padding: 14px;
+  }
+:where(.detail) .proof dd {
+    font-size: 26px;
+  }
+:where(.detail) .proof dt {
+    font-size: 13px;
+  }
+:where(.detail) .actions .button {
+    font-size: 14px;
+    padding-inline: 12px;
+    gap: 6px;
+  }
+:where(.detail) .results-grid {
+    grid-template-columns: 1fr;
+  }
+:where(.detail) .scenarios button {
+    padding: 8px;
+  }
+:where(.detail) .stats dd {
+    font-size: 23px;
+    line-height: 1.3;
+  }
+:where(.detail) .logo-tile .mark,
+:where(.detail) .logo-tile .company {
+    width: 27px;
+    height: 27px;
+  }
+:where(.detail) .sub h1 {
+    font-size: 34px;
+  }
+}
+
+@media screen and (max-width: 1023px) {
+.detail {
+    --header: 60px;
+    --space: 60px;
+  }
+:where(.detail) .nav-inner {
+    gap: 0;
+  }
+:where(.detail) .contact-links {
+    gap: 0;
+  }
+:where(.detail) #menu {
+    margin-left: 2px;
+    margin-right: -8px;
+  }
+:where(.detail) .contact-links svg {
+    width: 18px;
+    height: 18px;
+  }
+:where(.detail) .nav-inner nav a {
+    border-radius: 12px;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+  }
+:where(.detail) nav.open {
+    gap: 2px;
+  }
+:where(.detail) .resume-contact a {
+    min-height: 44px;
+  }
+:where(.detail) .resume-contact,
+:where(.detail) .footer-info {
+    row-gap: 0;
+  }
+:where(.detail) .footer-info li:first-child {
+    padding-block: 8px;
+  }
+:where(.detail) .site-footer {
+    padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+  }
+:where(.detail) .home .hero {
+    padding-block: 48px;
+  }
+:where(.detail) .proof {
+    margin-top: 42px;
+  }
+:where(.detail) .proof > div {
+    padding: 20px;
+  }
+:where(.detail) .identity {
+    margin-bottom: 24px;
+  }
+:where(.detail) .home h1 {
+    font-size: min(7.45vw, 72px);
+    max-width: none;
+  }
+:where(.detail) .home .lead {
+    margin-top: 22px;
+  }
+:where(.detail) .actions {
+    margin-top: 24px;
+  }
+:where(.detail) .chapters,
+:where(.detail) .skill-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+:where(.detail) .chapters .chapter {
+    padding: 22px;
+  }
+:where(.detail) .chapter h3 {
+    font-size: 26px;
+    line-height: 1.15;
+    margin-top: 16px;
+  }
+:where(.detail) .chapter .small {
+    font-size: 15px;
+  }
+:where(.detail) .skill {
+    padding: 22px;
+  }
+:where(.detail) .halves {
+    gap: 32px;
+  }
+:where(.detail) .profile {
+    padding-bottom: 32px;
+  }
+:where(.detail) .job ul {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+:where(.detail) .job li::marker {
+    color: #727987;
+  }
+:where(.detail) .person {
+    font-size: 16px;
+  }
+:where(.detail) .resume-head,
+:where(.detail) .history,
+:where(.detail) .site-footer {
+    padding-top: 42px;
+  }
+:where(.detail) .footer-email {
+    margin-top: 10px;
+  }
+:where(.detail) .site-footer .flex {
+    gap: 18px;
+  }
+:where(.detail) .disclosure {
+    font-size: 13px;
+    margin-top: 24px;
+  }
+:where(.detail) .report-title {
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+:where(.detail) .heading {
+    margin-bottom: 26px;
+  }
+:where(.detail) .summary dt,
+:where(.detail) .stats:not(.proof) dt {
+    font-size: 13px;
+    line-height: 1.38;
+  }
+:where(.detail) .hero.sub {
+    padding-block: 44px;
+  }
+:where(.detail) .sub h1,
+:where(.detail) .resume h1 {
+    font-size: clamp(34px, 6.3vw, 55px);
+    text-wrap: balance;
+  }
+:where(.detail) .sub .lead {
+    font-size: 17px;
+  }
+:where(.detail) .band {
+    padding-block: 48px;
+  }
+:where(.detail) .resume-head {
+    padding-bottom: 30px;
+  }
+:where(.detail) .resume-contact {
+    margin-top: 16px;
+  }
+:where(.detail) .resume-head .flex {
+    gap: 18px;
+  }
+:where(.detail) .steps li:not(:last-child) {
+    padding-bottom: 20px;
+  }
+:where(.detail) .notice .wrap {
+    gap: 10px;
+  }
+:where(.detail) .field {
+    padding-inline: 10px;
+  }
+}
+@media screen and (max-width: 699px) {
+:where(.detail) .skill-grid,
+:where(.detail) .chapters {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+:where(.detail) .home .hero,
+:where(.detail) .hero.sub,
+:where(.detail) .resume-head {
+    padding-block: 32px;
+  }
+:where(.detail) .band,
+:where(.detail) .work,
+:where(.detail) .history,
+:where(.detail) .next-page {
+    padding-block: 40px;
+  }
+:where(.detail) .home h1 {
+    font-size: clamp(32px, 11vw, 60px);
+    line-height: 1.01;
+    margin-top: 0;
+  }
+:where(.detail) .home h1 > span {
+    display: block;
+  }
+:where(.detail) .home h1 em {
+    font-size: 1em;
+    line-height: 1.05;
+  }
+:where(.detail) .identity {
+    margin-bottom: 20px;
+    gap: 12px;
+  }
+:where(.detail) .identity img {
+    width: 48px;
+    height: 48px;
+  }
+:where(.detail) .identity p + p {
+    line-height: 1.35;
+    font-size: 13px;
+    text-wrap: pretty;
+  }
+:where(.detail) .home .lead {
+    margin-top: 16px;
+  }
+:where(.detail) .lead,
+:where(.detail) .sub .lead {
+    font-size: 16px;
+    line-height: 1.52;
+  }
+:where(.detail) .intro {
+    line-height: 1.55;
+  }
+:where(.detail) .home .actions,
+:where(.detail) .morpheus .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 22px;
+  }
+:where(.detail) .actions .button {
+    width: 100%;
+    font-size: 15px;
+    gap: 6px;
+    padding-inline: 6px;
+    min-height: 48px;
+    height: auto;
+  }
+:where(.detail) .proof {
+    margin-top: 28px;
+  }
+:where(.detail) .proof > div {
+    padding: 15px;
+    gap: 4px;
+  }
+:where(.detail) .proof dt,
+:where(.detail) .stats:not(.proof) dt {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+:where(.detail) .proof dd {
+    font-size: 28px;
+    line-height: 1.15;
+  }
+:where(.detail) .leadership-stats {
+    grid-template-columns: 1fr;
+    margin-top: 24px;
+  }
+:where(.detail) .leadership-stats > div {
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 16px;
+    padding: 15px;
+    justify-content: space-between;
+  }
+:where(.detail) .leadership-stats dt {
+    flex: 1;
+  }
+:where(.detail) .leadership-stats dd {
+    font-size: 24px;
+    min-width: 82px;
+  }
+:where(.detail) .leadership-copy {
+    gap: 20px;
+  }
+:where(.detail) .leadership-copy > div {
+    padding-top: 18px;
+  }
+:where(.detail) .heading {
+    margin-bottom: 24px;
+  }
+:where(.detail) .chapter,
+:where(.detail) .skill {
+    padding: 20px;
+  }
+:where(.detail) .chapter .small {
+    padding-bottom: 16px;
+    line-height: 1.5;
+  }
+:where(.detail) .chapter .outcome {
+    padding-top: 14px;
+  }
+:where(.detail) .chapter h3,
+:where(.detail) .skill h3 {
+    font-size: 24px;
+  }
+:where(.detail) .skill .small {
+    margin-top: 12px;
+    line-height: 1.55;
+  }
+:where(.detail) .job ul {
+    padding-left: 14px;
+  }
+:where(.detail) .jump-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 20px;
+  }
+:where(.detail) .jump-links a {
+    padding: 8px 12px;
+  }
+:where(.detail) .planner .card,
+:where(.detail) .forecast {
+    padding: 14px;
+  }
+:where(.detail) .inputs label {
+    font-size: 12px;
+  }
+:where(.detail) .inputs {
+    column-gap: 10px;
+  }
+:where(.detail) .field {
+    padding-inline: 8px;
+  }
+:where(.detail) .scenarios button {
+    padding: 10px;
+  }
+:where(.detail) .calculation {
+    padding: 12px;
+    font-size: 13px;
+  }
+:where(.detail) .forecast-toggle {
+    width: 100%;
+  }
+:where(.detail) .forecast-toggle button {
+    flex: 1;
+    padding: 8px 4px;
+    line-height: 1.25;
+    font-size: 14px;
+  }
+:where(.detail) .summary {
+    grid-template-columns: 1fr;
+  }
+:where(.detail) .reports .stats > div {
+    padding: 14px;
+  }
+:where(.detail) .site-footer .flex {
+    align-items: flex-start;
+  }
+:where(.detail) .resume-actions {
+    width: 100%;
+  }
+:where(.detail) .resume-actions .button {
+    min-height: 46px;
+    flex: 1;
+  }
+:where(.detail) .resume-actions .primary {
+    flex: 1.3;
+    white-space: nowrap;
+  }
+:where(.detail) .resume-contact {
+    gap: 0;
+  }
+:where(.detail) .resume-contact li:first-child {
+    min-height: 40px;
+  }
+:where(.detail) .resume-contact li {
+    width: 100%;
+  }
+:where(.detail) .resume-contact a {
+    width: fit-content;
+  }
+:where(.detail) .resume .history {
+    padding-top: 28px;
+  }
+:where(.detail) .job {
+    padding-left: 18px;
+  }
+:where(.detail) .dates:after {
+    left: -18px;
+  }
+:where(.detail) .job h3 {
+    line-height: 1.14;
+    margin-bottom: 8px;
+  }
+:where(.detail) .person {
+    padding: 14px;
+    gap: 10px;
+  }
+:where(.detail) .code {
+    line-height: 1.5;
+  }
+}
+@media screen and (max-width: 390px) {
+:where(.detail) .home .hero,
+:where(.detail) .hero.sub {
+    padding-block: 26px;
+  }
+:where(.detail) .home .actions,
+:where(.detail) .morpheus .actions {
+    gap: 8px;
+  }
+:where(.detail) .actions .button {
+    font-size: 14px;
+  }
+:where(.detail) .proof > div {
+    padding: 13px;
+  }
+:where(.detail) .inputs {
+    grid-template-columns: 1fr 1fr;
+  }
+:where(.detail) .scenarios button {
+    padding: 9px 8px;
+  }
+}
+@media screen and (max-width: 359px) {
+:where(.detail) .brand {
+    gap: 6px;
+    font-size: 13px;
+  }
+:where(.detail) .monogram {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+  }
+:where(.detail) .contact-links a:last-child {
+    display: none;
+  }
+:where(.detail) .proof > div {
+    padding: 12px;
+  }
+:where(.detail) .proof dt {
+    font-size: 12.5px;
+  }
+:where(.detail) .proof dd {
+    font-size: 25px;
+  }
+:where(.detail) .chapter h3,
+:where(.detail) .skill h3 {
+    font-size: 22px;
+  }
+:where(.detail) .field {
+    padding-inline: 6px;
+  }
+:where(.detail) .inputs {
+    grid-template-columns: 1fr;
+  }
+:where(.detail) .calculation div {
+    font-size: 13px;
+  }
+:where(.detail) .actions .button {
+    font-size: 13px;
+    gap: 4px;
+  }
+:where(.detail) .next-page strong {
+    font-size: 26px;
+  }
+:where(.detail) .site-footer .footer-email {
+    font-size: 18px;
+  }
+:where(.detail) .resume-actions .button {
+    padding-inline: 12px;
+  }
+}
+@media screen and (max-height: 480px) and (max-width: 1023px) {
+.detail {
+    --header: 52px;
+  }
+:where(.detail) nav.open {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+:where(.detail) .home .hero,
+:where(.detail) .hero.sub {
+    padding-block: 24px;
+  }
+:where(.detail) .home h1 {
+    font-size: clamp(36px, 7vw, 54px);
+  }
+:where(.detail) .home h1 > span {
+    display: inline-block;
+  }
+:where(.detail) .identity {
+    margin-bottom: 18px;
+  }
+:where(.detail) .home .lead {
+    font-size: 16px;
+    margin-top: 16px;
+  }
+}
+:where(.detail) .monogram::before {
+  content: "I";
+}
+:where(.detail) .dates:after {
+  right: 0;
+}
+:where(.detail) .dates:before {
+  right: 4px;
+}
+:where(.detail) .graph {
+  position: relative;
+}
+:where(.detail) #month-buttons {
+  display: none;
+}
+@media (max-width: 767px), (pointer: coarse) {
+:where(.detail) #month-buttons {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: 4px 0 12px 16px;
+  }
+:where(.detail) #month-buttons button {
+    color: #dce2ed;
+    font: 500 13px var(--mono);
+    min-height: 44px;
+    border-radius: 12px;
+  }
+:where(.detail) #month-buttons [aria-pressed="true"] {
+    color: #101317;
+    background: #46dfb4;
+  }
+:where(.detail) #tooltip {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    background: #1e242c;
+    padding: 14px;
+    box-shadow: none;
+  }
+:where(.detail) #tooltip .eyebrow {
+    grid-column: 1/-1;
+    color: #e3e8ee;
+  }
+:where(.detail) #tooltip div {
+    color: var(--dim);
+    display: grid;
+    grid-template-columns: 8px auto;
+    gap: 3px 6px;
+    font-size: 12px;
+  }
+:where(.detail) #tooltip b {
+    grid-column: 1/-1;
+    margin-left: 0;
+    color: white;
+    font-size: 18px;
+  }
+:where(.detail) #plot:focus-visible {
+    outline-offset: 0;
+  }
+:where(.detail) #plot {
+    height: 224px;
+  }
+}
+@media screen and (max-width: 359px) {
+:where(.detail) #tooltip {
+    padding: 10px;
+  }
+:where(.detail) #tooltip div {
+    gap: 3px;
+  }
+:where(.detail) #month-buttons {
+    margin-left: 0;
+  }
+}
+@media screen and (max-width: 767px) {
+:where(.detail) .dates:after {
+    right: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (min-width: 1024px) {
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+:where(.detail) .appeared {
+    animation: appear 0.5s ease-out;
+  }
+:where(.detail) .appeared .track i {
+    animation: fill 0.75s cubic-bezier(0.18, 0.8, 0.4, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+:where(.detail) *,
+:where(.detail) *:before,
+:where(.detail) *:after {
+    transition: none !important;
+  }
+}
+@media print {
+  @page {
+    size: letter;
+    margin: 0.48in 0.55in;
+  }
+.detail {
+    background: white;
+    color: black;
+  }
+:where(.detail) .site-nav,
+:where(.detail) .site-footer,
+:where(.detail) .next-page,
+:where(.detail) .resume-actions,
+:where(.detail) .skip,
+:where(.detail) .resume .person svg {
+    display: none !important;
+  }
+:where(.detail) .wrap {
+    max-width: none;
+    padding: 0;
+  }
+:where(.detail) *,
+:where(.detail) *:before,
+:where(.detail) *:after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+:where(.detail) .resume-head {
+    padding: 0 0 12px;
+  }
+:where(.detail) .resume-head .eyebrow,
+:where(.detail) .dates:before,
+:where(.detail) .dates:after,
+:where(.detail) .job:before {
+    display: none !important;
+  }
+:where(.detail) .resume h1 {
+    margin: 0 0 4pt;
+    font-size: 24pt;
+  }
+:where(.detail) .resume .lead {
+    font-size: 10pt;
+  }
+:where(.detail) .profile {
+    padding-bottom: 10pt;
+  }
+:where(.detail) .profile p {
+    margin: 4pt 0 0;
+    font-size: 10pt;
+    line-height: 1.36;
+  }
+:where(.detail) .resume-contact {
+    margin-top: 6pt;
+    font-size: 8pt;
+    flex-direction: row;
+    gap: 12pt;
+    align-items: center;
+    line-height: 12pt;
+  }
+:where(.detail) .resume-contact .icon {
+    width: 10pt;
+    height: 10pt;
+  }
+:where(.detail) .history {
+    padding: 10pt 0 0;
+  }
+:where(.detail) .history h2.eyebrow {
+    font-size: 8pt;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    break-after: avoid;
+  }
+:where(.detail) .history .jobs,
+:where(.detail) .history .people {
+    margin: 8pt 0 0;
+  }
+:where(.detail) .job,
+:where(.detail) .job:not(:last-child) {
+    display: block;
+    position: relative;
+    padding: 0 0 11pt;
+    break-inside: avoid;
+  }
+:where(.detail) .job:not(:last-child) > div {
+    padding: 0;
+  }
+:where(.detail) .dates {
+    float: right;
+    font-size: 8pt;
+    line-height: 12pt;
+    padding: 0;
+  }
+:where(.detail) .job h3 {
+    font-size: 12pt;
+    line-height: 14pt;
+  }
+:where(.detail) .job-title {
+    font-size: 9pt;
+    line-height: 12pt;
+    margin: 2pt 0 0;
+  }
+:where(.detail) .job ul {
+    font-size: 10pt;
+    line-height: 1.36;
+    gap: 3pt;
+    color: #202124;
+    margin-top: 5pt;
+    padding-left: 12pt;
+  }
+:where(.detail) .job li::marker {
+    color: #515760;
+  }
+:where(.detail) .history .people {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5pt;
+    break-inside: avoid;
+  }
+:where(.detail) .history .person {
+    padding: 4pt 0;
+    border: none;
+    line-height: 11pt;
+    font-size: 9pt;
+  }
+:where(.detail) .person img {
+    width: 24pt;
+    height: 24pt;
+  }
+:where(.detail) .person small {
+    font-size: 8pt;
+    line-height: 10pt;
+  }
+}
+:where(.detail) .current-role::before {
+  content: " · ";
+}
+@media screen and (max-width: 639px) {
+:where(.detail) .current-role {
+    display: block;
+  }
+:where(.detail) .current-role::before {
+    content: none;
+  }
+}
+.detail.leadership :is(.hero, .band) {
+  padding-block: clamp(44px, 6vw, 76px);
+}
+:where(.detail) .practice,
+:where(.detail) .split,
+:where(.detail) .ledger,
+:where(.detail) .other-roles,
+:where(.detail) .answer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 80px);
+}
+:where(.detail) .practice {
+  align-items: center;
+  grid-template-columns: 1.35fr 1fr;
+}
+:where(.detail) .practice h1 {
+  font-size: clamp(48px, 5.5vw, 72px);
+  line-height: 1.01;
+  margin: 16px 0 24px;
+  text-wrap: balance;
+}
+:where(.detail) .inline-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: #abc5ff;
+  color: var(--deep);
+  margin-top: 14px;
+  line-height: 1.45;
+}
+:where(.detail) .inline-link:hover {
+  text-decoration-color: currentColor;
+}
+:where(.detail) .practice-figures {
+  border-radius: var(--radius);
+  padding: clamp(22px, 2.9vw, 36px);
+  background: #101826;
+}
+:where(.detail) .company-line {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+:where(.detail) .company-line img {
+  border-radius: 10px;
+}
+:where(.detail) .company-line small {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #c3ccd9;
+}
+:where(.detail) .practice-figures dl {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 26px;
+}
+:where(.detail) .practice-figures dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  border-top: 1px solid #394451;
+  padding-top: 18px;
+  gap: 4px;
+}
+:where(.detail) .practice-figures .scale {
+  grid-column: 1/-1;
+}
+:where(.detail) .practice-figures dt {
+  color: #cbd3e0;
+  font-size: 14px;
+}
+:where(.detail) .practice-figures dd {
+  font-size: clamp(34px, 3vw, 42px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+}
+:where(.detail) .practice-figures .scale dd {
+  font-size: clamp(68px, 6.4vw, 88px);
+  color: #88b5ff;
+}
+.detail.leadership .eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+.detail.leadership h2 {
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.detail.leadership .eyebrow + h2 {
+  margin-top: 12px;
+}
+:where(.detail) .prose p,
+:where(.detail) .answer p {
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--muted);
+}
+.detail.leadership :is(.intro, .prose p) strong {
+  color: var(--ink);
+}
+:where(.detail) .prose p + p,
+.detail.leadership .intro {
+  margin-top: 16px;
+}
+:where(.detail) .prose h3,
+:where(.detail) .answer h3,
+:where(.detail) .company-line h3 {
+  font-weight: 650;
+  font-size: 18px;
+  line-height: 1.25;
+}
+:where(.detail) .prose h3,
+:where(.detail) .answer h3 {
+  margin-bottom: 8px;
+}
+:where(.detail) .prose h3:not(:first-child) {
+  margin-top: 26px;
+}
+:where(.detail) .ledger,
+:where(.detail) .other-roles {
+  margin-top: 48px;
+  border-top: 1px solid var(--rule);
+  padding-top: 48px;
+}
+:where(.detail) .ledger {
+  align-items: center;
+}
+:where(.detail) .ledger figure {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+:where(.detail) .measure {
+  margin-top: 20px;
+}
+:where(.detail) .measure > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  line-height: 1.35;
+}
+:where(.detail) .measure strong {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+:where(.detail) .line {
+  height: 12px;
+  border-radius: 10px;
+  background: #ecf0f4;
+  margin-top: 8px;
+}
+:where(.detail) .line span {
+  width: 70%;
+  background: var(--blue);
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+:where(.detail) .measure + .measure .line span {
+  width: 59%;
+  background: #192746;
+}
+:where(.detail) .ledger figure p {
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+  margin-top: 24px;
+  font-size: 1rem;
+  color: var(--muted);
+}
+:where(.detail) .ledger figure strong {
+  color: var(--ink);
+}
+:where(.detail) #decisions .heading {
+  margin-bottom: 28px;
+}
+:where(.detail) .situations {
+  border-top: 1px solid var(--rule);
+}
+:where(.detail) .situations details {
+  border-bottom: 1px solid var(--rule);
+}
+:where(.detail) .situations summary {
+  font-weight: 600;
+  font-size: clamp(18px, 2.2vw, 24px);
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+  display: flex;
+  list-style: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+:where(.detail) .situations summary::-webkit-details-marker {
+  display: none;
+}
+:where(.detail) .situations summary::after {
+  content: "";
+  display: block;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background:
+    linear-gradient(currentColor 0 0) center/14px 2px no-repeat,
+    linear-gradient(currentColor 0 0) center/2px 14px no-repeat var(--tint);
+  color: var(--deep);
+}
+:where(.detail) .situations details[open] summary::after {
+  background: linear-gradient(white 0 0) center/14px 2px no-repeat var(--blue);
+}
+:where(.detail) .situations details[open] summary,
+:where(.detail) .situations summary:hover {
+  color: var(--deep);
+}
+:where(.detail) .answer {
+  padding: 0 48px 32px 0;
+  gap: 48px;
+}
+:where(.detail) .answer > div + div {
+  padding-left: 24px;
+  border-left: 3px solid #d2e4ff;
+}
+:where(.detail) .answer > div + div p {
+  color: var(--ink);
+}
+:where(.detail) .other-roles h2 {
+  font-size: 26px;
+  margin-top: 18px;
+}
+@media (max-width: 900px) {
+:where(.detail) .practice {
+    grid-template-columns: 1fr;
+  }
+:where(.detail) .practice h1 {
+    max-width: 650px;
+  }
+:where(.detail) .practice-figures dl {
+    grid-template-columns: 1.3fr 1fr 1fr;
+  }
+:where(.detail) .practice-figures .scale {
+    grid-column: auto;
+  }
+:where(.detail) .practice-figures .scale dd {
+    font-size: 36px;
+  }
+:where(.detail) .answer {
+    gap: 28px;
+    padding-right: 0;
+  }
+:where(.detail) .ledger figure {
+    padding: 20px;
+  }
+}
+@media (max-width: 740px) {
+.detail.leadership .band {
+    padding-block: 40px;
+  }
+.detail.leadership .hero {
+    padding-block: 30px;
+  }
+:where(.detail) .practice h1 {
+    font-size: clamp(36px, 9vw, 50px);
+    margin: 14px 0 16px;
+  }
+:where(.detail) .practice,
+:where(.detail) .split,
+:where(.detail) .ledger,
+:where(.detail) .other-roles,
+:where(.detail) .answer {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+:where(.detail) .practice-figures {
+    padding: 20px;
+  }
+:where(.detail) .practice-figures dl {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 18px;
+  }
+:where(.detail) .practice-figures dl > div {
+    padding-top: 14px;
+  }
+:where(.detail) .practice-figures .scale {
+    grid-column: 1/-1;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 14px;
+  }
+:where(.detail) .practice-figures .scale dd {
+    font-size: 48px;
+  }
+:where(.detail) .practice-figures dd {
+    font-size: 30px;
+  }
+.detail.leadership :is(.ledger, .other-roles) {
+    margin-top: 32px;
+    padding-top: 32px;
+  }
+:where(.detail) .situations summary {
+    padding: 18px 0;
+    gap: 12px;
+  }
+:where(.detail) .situations summary::after {
+    width: 32px;
+    height: 32px;
+  }
+:where(.detail) .answer > div + div {
+    padding-left: 16px;
+  }
+:where(.detail) .other-roles {
+    gap: 28px;
+  }
+:where(.detail) .inline-link {
+    font-size: 15px;
+  }
+.detail.leadership .eyebrow {
+    letter-spacing: 0.075em;
+  }
+}
+@media print {
+:where(.detail) .situations details:not([open]) > .answer {
+    display: grid;
+  }
+:where(.detail) .situations summary::after {
+    display: none;
+  }
+.detail.leadership .band {
+    break-inside: avoid;
+  }
+}
+
+[hidden]{display:none!important}
+#main:focus,[tabindex="-1"]:focus{outline:none}
+#links a[aria-current]{text-decoration:underline;text-decoration-color:#ff5925;text-decoration-thickness:2px;text-underline-offset:6px}
+.samples{border-top:1px solid var(--line);padding-top:48px}
+.sample{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:40px 0 60px}
+.sample+.sample{border-top:1px solid var(--line);padding-top:60px}
+.sample h2{margin:0 0 18px;font-size:clamp(42px,4.5vw,72px)}
+.sample .pill,.sample .text{display:inline-flex;margin:24px 18px 0 0}
+.mini{background:#edece7;padding:clamp(22px,3vw,50px)}
+.mini .scale{display:flex;justify-content:space-between;gap:10px;margin:16px 0 6px;font-size:14px}
+.mini p+p{margin-top:10px;font-size:15px}
+.rail{height:10px;background:#d9d7ce}
+.rail i{display:block;height:100%;background:#e74712}
+.night,.balance{background:#1d1d1c;color:#fff}
+.spark{display:flex;justify-content:space-between;align-items:end;gap:5%;height:210px;margin:28px 0 18px}
+.spark div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;flex:1;font:12px Mono}
+.spark i{width:100%;background:#b8a2e5;margin:8px 0}.spark div:nth-child(4) i{background:var(--red)}
+.detail{--blue:#ae3409;--deep:#812507;--paper:#fafaf8;--canvas:#f4f3ee;--tint:#ffe5d5;--dark:#1c1d1b;--radius:12px;--lift:none;--mono:Mono,monospace;--rule:#dad9d3;--space:76px}
+.detail .wrap{width:min(88%,1320px);max-width:none;padding-inline:0}
+.detail .return{padding:24px 0 0;background:var(--paper)}
+.detail .return a{font-size:14px;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+.detail{background:#fafaf8}
+.detail .hero:before{display:none}
+.detail .hero{padding-block:42px 70px}
+.detail .hero.sub .wrap{display:grid;grid-template-columns:57% 37%;gap:6%;align-items:center}
+.detail .plate{display:grid;margin:0;aspect-ratio:1.14}
+.detail .hero h1,.detail h2,.detail .next-page strong{font:400 clamp(46px,5.6vw,88px)/1.02 Book,serif;letter-spacing:-.03em;margin:16px 0 24px}
+.detail h1 em{font:inherit;font-family:BookItalic;color:#c43d0f}
+.detail h2,.detail.leadership h2,.detail .next-page strong{font-size:clamp(35px,3.9vw,62px);margin:14px 0 20px;line-height:1.06}
+.detail .hero .lead{font-size:clamp(16px,1.3vw,20px);max-width:62ch;color:#42433f}
+.detail .intro{display:block;padding:0;border:0;font-size:17px;line-height:1.6}
+
+
+
+.detail .blue-wash{background:#f6e8dc}
+.detail .practice-figures{background:#1c1c1b}
+.detail .practice-figures .scale dd{color:#ff7341}
+.detail .skill{border-top:6px solid #fc6531}
+.detail .skill:nth-child(3n+2){border-color:#ad98dd}
+.detail .skill:nth-child(3n){border-color:#edbe38}
+.detail .skill h3{font:400 35px/1.08 Book,serif}
+.detail .button.primary{color:#151515;background:#ff642d;border-radius:40px}
+.detail .button{border-radius:40px}
+.detail .button:hover{filter:brightness(.94)}
+.detail .button svg,.detail .icon{fill:none;stroke:currentColor}
+.detail .track .blue{background:#e65019}
+.detail .case-title>span{font:400 72px/1 Book;color:#ba3608}
+.detail .next-page{padding:40px 0}
+.detail .next-page strong{margin-bottom:0}
+.detail .next-page .circle{background:#ff652f;color:#111}
+.detail .capacity{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin-top:32px}
+.capacity h3{font:400 36px Book;margin:10px 0}
+.capacity label{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #d1d1cd;padding:10px 0;font-size:15px}
+.capacity input{min-height:46px;width:86px;background:white;border:1px solid #aaa9a4;border-radius:6px;padding:8px;font-size:17px}
+.capacity button{min-height:46px;text-decoration:underline}
+.balance{padding:clamp(20px,3vw,54px);align-self:center}
+.balance .eyebrow{color:white}
+.balance output{display:block;font:400 clamp(36px,4vw,66px)/1.1 Book;margin:20px 0}
+.balance .rail{background:#474744;margin-bottom:14px}
+.balance p+p{margin-top:20px;font-size:14px;color:#d5d4ce}
+@media(max-width:900px){.detail .wrap{width:90%}.detail .hero.sub .wrap{grid-template-columns:1fr;gap:30px}.detail .hero .plate{aspect-ratio:3}.detail .plate:before{width:63%}.detail .hero{padding-block:24px 40px}.detail .band{padding-block:48px}.detail .return{padding-top:10px}.detail .capacity,.sample{grid-template-columns:1fr;gap:24px}.detail .intro{font-size:16px}.detail .hero h1{font-size:clamp(44px,10vw,65px)}.detail .case-title>span{font-size:40px}.detail .next-page strong{font-size:32px}.sample{padding-block:28px 42px}.sample .text{min-height:40px;margin-top:10px;align-items:center}.spark{height:160px;gap:3%}.spark div{font-size:10px}.mini .scale{font-size:12px}.detail .hero .actions{margin-top:20px}.detail .practice-figures .scale{display:block}}
+
+.detail .skill-grid{align-items:stretch}
+.detail .skill-grid li{display:block}
+.detail .hero .actions{display:flex;flex-wrap:wrap}
+.detail .hero .actions a{max-width:100%}
+.detail .hero .plate{display:grid;place-items:center}
+.detail .wrap{margin-inline:auto}
+.detail .wrap>*{min-width:0}
+.detail .stats>div{min-width:0}
+.detail .case-title,.detail .hero .wrap,.detail .capacity{overflow-wrap:break-word}
+.detail .case-title>div{min-width:0}
+.detail .capacity input{flex:none}
+.detail .wrap .plate{align-self:center}
+.detail .actions .button{height:auto;min-height:48px}
+.detail .scenarios [aria-pressed=true] small{color:white}
+.detail .results-grid dd{font-size:clamp(20px,2.3vw,32px)}
+.detail .situations summary:after{content:""}
+.detail .skill-grid .skill{min-width:0}
+@media(max-width:760px){.detail .stats>div{padding:14px}.detail .hero .wrap{width:89%}.detail .hero .lead{line-height:1.52}.detail .results-grid dd{font-size:19px}.detail .case-title>span{display:none}.detail .case-title{grid-template-columns:minmax(0,1fr)}.detail input{font-size:16px}.detail .skill-grid{grid-template-columns:1fr}.detail .skill h3{font-size:30px}.detail .wrap{width:90%}.detail .band{padding-block:42px}.detail .hero h1{font-size:clamp(41px,11vw,61px)}.detail .practice-figures .scale{display:flex}.sample .mini{min-width:0}.sample{grid-template-columns:minmax(0,1fr)}}
+.hub{padding:clamp(28px,5vw,76px) 0;background:#edece7}.hubintro,.hubfoot,.apphead,.hubgrid{display:flex;align-items:center;justify-content:space-between;gap:5%}.hubintro>p{max-width:42ch}.hubintro h2{max-width:18ch}.console{margin:20px 0;background:#161719;color:#fff;border-radius:16px;padding:clamp(14px,3vw,44px)}.apphead{padding-bottom:18px;margin-bottom:20px;border-bottom:1px solid #ffffff35;font-size:13px}.apphead strong{font-size:24px;letter-spacing:-1px}.apphead strong span{color:#76e6be}.hubgrid{align-items:start}.hubgrid>*{flex:1;min-width:0}.switches{display:flex;background:#303235;border-radius:8px}.switches button{flex:1;font-size:14px;border-radius:8px;min-height:46px}.switches button[aria-pressed=true]{background:#84e4c1;color:#151515;font-weight:650}
+#rankings button{display:grid;width:100%;grid-template-columns:1fr auto;text-align:left;align-items:center;padding:12px 0;gap:6px;font-size:15px}#rankings i{grid-column:1/-1;height:5px;background:#858994;border-radius:5px}#rankings [aria-pressed=true] i{background:#84e4c1}#rankings [aria-pressed=true],#moreSends,#receipt strong{color:#84e4c1}#moreSends{font-size:14px;min-height:48px;text-decoration:underline}
+#receipt{background:#25272a;padding:clamp(16px,3vw,38px);border-radius:10px;position:sticky;top:16px;font-size:14px}
+#receipt p,#receipt dt{color:#c6c7c8;font-size:13px}#receipt h3{font:600 clamp(20px,2vw,32px) Inter;letter-spacing:-.04em;margin:8px 0}#receipt strong{font-size:32px}#receipt dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 0}#receipt dd{font-size:18px;font-weight:600;margin:2px 0}
+.hubfoot{font-size:14px}.hubfoot a{flex:none}.detail .hubfoot a{margin:0}.detail .hero .actions{gap:10px}.detail .hero .actions a[href="#publisher"]{background:#1c1d1b;color:#fff}
+@media(max-width:760px){.hubintro,.hubfoot,.hubgrid{display:block}.detail .hubfoot a{margin-top:16px}.apphead strong{font-size:19px}.apphead>span{font-size:11px}.detail .hub .wrap{width:92%}.detail .hero .actions a[href="#publisher"]{order:-1;background:#ff652f;color:#171717}.detail .hero .actions .primary{background:none;border:1px solid #aaa}.detail .hero .actions a{flex:1 1 100%}.morpheus .hero .plate{display:none!important}#receipt{position:static;padding:14px}#receipt dl{gap:10px;margin-top:10px}#receipt h3{font-size:17px;margin:4px 0}#receipt strong{font-size:24px}#receipt dd{font-size:16px}.detail .hub h2{font-size:36px}.sample .text{margin:6px 12px 0 0}.sample .pill{display:flex;margin:16px 0 6px}.detail .switches button{font-size:13px}.detail #rankings button{font-size:14px}.detail .hero .actions a,.detail .jump-links a{min-height:46px}.detail .jump-links a{display:inline-flex;align-items:center}}
