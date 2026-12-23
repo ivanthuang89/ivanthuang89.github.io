@@ -5,7 +5,7 @@ document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('show')){toggle(false);menu.focus()}})
 document.addEventListener('focusin',e=>{if(!e.target.closest('.mast'))toggle(false)})
 const main=document.querySelector('main'),overview=document.querySelector('#overview'),details=[...document.querySelectorAll('.detail')]
-const aliases={modeling:'transformation',strategy:'transformation',growth:'pricing',ai:'ai-workflows',aiworkflows:'ai-workflows',resume:'experience'}
+const aliases={publisher:'morpheus',modeling:'transformation',strategy:'transformation',growth:'pricing',ai:'ai-workflows',aiworkflows:'ai-workflows',resume:'experience'}
 const title=document.title
 function route(){
  const hash=location.hash.slice(1)
@@ -270,33 +270,14 @@ new ResizeObserver(draw).observe(chart);
 draw();
 
 })();
-;(()=>{
-// Same 16 fictional sends as the Nexus AI demo report.
-const sends=[["Morning Signal",0,"Prospecting",29600,12900,50,199000,672],["The Upshot",0,"Prospecting",15000,8700,34,128520,857],["Finance Weekly",1,"Prospecting",20600,10300,46,164700,800],["Morning Signal",1,"Prospecting",31200,13600,52,208000,667],["Rotary Digital",2,"Remnant",10200,5100,8,28560,280],["Capital Digest",2,"Remnant",8100,4050,13,48360,597],["Daily Brief",3,"Prospecting",19800,9900,24,96000,485],["The Daily Edge",3,"Committed",13400,6700,15,46350,346],["Market Pulse",4,"Prospecting",17600,8800,39,141120,802],["Trading Tips",4,"Committed",23000,11500,6,21060,92],["Ticker Intel",5,"Remnant",7200,3600,11,41800,581],["The Upshot",5,"Prospecting",15600,9000,36,136080,872],["Wealth Daily",6,"Prospecting",12400,6200,22,83160,671],["Investor's Corner",6,"Prospecting",22800,11400,35,142800,626],["Capital Weekly",7,"Remnant",9200,4600,17,64400,700],["Finance Weekly",7,"Prospecting",21400,10700,47,169890,794]]
-const usd=n=>'$'+n.toLocaleString('en-US')
-const value=(s,k)=>k===7?(s[6]/s[3]).toFixed(2)+'×':usd(s[k])
-const rank=document.querySelector('#rankings'),receipt=document.querySelector('#receipt'),more=document.querySelector('#moreSends'),tabs=[...document.querySelectorAll('.switches button')]
-let key=6,expanded=false
-function render(){
- const sorted=[...sends].sort((a,b)=>b[key]-a[key])
- rank.replaceChildren()
- sorted.slice(0,expanded?16:5).forEach((s,i)=>{
- const b=document.createElement('button')
- b.innerHTML='<span>'+s[0]+'</span><b>'+value(s,key)+'</b><i style="width:'+100*s[key]/sorted[0][key]+'%"></i>'
- b.setAttribute('aria-label',s[0]+', '+value(s,key)+', placement '+(i+1))
- b.onclick=()=>{
- for(const other of rank.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===b))
- receipt.innerHTML='<div><p>'+s[2]+' · '+(s[1]===0?'Latest day':s[1]+'d earlier')+'</p><h3>'+s[0]+'</h3><strong>'+value(s,7)+'</strong> funded ROAS</div><dl>'+[['Spend',usd(s[3])],['Funded',usd(s[6])],['Traffic',s[4].toLocaleString('en-US')],['Investors',s[5]]].map(([l,v])=>'<div><dt>'+l+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>'
- if(matchMedia('(max-width:760px)').matches)b.after(receipt)
- }
- rank.append(b)
- })
- rank.firstElementChild.click()
- more.innerText=expanded?'Show top five':'Show all 16 placements'
- more.setAttribute('aria-expanded',String(expanded))
-}
-tabs.forEach((tab,i)=>tab.onclick=()=>{tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===tab)));key=[6,7,3][i];render()})
-more.onclick=()=>{expanded=!expanded;render();if(!expanded)rank.firstElementChild.focus()}
-matchMedia('(max-width:760px)').addEventListener('change',()=>{document.querySelector('.hubgrid').append(receipt);render()})
-render()
-})()
+
+document.querySelectorAll('.mx').forEach(preview=>{
+ const tabs=[...preview.querySelectorAll('button')]
+ const views=preview.querySelectorAll('.mxview')
+ tabs.forEach((button,index)=>button.addEventListener('click',()=>{
+  tabs.forEach((tab,i)=>{
+   tab.setAttribute('aria-pressed',String(i===index))
+   views[i].hidden=i!==index
+  })
+ }))
+})
