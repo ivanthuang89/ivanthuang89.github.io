@@ -10,7 +10,7 @@ nav{gap:clamp(15px,2.4vw,42px)}nav a{font-weight:520}
 .city{position:absolute;inset:0;z-index:-1;background:url(city.webp) center center/cover no-repeat}
 .message{width:min(89%,1420px);margin:auto;padding:clamp(48px,5vw,92px) 0 clamp(130px,13vw,250px)}
 .tag,.micro,.eyebrow{letter-spacing:.055em;font-size:12px}
-.message .tag img{border-radius:50%;filter:grayscale(1)}
+.message .tag img{border-radius:50%}
 .message .tag:before{display:none}
 .message .tag{font-weight:600}
 .cover h1,.detail .hero h1,.detail .hero h1 em,h2,.detail h2,.detail.leadership h2,.detail .next-page strong,.chapter strong,.org,.capacity h3,.detail .skill h3{font-family:Inter,Arial,sans-serif;font-style:normal;font-weight:660;letter-spacing:-.063em;line-height:1.01}
@@ -36,7 +36,7 @@ h2,.sample h2,.detail h2,.detail.leadership h2,.detail .next-page strong{font-si
 .sample:last-child .mx{order:-1}.sample:last-child{gap:8%}
 .mx{border-radius:6px;box-shadow:none}
 .org{font-size:clamp(24px,2.3vw,38px);letter-spacing:-.05em}
-.refs .portrait,.about-grid .portrait{filter:grayscale(1);border-radius:0}
+.refs .portrait,.about-grid .portrait{border-radius:0}
 .refs .chapters>a{display:grid;grid-template-columns:72px 1fr;align-content:start;gap:2px 14px}
 .refs .chapters img{grid-row:1/4;width:72px;height:84px;object-fit:cover}
 .refs b{margin:0;font-size:17px;letter-spacing:-.04em}
