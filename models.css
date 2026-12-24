@@ -192,3 +192,36 @@
 .progressLine{margin-top:12px}
 }
 @media(prefers-reduced-motion:reduce){.wwr *{transition:none!important}}
+
+.kpiFormulas{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;border-top:1px solid var(--line);padding-top:20px;margin-top:24px;font:400 15px/1.55 Inter;color:#484946}
+.kpiFormulas b{display:block;color:#191a19;margin-bottom:5px}
+.forecastView{font:500 16px/1.4 Inter}
+.forecastView .axis i{transition:width .55s ease}
+.forecastView .targetKey{font-size:13px;color:#ccc;margin-top:14px;text-align:right}
+.forecastNote{border-top:1px solid #565754;padding-top:16px;margin-top:20px;min-height:68px;color:#ff976f}
+.story .forecast-chart .lessonText .eyebrow{font:600 12px/1.4 monospace;color:#ff906f}
+@media(max-width:850px){
+.kpiFormulas{grid-template-columns:1fr;gap:16px}
+.forecastView{font-size:14px}
+.forecastView .pair{margin-top:16px}
+.forecastView .axis{height:15px}
+.story .forecast-chart .axis:after{height:25px}
+.story .forecast-chart .lessonText p:last-child{font-size:14px;line-height:1.4}
+}
+@media(prefers-reduced-motion:reduce){.forecastView .axis i{transition:none}}
+.liveDeck .lessonNav button{display:grid;place-items:center;line-height:1}
+.liveDeck .lessonText h3{overflow-wrap:anywhere;font-size:clamp(29px,3.6vw,56px)}
+.liveDeck .lessonBody>*{min-width:0;overflow-wrap:anywhere}
+.liveChart .pair:first-child{margin-top:0}
+.liveChart .axis i{transform-origin:left}
+.liveChart .pair:nth-child(2) i{background:#ff8059}
+.liveChart .forecastNote{margin-top:28px}
+.wwr .jumpCalc{display:inline-flex;align-items:center;height:auto;min-height:44px;width:auto;border-radius:0;border:none;border-bottom:1px solid #888;font:600 15px Inter;margin-top:14px;color:#fff}
+.wwr .jumpCalc:hover{color:var(--accent)}
+@media(max-width:850px){
+.liveChart .pair{margin-top:14px}
+.liveChart .pair b{font-size:19px}
+.liveChart .axis{height:12px}
+.liveChart .forecastNote{min-height:0;margin-top:18px;font:500 14px/1.4 Inter}
+.liveDeck .lessonText{min-height:205px}
+}

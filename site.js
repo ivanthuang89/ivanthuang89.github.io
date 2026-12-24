@@ -69,6 +69,8 @@ function calculate() {
   cells[1].textContent = money(fees);
   cells[2].textContent = money(fees + reach + platform);
   cells[3].textContent = share + "/" + Number((100 - share).toFixed(2));
+  document.querySelector('#pricing').feeData = {network, other, spend, goal, fees, reach, platform, gap, description, deals, share}
+  document.querySelector('#pricing').dispatchEvent(new Event('modelchange'))
   const breakdown = document.querySelector(".calculation");
   const costs = [
     ["Ad network", network],
