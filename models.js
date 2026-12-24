@@ -1,47 +1,38 @@
 ;(()=>{
 const el=id=>document.getElementById(id)
 const number=v=>v.toLocaleString('en-US',{maximumFractionDigits:2})
-function field(id,label,value,unit='',max=999999999,min=0){
- return `<label>${label}<span><input type="number" id="${id}" inputmode="numeric" min="${min}" max="${max}" step="1" value="${value}"><small>${unit}</small></span></label>`
-}
-const percent=(key,label,n,max=100)=>field(key,label,n,'%',max)
-el('volume').innerHTML=field('standard','Standard clients',10,'',999)+field('complex','Complex clients',4,'',999)+field('monthly','Hours per person',160,'h',744,1)
-const teams=[['Strategy',2,25,10,28],['Media buying',3,20,18,48],['Analytics',2,30,8,24]]
-el('teams').innerHTML=teams.map(([name,n,o,a,b],i)=>`<fieldset><legend>${name}</legend><div id="staff${i}"></div><div class="labgrid">${field('staffCount'+i,'Team size',n,'',999)+percent('over'+i,'Overhead',o,99)+field('std'+i,'Hrs / standard',a,'',999)+field('cmp'+i,'Hrs / complex',b,'',999)}</div></fieldset>`).join('')
-for(const id of ['staffing']){
- const strip=document.createElement('div')
- strip.className='mobileResult'
- strip.id=id+'Live'
- el(id).querySelector('.labtop').after(strip)
-}
-const val=id=>{const x=el(id);return Math.min(+x.max,Math.max(+x.min,Math.round(Number(x.value.replace(/,/g,''))||0)))}
+const defaults=[['Strategy',2,25,10,28],['Media buying',3,20,18,48],['Analytics',2,30,8,24]]
+let teams=defaults.map(row=>row.slice())
+const field=(id,label,n,max=999,min=0)=>`<label>${label}<input id="${id}" type="number" inputmode="numeric" min="${min}" max="${max}" value="${n}"></label>`
+el('volume').innerHTML=field('standard','Standard clients',10)+field('complex','Complex clients',4)+field('monthly','Hours / person',160,744,1)
+el('assumptions').innerHTML=field('size','Team size',3)+field('over','Overhead (%)',20,99)+field('std','Hrs / standard client',18)+field('cmp','Hrs / complex client',48)
+const keys=['size','over','std','cmp']
+const val=id=>{const x=el(id);return Math.min(+x.max,Math.max(+x.min,Math.round(x.valueAsNumber||0)))}
 const line=(a,b)=>`<div class="ledger"><span>${a}</span><b>${b}</b></div>`
-const rail=(start,end,scale,kind='')=>`<div class="tracklab"><i class="${kind}" style="left:${100*start/scale}%;width:${100*(end-start)/scale}%"></i></div>`
+const balance=r=>r.free===0?'At capacity':number(Math.abs(r.free))+' h '+(r.free<0?'short':'available')
 function update(){
- let hires=0
- teams.forEach(([name],i)=>{
- const r=capacity(val('standard'),val('complex'),val('monthly'),val('staffCount'+i),val('over'+i),val('std'+i),val('cmp'+i))
- hires+=r.hires
- el('staff'+i).innerHTML=`<strong class="status ${r.hires?'short':''}">${r.free===0?'At capacity':number(Math.abs(r.free))+' h '+(r.free<0?'short':'available')}</strong>`+rail(0,Math.min(1,r.utilization??(r.need?1:0)),1,r.hires?'loss':'')+line('Needed / available',number(r.need)+' / '+number(r.supply)+' h')+line('Utilization',r.utilization===null?'No staff':number(r.utilization*100)+'%')+line('Additional hires',number(r.hires))
- })
- el('conclusion').textContent=hires?number(hires)+' additional '+(hires===1?'hire':'hires')+' needed at this workload.':'All three teams can cover this workload.'
- el('staffingLive').textContent=el('conclusion').textContent
+ const selected=+el('team').value
+ keys.forEach((key,i)=>teams[selected][i+1]=val(key))
+ const results=teams.map(([name,...rates])=>capacity(val('standard'),val('complex'),val('monthly'),...rates))
+ const r=results[selected]
+ el('staffResult').innerHTML=`<p class="kicker">${teams[selected][0]}</p><strong class="status ${r.hires?'short':''}">${balance(r)}</strong><div class="tracklab"><i class="${r.hires?'loss':''}" style="width:${Math.min(100,(r.utilization??(r.need?1:0))*100)}%"></i></div>`+line('Needed / available',number(r.need)+' / '+number(r.supply)+' h')+line('Utilization',r.utilization===null?'No staff':number(r.utilization*100)+'%')+line('Additional hires',number(r.hires))
+ el('overviewTeams').innerHTML=results.map((v,i)=>i===selected?'':line(teams[i][0],balance(v))).join('')
+ el('staffingLive').textContent=teams[selected][0]+' · '+balance(r)
  document.querySelectorAll('[data-add]').forEach(b=>b.disabled=val(b.dataset.add)>=999)
 }
+function switchTeam(){keys.forEach((id,i)=>el(id).value=teams[+el('team').value][i+1]);update()}
+el('team').onchange=switchTeam
+document.querySelector('.labtop').insertAdjacentHTML('afterend','<div class="mobileResult" id="staffingLive"></div>')
 document.querySelectorAll('.lab input').forEach(x=>{
- const cash=x.max==='999999999'
- x.dataset.original=x.defaultValue
- if(cash){
-   x.type='text'
-   x.value=number(val(x.id))
-   x.addEventListener('focus',()=>{x.value=val(x.id);x.select()})
- }
- x.addEventListener('input',()=>{if(cash)x.value=x.value.replace(/[^0-9]/g,'').slice(0,9);update()})
- x.addEventListener('change',()=>{x.value=val(x.id);update()})
- x.addEventListener('blur',()=>{x.value=cash?number(val(x.id)):val(x.id);update()})
- x.addEventListener('keydown',e=>{if(e.key==='Enter')x.blur()})
+ x.oninput=update
+ x.onblur=x.onchange=()=>{x.value=val(x.id);update()}
+ x.onkeydown=e=>{if(e.key==='Enter')x.blur()}
 })
-document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{b.closest('section').querySelectorAll('input').forEach(x=>x.value=x.type==='text'?number(+x.dataset.original):x.dataset.original);update()})
+document.querySelector('[data-reset]').onclick=()=>{
+ teams=defaults.map(row=>row.slice())
+ document.querySelectorAll('#volume input').forEach(x=>x.value=x.defaultValue)
+ el('team').value='1';switchTeam()
+}
 document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const id=b.dataset.add;el(id).value=val(id)+1;update()})
 window.addEventListener('pageshow',update)
 update()

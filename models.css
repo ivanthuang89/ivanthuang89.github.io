@@ -3,8 +3,8 @@
 .agencies>div{display:grid;justify-items:center;align-items:center;gap:13px;grid-template-rows:48px 16px}
 .agencies>div+div{border-left:1px solid var(--line)}
 .agencies img{width:124px;height:48px;object-fit:contain;filter:brightness(0);opacity:.92}
-.agencies>div:nth-child(2) img{width:48px}
-.agencies>div:nth-child(3) img{width:93px}
+
+
 .agencies span{font:500 13px Inter;color:#555}
 .clients{display:grid;grid-template-columns:20% 1fr;gap:0}
 @media(max-width:760px){
@@ -12,7 +12,7 @@
 .agencies{grid-template-columns:1fr 1fr;margin-top:22px;row-gap:24px}
 .agencies>div{gap:7px;grid-template-rows:37px 16px}
 .agencies img{width:100px;height:37px}
-.agencies>div:nth-child(3) img{width:75px}
+
 .agencies>div:nth-child(3){border:none}
 .agencies span{font-size:12px}
 }
@@ -127,3 +127,23 @@
 .work .chapter strong{align-self:center}
 .work .chapter .topic{grid-column:2}
 }
+.record .clients{width:100%;border-bottom:none;margin:30px 0 0;padding:28px 0}
+.net{grid-template-columns:15% 1fr}
+.net .agencies{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.net .agencies img{width: min(110px,90%);height:43px}
+.net .agencies [alt="PHD"]{width:78px}
+.net .agencies [alt="RPA"]{width:43px}
+.net .agencies span{font-size:clamp(11px,.96vw,14px);text-align:center}
+.resolution-mark{display:flex;align-items:center;text-align:left;gap:5px;font:750 15px/.96 Inter;letter-spacing:-.06em}
+.net .agencies .resolution-mark img{width:32px;height:32px;object-fit:cover;filter:grayscale(1) contrast(4);clip-path:inset(10% 10% 26% 10%);margin:6px -3px 0}
+.staffPlan{display:grid;grid-template-columns:1.15fr 1fr;gap:5%;align-items:start}
+.lab .staffPlan input,.lab .chooseTeam select{width:100%;border:1px solid #aaa9a3;border-radius:4px;padding:10px;background:white;color:#181918;font:550 16px Inter;min-height:46px}
+.lab .chooseTeam{border-top:1px solid #babbb5;padding-top:18px;margin-bottom:16px}
+.staffSummary{background:#191a19;padding:clamp(20px,3vw,44px);border-radius:5px;color:white}
+.staffSummary .kicker{color:#eee}
+.staffSummary .status{margin-top:16px}
+.staffSummary .status.short{color:#ff906c}
+#overviewTeams{margin-top:24px;border-top:1px solid #666;color:#deddd9}
+@media(max-width:1100px){.net{display:block;text-align:center}.net .agencies{margin-top:20px}}
+@media(max-width:900px){.net .agencies{grid-template-columns:repeat(3,1fr);row-gap:26px}.staffPlan{grid-template-columns:1fr;gap:24px}}
+@media(max-width:540px){.net .agencies{grid-template-columns:repeat(2,1fr)}.net .agencies span{font-size:12px}.record .clients{margin-top:22px}}
