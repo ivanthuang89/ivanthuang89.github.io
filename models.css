@@ -147,3 +147,48 @@
 @media(max-width:1100px){.net{display:block;text-align:center}.net .agencies{margin-top:20px}}
 @media(max-width:900px){.net .agencies{grid-template-columns:repeat(3,1fr);row-gap:26px}.staffPlan{grid-template-columns:1fr;gap:24px}}
 @media(max-width:540px){.net .agencies{grid-template-columns:repeat(2,1fr)}.net .agencies span{font-size:12px}.record .clients{margin-top:22px}}
+
+/* Weighted win rate walkthrough */
+.wwr{touch-action:pan-y pinch-zoom;--accent:#ff8059}
+.lessonNav{display:flex;align-items:center;gap:9px;font:600 13px monospace;text-transform:uppercase;letter-spacing:.06em}
+.lessonNav span{margin-right:auto}
+.wwr button{cursor:pointer;background:none;color:inherit;border:1px solid #888;border-radius:50%;width:46px;height:46px;font:24px Inter;padding:0}
+.wwr button:disabled{opacity:.36;cursor:default}
+.lessonNav button:enabled:hover{background:#fff;color:#191a19}
+.wwr :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.progressLine,.kpiRow{background:#42433f;height:3px;margin-top:20px}
+.progressLine i,.kpiRow i{display:block;height:100%;background:var(--accent);transition:width .35s}
+.lessonBody{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;min-height:360px;padding-top:30px}
+.lessonText h3{font-size:clamp(32px,3.6vw,60px);line-height:1.06;text-wrap:balance}
+.lessonText> b{display:block;margin-top:16px;font:600 18px/1.35 Inter}
+.lessonText p:last-child,.method p{font:400 16px/1.55 Inter;color:#d4d4ce;margin-top:16px}
+.kpiRow{margin:34px 0 36px;position:relative;font:500 14px Inter;line-height:0;background:none}
+.kpiRow b{float:right;color:var(--accent)}
+.kpiRow i{margin-top:14px;height:5px;}
+.kpiRow:before{content:'';position:absolute;width:100%;top:14px;border-bottom:5px solid #ffffff24}
+.adPlot{display:flex;height:190px;position:relative;padding:53px 0 4px}
+.adPlot:before{content:attr(data-caption);position:absolute;top:0;font:500 14px Inter;color:#ddd}
+.adPlot button{width:10%;height:100%;border:none;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:end;position:relative;font:600 13px Inter;color:#ddd}
+.adPlot button i{display:block;flex-shrink:0;width:75%;background:#888a85;border-radius:3px 3px 0 0;transition:height .45s,background .3s;margin-bottom:6px}
+.adPlot button.won i{background:var(--accent)}
+.adPlot button[aria-pressed=true] i,.adPlot button:hover i{outline:2px solid white;outline-offset:1px}
+.adInfo{display:grid;gap:5px;border-top:1px solid #555;padding-top:16px;font:400 15px/1.35 Inter}
+.adInfo b{color:var(--accent)}
+.method summary{display:block;font:600 16px Inter;padding:22px 0;cursor:pointer}
+.method summary:before{content:'+ ';color:var(--red)}
+.method[open] summary:before{content:'− '}
+.method p{color:#444;max-width:72ch}
+@media(max-width:850px){
+.lessonBody{display:block;padding-top:20px}
+.lessonText{min-height:215px}
+.lessonText p:last-child,.method p{font-size:14px;line-height:1.4;margin-top:12px}
+.lessonText> b{font-size:16px;margin-top:10px}
+.lessonText h3{font-size:29px}
+.lessonVisual{margin-top:16px}
+.adPlot{height:148px}
+.adPlot:before,.kpiRow,.lessonNav{font-size:12px}
+.adInfo{font-size:14px;padding-top:10px}
+.wwr .lessonText .eyebrow{margin-bottom:10px}
+.progressLine{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){.wwr *{transition:none!important}}

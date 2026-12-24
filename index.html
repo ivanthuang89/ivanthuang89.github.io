@@ -26,7 +26,7 @@
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="work.css?v=mx1">
 <script defer src="site.js?v=practice4"></script>
-<link rel="stylesheet" href="edition.css?v=color3"><link rel="stylesheet" href="models.css?v=6"><script defer src="math.js"></script><script defer src="models.js?v=6"></script><style>
+<link rel="stylesheet" href="edition.css?v=color3"><link rel="stylesheet" href="models.css?v=7"><script defer src="math.js"></script><script defer src="models.js?v=7"></script><style>
 .record .clients{border-top:0;margin:0 0 18px;padding:14px 0 22px}
 .record .clients ul{opacity:.72}
 .record .clients li{scale:.84}
@@ -553,21 +553,15 @@
 <section id="win-rate" class="band case story"><div class="wrap">
 <div class="case-title"><span aria-hidden="true">03</span><div><p class="eyebrow">Model 03 · Weighted Win Rate &amp; Hit Rate</p><h2>Are we backing the ads that work?</h2>
 <p class="intro">Account-level ROAS couldn’t tell me whether we needed better creative or a different budget allocation. I gave Creative and Paid Media one definition of a winning ad and a different question to answer.</p></div></div>
-<div class="wwr"><p class="eyebrow">Illustrative example · One week of prospecting on Meta</p>
-<h3>Two winning concepts. Two very different media decisions.</h3>
-<div class="duo">
-<article><h4>Creative · Hit Rate</h4><strong>20%</strong><p>2 of 10 concepts with spend qualified as winners in both scenarios.</p>
-<div class="concepts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<p>Hit Rate counts winning concepts divided by all concepts with spend. I group repeat ads by concept within each campaign type so extra placements don’t inflate the count.</p></article>
-<article><h4>Paid Media · Weighted Win Rate</h4>
-<div class="pair"><div>$10K of $100K on winners <b>10%</b></div><div class="axis"><i style="width:10%"></i></div></div>
-<div class="pair"><div>$70K of $100K on winners <b>70%</b></div><div class="axis"><i style="width:70%"></i></div></div>
-<p>Weighted Win Rate divides spend on winners by total spend. The same two concepts can get a fraction of the budget or carry most of it.</p></article></div></div>
-<div class="duo decisions"><div><h4>At 10%, I’d ask Paid Media</h4><p>What’s holding back the two winners? Check audience size and room to scale before moving budget.</p></div>
-<div><h4>At 70%, I’d ask Creative</h4><p>What replaces those two concepts if they fatigue? Identify the strongest hooks and test variations before performance falls.</p></div></div>
-<div class="rulebook"><h3>What qualifies as a win?</h3><div class="rules"><div><b>3+</b> funded investors</div><div><b>1.5×</b> prospecting ROAS</div><div><b>2.0×</b> retargeting ROAS</div></div>
-<p>A concept has to clear the investor minimum and meet its campaign’s return threshold in the same seven days. One large investment can otherwise make an ad look scalable. I read prospecting and retargeting separately before looking at the combined result.</p>
-<p>For longer periods, I pool spend and weekly concept counts before dividing. I check the spend against Meta and flag unclassified campaigns before sharing results. These percentages illustrate allocation choices, not team targets.</p></div>
+<div class="wwr" role="region" aria-label="Weighted win rate walkthrough" aria-roledescription="carousel" tabindex="0">
+<div class="lessonNav"><span></span><button aria-label="Previous step">←</button><button aria-label="Next step">→</button></div>
+<div class="progressLine"><i></i></div>
+<div class="lessonBody"><div class="lessonText" aria-live="polite" aria-atomic="true"></div>
+<div class="lessonVisual"><div class="adPlot"></div><div class="adInfo" aria-live="polite"></div></div></div>
+</div>
+<details class="method"><summary>How I count concepts and combine weeks</summary>
+<p>I count each concept with spend once per campaign type each week. Repeat placements don’t inflate hit rate. I review prospecting and retargeting separately because they have different ROAS thresholds.</p>
+<p>For longer periods, I pool spend and weekly concept counts before dividing. I check the spend against Meta and flag unclassified campaigns before sharing results. These percentages illustrate allocation choices, not team targets.</p></details>
 </div></section>
 <section id="staffing" class="band case paper lab"><div class="wrap">
 <div class="case-title"><span aria-hidden="true">04</span><div><p class="eyebrow">MODEL 04 · MONTHLY CAPACITY</p><h2>Can we take on another client?</h2>
@@ -682,60 +676,6 @@
               </p>
             </li>
           </ul>
-        </div>
-      </section>
-      <section class="band paper pilot">
-        <div class="wrap">
-          <div class="halves reveal">
-            <div>
-              <p class="eyebrow blue">Agency application</p>
-              <h2>Where I’d start with an account team</h2>
-              <p class="intro">
-                I’d pilot a pre-launch review on one account. The account lead owns the launch decision. The
-                team tracks which issues the review caught, what it missed and how much rework it created.
-              </p>
-            </div>
-            <div>
-              <ol class="steps">
-                <li>
-                  <h3>Choose a repeatable decision</h3>
-                  <p class="small">
-                    Start with a documented checklist and a team that can tell a real issue from a false alarm.
-                  </p>
-                </li>
-                <li>
-                  <h3>Test against past launches</h3>
-                  <p class="small">
-                    Compare the AI review with known errors and the team’s original assessment.
-                  </p>
-                </li>
-                <li>
-                  <h3>Train the next team</h3>
-                  <p class="small">
-                    Give leads examples of good reviews and clear rules for escalating uncertain cases.
-                  </p>
-                </li>
-                <li>
-                  <h3>Measure the tradeoff</h3>
-                  <p class="small">
-                    Compare review time, missed issues and corrections after launch before expanding to more
-                    accounts.
-                  </p>
-                </li>
-              </ol>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="band blue-wash quote">
-        <div class="wrap">
-          <figure class="reveal">
-            <figcaption class="eyebrow blue">My standard for AI adoption</figcaption>
-            <blockquote>
-              If a review takes ten minutes less but the account lead spends fifteen minutes checking the
-              answer, we’ve made the team slower.
-            </blockquote>
-          </figure>
         </div>
       </section>
       <a class="next-page" href="#morpheus">

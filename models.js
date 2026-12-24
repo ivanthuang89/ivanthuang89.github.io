@@ -37,3 +37,90 @@ document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const id=b.dat
 window.addEventListener('pageshow',update)
 update()
 })()
+
+;(() => {
+  const root = document.querySelector('#win-rate .wwr')
+  if (!root) return
+  const ads = [
+    [2500,7500,6], [1000,2400,3], [500,1000,1], [2000,1000,2], [1500,1500,3],
+    [1000,500,1], [500,0,0], [400,400,1], [400,200,1], [200,0,0]
+  ].map(([spend,raised,funded],i) => ({
+    id: 'ABCDEFGHIJ'[i], spend, raised, funded, roas: raised/spend,
+    win: funded >= 3 && raised/spend >= 1.5
+  }))
+  const winners = ads.filter(a => a.win)
+  const sum = rows => rows.reduce((n,a) => n+a.spend,0)
+  const money = n => '$'+n.toLocaleString('en-US')
+  const percent = (a,b) => Math.round(100*a/b)+'%'
+  const total = sum(ads), won = sum(winners)
+  const hit = percent(winners.length,ads.length), weighted = percent(won,total)
+  const steps = [
+    ['One week of prospecting','Ten ads. One budget.',money(total)+' in ad spend',
+      'Creative wants to know how many ads worked. Paid Media wants to know how much budget went to those ads. Select any bar to inspect the results.',0],
+    ['Qualification','Which ads won?','3+ funded investors and 1.5× ROAS',
+      'ROAS is capital raised ÷ ad spend. Only A and B qualify this week. C returns 2.0× but has one investor. E has three investors but returns only 1.0×. Retargeting requires 2.0×.',2],
+    ['Creative · Hit rate',hit,winners.length+' winning ads ÷ '+ads.length+' ads tested',
+      'Each ad represents one distinct concept here. A and B each count as one win, even though A spent more than twice as much. What can Creative learn from those two concepts?',1],
+    ['Paid Media · Weighted win rate',weighted,money(won)+' on winners ÷ '+money(total)+' total',
+      'Now each bar represents dollars. A received $2,500 and B received $1,000. Together they attracted just over a third of the budget. Could either take more spend at the same return?',0],
+    ['Reading the results','Two winners, two KPIs.','',
+      'The winners earned a larger share of spend than their share of ads. Creative can test variations of A and B. Paid Media can review the $2,000 spent on D at 0.5× ROAS before reallocating budget.',3]
+  ]
+  const find = selector => root.querySelector(selector)
+  const [prev,next] = root.querySelectorAll('button')
+  const plot = find('.adPlot'), copy = find('.lessonText')
+  let step = 0
+  const bars = ads.map((a,i) => {
+    const b = document.createElement('button')
+    b.innerHTML = '<i></i>'+a.id
+    b.setAttribute('aria-label','Inspect ad '+a.id+', '+money(a.spend)+' spent')
+    b.onclick = () => inspect(i)
+    plot.append(b)
+    return b
+  })
+  function inspect(i) {
+    const a = ads[i]
+    bars.forEach((b,j) => b.setAttribute('aria-pressed',String(i===j)))
+    const status = a.win ? 'Winner' : a.funded<3 && a.roas<1.5 ? 'Below both thresholds' : a.funded<3 ? 'Too few investors' : 'ROAS too low'
+    find('.adInfo').innerHTML = '<b>Ad '+a.id+' · '+(step ? status : 'Prospecting')+'</b><span>'+money(a.spend)+' spent · '+money(a.raised)+' raised</span><span>'+a.funded+' funded · '+a.roas.toFixed(1)+'× ROAS</span>'
+  }
+  function show(n) {
+    if (n<0 || n>=steps.length) return
+    step=n
+    const [label,title,formula,body,selected] = steps[n]
+    prev.disabled = !n
+    next.textContent = n===4 ? '↺' : '→'
+    next.setAttribute('aria-label',n===4?'Restart walkthrough':'Next step')
+    find('.lessonNav span').textContent = 'Example · 0'+(n+1)+' / 05'
+    find('.progressLine i').style.width = (n+1)*20+'%'
+    copy.innerHTML = '<p class="eyebrow">'+label+'</p><h3>'+title+'</h3>' +
+      (formula?'<b>'+formula+'</b>':['Creative · Hit rate','Paid Media · Weighted win rate'].map((name,i)=>
+        '<div class="kpiRow">'+name+' <b>'+(i?weighted:hit)+'</b><i style="width:'+(i?weighted:hit)+'"></i></div>').join(''))+
+      '<p>'+body+'</p>'
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      copy.animate([{opacity:.3,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:250})
+    plot.dataset.caption = ['Ad spend · Select a bar','Ad spend · Winners in orange','One ad per bar · Winners in orange','Ad spend · Winners in orange','Ad spend · Winners in orange'][n]
+    bars.forEach((b,i) => {
+      b.firstChild.style.height = (n===2?76:ads[i].spend/25)+'%'
+      b.classList.toggle('won',n>0 && ads[i].win)
+    })
+    inspect(selected)
+  }
+  prev.onclick = () => show(step-1)
+  next.onclick = () => show((step+1)%steps.length)
+  root.addEventListener('keydown',e=>{
+    if (['ArrowLeft','ArrowRight'].includes(e.key)) {
+      e.preventDefault()
+      show(step+(e.key==='ArrowLeft'?-1:1))
+    }
+  })
+  let start
+  root.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true})
+  root.addEventListener('touchend',e=>{
+    if (!start) return
+    const dx=e.changedTouches[0].clientX-start.clientX
+    if (Math.abs(dx)>48 && Math.abs(dx)>2*Math.abs(e.changedTouches[0].clientY-start.clientY)) show(step+(dx<0?1:-1))
+    start=null
+  })
+  show(0)
+})()
