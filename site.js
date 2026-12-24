@@ -30,19 +30,6 @@ window.addEventListener('hashchange',route)
 window.addEventListener('pageshow',route)
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(a?.hash&&a.hash===location.hash)route()})
 route()
-const fields=[...document.querySelectorAll('.capacity input')]
-function capacity(){
- const [a,b,c]=fields.map(f=>Math.floor(Math.min(999,Math.max(0,f.valueAsNumber||0))))
- const used=a*12+b*30,available=c*128,rem=available-used
- document.querySelector('#hours').textContent=rem===0?'At capacity':Math.abs(rem)+' hours '+(rem>0?'available':'over capacity')
- document.querySelector('#math').textContent=used+' hours needed / '+available+' hours available'
- const bar=document.querySelector('#fill')
- bar.style.width=(available?Math.min(100,used/available*100):used?100:0)+'%'
- bar.style.background=rem<0?'#ff713a':'#bbacec'
-}
-fields.forEach(f=>{f.oninput=capacity;f.onchange=()=>{f.value=Math.floor(Math.max(0,Math.min(999,f.valueAsNumber||0)));capacity()}})
-document.querySelector('#restore').onclick=()=>{fields.forEach(f=>f.value=f.defaultValue);capacity()}
-capacity()
 
 ;(()=>{
 const byId = (id) => document.getElementById(id);
@@ -131,9 +118,6 @@ function toggleGroup(buttons, onChange) {
   );
 }
 toggleGroup(scenarioButtons, calculate);
-toggleGroup(document.querySelectorAll(".forecast-toggle button"), (button) => {
-  for (const key of ["mix", "gap"]) byId(key).hidden = key !== button.getAttribute("aria-controls");
-});
 window.addEventListener("pageshow", calculate);
 calculate();
 
