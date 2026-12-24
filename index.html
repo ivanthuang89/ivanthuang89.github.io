@@ -44,6 +44,16 @@
 .record summary:after{grid-area:1/2/3/3}
 .record .bio .micro{order:-1}
 }
+#morpheus .origin{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:start}
+.origin h2{margin:18px 0 24px}
+.origin h2 em{font:400 1.08em/.98 BookItalic,Georgia,serif;letter-spacing:-.035em}
+.origin p:not(.eyebrow),.origin li{font:400 clamp(16px,1.16vw,19px)/1.55 Inter,sans-serif;color:#454541;margin:16px 0 0}
+.origin-example h3{font:620 clamp(24px,2.1vw,34px)/1.16 Inter,sans-serif;letter-spacing:-.04em;margin:18px 0}
+.origin ol{list-style:decimal-leading-zero;padding:0 0 0 28px;margin:22px 0 0;border-top:1px solid var(--line)}
+.origin li{padding-left:6px}
+.origin li::marker{font:500 13px monospace;color:var(--blue)}
+.origin b{color:#181916}
+@media(max-width:850px){#morpheus .origin{grid-template-columns:1fr;gap:36px}}
 </style>
 </head>
 <body>
@@ -326,8 +336,8 @@
             <p class="eyebrow blue">Media intelligence · DealMaker</p>
             <h1>Morpheus</h1>
             <p class="lead">
-              Campaign managers were spending too much time finding data before they could act on it. I built
-              Morpheus to bring campaign results, creative performance and media planning into one place.
+              I built Morpheus for DealMaker’s media team to track how much capital each campaign raised,
+              see which ads brought in investors and decide where to spend next.
             </p>
             <p class="lead">
               More than 60 employees adopted it. DealMaker’s product team turned it into the Campaign
@@ -377,31 +387,23 @@
 <div class="mxquestion">What should we test next?</div>
 <div class="mxanswer"><b>Retargeting creative</b><p>Recent site visitors are the strongest Meta audience at 11.2× ROAS. Newsletter copy about insider backing also performed well.</p><p>Test that message with site visitors as the round closes. This pairing hasn’t been tested yet.</p></div></div>
 </div></div></div></section>
-      <section class="band">
-        <div class="wrap">
-          <div class="heading reveal">
-            <p class="eyebrow blue">Account management</p>
-            <h2>From reporting to a media decision</h2>
-            <p class="intro">
-              A campaign manager can review a performance change, look at the creative behind it and plan where
-              to put the next dollar.
-            </p>
+      <section class="band" aria-labelledby="origin-title">
+        <div class="wrap origin">
+          <div>
+            <p class="eyebrow blue">Why I built it</p>
+            <h2 id="origin-title">Which ads led to <em>investments?</em></h2>
+            <p>At DealMaker, an investor could start an application after clicking an ad and never fund it. To judge a campaign, my team had to connect what we spent with the money investors actually put in.</p>
+            <p>I built Morpheus to bring Meta and Looker data together and automate reporting in Slack. Buyers can compare channels against their targets, then dig into individual newsletter placements and read the copy behind each result.</p>
           </div>
-          <div class="halves leadership-copy reveal">
-            <div>
-              <h3>Campaign reviews</h3>
-              <p>
-                I connected Meta and Looker data and automated reporting in Slack. The team can review results
-                and creative performance together before a client conversation.
-              </p>
-            </div>
-            <div>
-              <h3>Media planning</h3>
-              <p>
-                I brought publisher inventory and AI-assisted planning into the same workflow. A planner can
-                compare available placements against the campaign brief.
-              </p>
-            </div>
+          <div class="origin-example">
+            <p class="eyebrow blue">Inside the demo · Sample brief</p>
+            <h3>“Plan a $50k campaign for a fintech issuer”</h3>
+            <p>The Planning Agent uses past newsletter sends to suggest publishers and messaging. Buyers can check the evidence behind those suggestions in Publisher Hub.</p>
+            <ol>
+              <li><b>Compare publishers.</b> Check how much capital each newsletter raised per dollar spent and how often it delivered similar returns.</li>
+              <li><b>Read the ads.</b> Open the Content Repository to compare the headlines, copy and funded returns behind individual sends.</li>
+              <li><b>Check the fit.</b> The matching tool ranks publishers for a specific company and factors in how many past sends support each recommendation.</li>
+            </ol>
           </div>
         </div>
       </section>
