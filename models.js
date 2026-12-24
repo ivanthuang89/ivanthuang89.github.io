@@ -1,45 +1,3 @@
-;(()=>{
-const el=id=>document.getElementById(id)
-const number=v=>v.toLocaleString('en-US',{maximumFractionDigits:2})
-const defaults=[['Strategy',2,25,10,28],['Media buying',3,20,18,48],['Analytics',2,30,8,24]]
-let teams=defaults.map(row=>row.slice())
-const field=(id,label,n,max=999,min=0)=>`<label>${label}<input id="${id}" type="number" inputmode="numeric" min="${min}" max="${max}" value="${n}"></label>`
-el('volume').innerHTML=field('standard','Standard clients',10)+field('complex','Complex clients',4)+field('monthly','Hours / person',160,744,1)
-el('assumptions').innerHTML=field('size','Team size',3)+field('over','Overhead (%)',20,99)+field('std','Hrs / standard client',18)+field('cmp','Hrs / complex client',48)
-const keys=['size','over','std','cmp']
-const val=id=>{const x=el(id);return Math.min(+x.max,Math.max(+x.min,Math.round(x.valueAsNumber||0)))}
-const line=(a,b)=>`<div class="ledger"><span>${a}</span><b>${b}</b></div>`
-const balance=r=>r.free===0?'At capacity':number(Math.abs(r.free))+' h '+(r.free<0?'short':'available')
-function update(){
- const selected=+el('team').value
- keys.forEach((key,i)=>teams[selected][i+1]=val(key))
- const results=teams.map(([name,...rates])=>capacity(val('standard'),val('complex'),val('monthly'),...rates))
- const r=results[selected]
- el('staffing').staffData={r,team:teams[selected],a:val('standard'),b:val('complex'),hours:val('monthly')}
- el('staffing').dispatchEvent(new Event('modelchange'))
- el('staffResult').innerHTML=`<p class="kicker">${teams[selected][0]}</p><strong class="status ${r.hires?'short':''}">${balance(r)}</strong><div class="tracklab"><i class="${r.hires?'loss':''}" style="width:${Math.min(100,(r.utilization??(r.need?1:0))*100)}%"></i></div>`+line('Needed / available',number(r.need)+' / '+number(r.supply)+' h')+line('Utilization',r.utilization===null?'No staff':number(r.utilization*100)+'%')+line('Additional hires',number(r.hires))
- el('overviewTeams').innerHTML=results.map((v,i)=>i===selected?'':line(teams[i][0],balance(v))).join('')
- el('staffingLive').textContent=teams[selected][0]+' · '+balance(r)
- document.querySelectorAll('[data-add]').forEach(b=>b.disabled=val(b.dataset.add)>=999)
-}
-function switchTeam(){keys.forEach((id,i)=>el(id).value=teams[+el('team').value][i+1]);update()}
-el('team').onchange=switchTeam
-document.querySelector('.labtop').insertAdjacentHTML('afterend','<div class="mobileResult" id="staffingLive"></div>')
-document.querySelectorAll('.lab input').forEach(x=>{
- x.oninput=update
- x.onblur=x.onchange=()=>{x.value=val(x.id);update()}
- x.onkeydown=e=>{if(e.key==='Enter')x.blur()}
-})
-document.querySelector('[data-reset]').onclick=()=>{
- teams=defaults.map(row=>row.slice())
- document.querySelectorAll('#volume input').forEach(x=>x.value=x.defaultValue)
- el('team').value='1';switchTeam()
-}
-document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const id=b.dataset.add;el(id).value=val(id)+1;update()})
-window.addEventListener('pageshow',update)
-update()
-})()
-
 function bindLesson(root, count, current, render) {
   const [prev,next] = root.querySelectorAll('.lessonNav button')
   function show(n) {
@@ -47,7 +5,7 @@ function bindLesson(root, count, current, render) {
     prev.disabled = n === 0
     next.textContent = n === count-1 ? '↺' : '→'
     next.setAttribute('aria-label',n === count-1 ? 'Restart walkthrough' : 'Next step')
-    root.querySelector('.lessonNav span').textContent = (root.classList.contains('liveDeck')?'Live · 0':'Example · 0')+(n+1)+' / 0'+count
+    root.querySelector('.lessonNav span').textContent = 'Example · 0'+(n+1)+' / 0'+count
     root.querySelector('.progressLine i').style.width = (n+1)*100/count+'%'
     render(n)
   }
@@ -169,38 +127,27 @@ function bindLesson(root, count, current, render) {
   const money = n => n.toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0})
   const fmt = n => n.toLocaleString('en-US',{maximumFractionDigits:2})
   const hrs = n => fmt(n)+' h'
-  function pricing({spend,network,other,share,goal,fees,reach,platform,deals,gap,description}) {
-    const mix = [['Ad network',network],['Other paid media',other]]
-    const compare = [['Fee goal',goal],['Media fees',fees]]
-    return [
-      ['Quarterly target',money(goal),'What do media fees need to cover?','I start with the fee goal and the full paid budget. The effective rate tells me how much of every media dollar the agency needs to earn.',[['Paid spend',spend],['Fee goal',goal]],spend ? 'Required rate = fee goal ÷ spend = '+fmt(goal/spend*100)+'%' : 'Enter paid spend to calculate the required rate.'],
-      ['Spend mix',fmt(share)+'%','How much spend runs through the network?','Under the baseline, only network spend earns a media fee. A shift to other channels can reduce fee revenue even when the total budget stays flat.',mix,money(spend)+' × '+fmt(share)+'% = '+money(network)+' in network spend'],
-      ['Selected pricing',money(fees),'What does the selected structure earn?','I apply the selected rates to each part of the budget, then add both fees. Change the pricing option below to compare the same media plan under different terms.',compare,description],
-      ['Fee performance',money(Math.abs(gap)),gap<0?'Below the quarterly goal':gap>0?'Above the quarterly goal':'Exactly on goal','I compare media fees alone with the target. Counting service revenue here could hide a shortfall in the media agreement.',compare,money(fees)+' − '+money(goal)+' = '+(gap<0?'−':'')+money(Math.abs(gap))],
-      ['Total quarterly revenue',money(fees+reach+platform),'What do services add?','Each active deal adds $10,000 in reach fees and $2,000 in platform fees per month. I add those services to media fees to see total quarterly revenue.',[['Media fees',fees],['Reach fees',reach],['Platform fees',platform]],fmt(deals)+' deals × 3 months × $12,000 = '+money(reach+platform)+' in services']
-    ]
-  }
-  function staffing({r,team:[name,size,over,std,cmp],a,b,hours}) {
-    const unit=hours*(100-over)/100
-    const compare=[['Hours needed',r.need],['Hours available',r.supply]]
-    const after=capacity(a,b+1,hours,size,over,std,cmp)
-    return [
-      [name,fmt(a+b)+' clients','What work is on the books?','I separate standard and complex accounts because a simple client count hides how much time each one takes. Pick a team below to see its workload.',[['Standard clients',a],['Complex clients',b]],'Monthly workload for '+name,fmt],
-      ['Demand',hrs(r.need),'How many hours will delivery take?','I multiply each client count by the hours that team needs per account, then add the two workloads.',[['Standard accounts',a*std],['Complex accounts',b*cmp]],a+' × '+std+' h + '+b+' × '+cmp+' h = '+hrs(r.need)],
-      ['Capacity',hrs(r.supply),'How many hours can the team deliver?','I reserve time for overhead before assigning client work. Each person has '+hrs(unit)+' available for delivery this month.',[['Scheduled hours',size*hours],['Delivery hours',r.supply]],size+' × '+hours+' h × (100% − '+over+'%) = '+hrs(r.supply)],
-      ['Utilization',r.utilization===null?'No staff':fmt(r.utilization*100)+'%','Does the work fit?','I compare demand with delivery hours. A result above 100% means the team needs more capacity or a change in scope.',compare,r.supply ? hrs(r.need)+' ÷ '+hrs(r.supply)+' = '+fmt(r.utilization*100)+'%' : 'Utilization is undefined with zero available hours.'],
-      ['One more complex client',hrs(Math.abs(after.free)),after.free<0?'Short after the new account':after.free?'Still available after the new account':'Exactly at capacity','One new complex account adds '+hrs(cmp)+' for '+name+'. If we cover the full workload with hires, I divide the shortfall by hours per person and round up. This preview leaves the calculator unchanged.',[['Projected demand',after.need],['Current capacity',r.supply]],'Additional hires required for this scenario · '+fmt(after.hires)]
-    ]
-  }
-  for (const [id,build,format,field] of [['pricing',pricing,money,'goal'],['staffing',staffing,hrs,'standard']]) {
-    const section=document.getElementById(id)
-    const root=section.querySelector('.liveDeck')
+  const pricing = [
+    ['Quarterly budget','$22 million','Which dollars earn a fee?','In this example, just 18% of paid spend runs through the ad network. The original agreement charges a fee only on that portion.',[['Ad network',3960000],['Other paid media',18040000]],'$22 million × 18% = $3.96 million in billable spend'],
+    ['Network only','$594,000','Why did the fee miss the goal?','At 15% of network spend, the agency falls $256,000 short of its quarterly fee goal. The remaining 82% of spend generates no management fee.',[['Quarterly goal',850000],['Network fee',594000]],'$3,960,000 × 15% = $594,000'],
+    ['Flat rate','$1,100,000','What if every channel earned a fee?','A 5% fee on all paid spend clears the goal by $250,000. Moving budget between channels no longer changes the fee.',[['Quarterly goal',850000],['Flat fee',1100000]],'$22 million × 5% = $1.1 million'],
+    ['Two rates','$937,200','What if the network carried a premium?','Charging 10% on network spend and 3% elsewhere clears the goal by $87,200. The fee still changes with the channel mix.',[['Network fee · 10%',396000],['Other media fee · 3%',541200]],'$396,000 + $541,200 = $937,200'],
+    ['Four fee structures','$1,980,000','How does a 9% agency fee compare?','A 9% fee on all spend produces the highest revenue. Three structures clear the $850,000 goal. The choice depends on the scope of work and how much fee revenue should vary with the channel mix.',[['Network only',594000],['Flat rate',1100000],['Two rates',937200],['Agency',1980000]],'$22 million × 9% = $1.98 million']
+  ]
+  const staffing = [
+    ['Media buying','14 clients','How much work does each account take?','In this example, a standard account takes 18 hours a month. A complex account takes 48. Counting clients alone understates the workload.',[['10 standard accounts',180],['4 complex accounts',192]],'10 × 18 hours and 4 × 48 hours'],
+    ['Monthly demand','372 hours','Where does the time go?','Four complex accounts take more time than ten standard accounts. I add the hours for both groups to estimate the full delivery workload.',[['Standard accounts',180],['Complex accounts',192]],'180 + 192 = 372 hours needed'],
+    ['Monthly capacity','384 hours','How much time is available for clients?','Three buyers each work 160 hours a month. Reserving 20% for overhead leaves 128 hours per buyer for client work.',[['Scheduled hours',480],['Delivery hours',384]],'3 × 160 hours × 80% = 384 hours available'],
+    ['Utilization','96.9%','Can the team take on another account?','The team has 12 hours left. Even a standard account needs 18 hours, so the team would need to free up time before taking one on.',[['Current workload',372],['Delivery capacity',384]],'372 hours ÷ 384 hours = 96.9% utilization'],
+    ['One more complex account','36 hours short','Does the pitch justify a hire?','Adding 48 hours of work creates a 36-hour gap. A new buyer would add 128 delivery hours per month. I’d check whether another team can cover the gap and what else is in the pipeline before hiring.',[['Projected demand',420],['Delivery capacity',384]],'372 + 48 − 384 = 36 hours short']
+  ]
+  for (const [id,slides,format] of [['pricing',pricing,money],['staffing',staffing,hrs]]) {
+    const root=document.querySelector('#'+id+' .exampleDeck')
     const copy=root.querySelector('.lessonText'), chart=root.querySelector('.liveChart')
     let current=0
     function render(n,animate=true){
       current=n
-      const data=section.feeData || section.staffData
-      const [label,value,title,body,rows,note,f=format]=build(data)[n]
+      const [label,value,title,body,rows,note,f=format]=slides[n]
       copy.innerHTML='<p class="eyebrow">'+label+'</p><h3>'+value+'</h3><b>'+title+'</b><p>'+body+'</p>'
       const max=Math.max(...rows.map(row=>row[1])) || 1
       chart.innerHTML=rows.map(([key,v])=>'<div class="pair"><div>'+key+' <b>'+f(v)+'</b></div><div class="axis"><i style="width:'+v/max*100+'%"></i></div></div>').join('')+'<div class="forecastNote">'+note+'</div>'
@@ -209,12 +156,6 @@ function bindLesson(root, count, current, render) {
         chart.querySelectorAll('i').forEach(bar=>bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:420,easing:'ease-out'}))
       }
     }
-    bindLesson(root,5,()=>current,render)
-    section.addEventListener('modelchange',()=>render(current,false))
-    root.querySelector('.jumpCalc').onclick=()=>{
-      const input=document.getElementById(field)
-      input.focus({preventScroll:true})
-      input.scrollIntoView({block:'center'})
-    }
+    bindLesson(root,slides.length,()=>current,render)
   }
 })()

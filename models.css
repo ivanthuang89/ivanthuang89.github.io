@@ -209,19 +209,20 @@
 .story .forecast-chart .lessonText p:last-child{font-size:14px;line-height:1.4}
 }
 @media(prefers-reduced-motion:reduce){.forecastView .axis i{transition:none}}
-.liveDeck .lessonNav button{display:grid;place-items:center;line-height:1}
-.liveDeck .lessonText h3{overflow-wrap:anywhere;font-size:clamp(29px,3.6vw,56px)}
-.liveDeck .lessonBody>*{min-width:0;overflow-wrap:anywhere}
+.exampleDeck .lessonNav button{display:grid;place-items:center;line-height:1}
+.exampleDeck .lessonText h3{overflow-wrap:anywhere;font-size:clamp(29px,3.6vw,56px)}
+.exampleDeck .lessonBody>*{min-width:0;overflow-wrap:anywhere}
 .liveChart .pair:first-child{margin-top:0}
 .liveChart .axis i{transform-origin:left}
 .liveChart .pair:nth-child(2) i{background:#ff8059}
 .liveChart .forecastNote{margin-top:28px}
-.wwr .jumpCalc{display:inline-flex;align-items:center;height:auto;min-height:44px;width:auto;border-radius:0;border:none;border-bottom:1px solid #888;font:600 15px Inter;margin-top:14px;color:#fff}
-.wwr .jumpCalc:hover{color:var(--accent)}
 @media(max-width:850px){
 .liveChart .pair{margin-top:14px}
 .liveChart .pair b{font-size:19px}
 .liveChart .axis{height:12px}
 .liveChart .forecastNote{min-height:0;margin-top:18px;font:500 14px/1.4 Inter}
-.liveDeck .lessonText{min-height:205px}
+.exampleDeck .lessonText{min-height:205px}
 }
+.case.story .wrap > .case-title + .wwr{margin-block-start:clamp(28px,3vw,42px)}
+.case.story .case-title{margin-bottom:0}
+@media(max-width:850px){.exampleDeck .liveChart{margin-top:20px}}
