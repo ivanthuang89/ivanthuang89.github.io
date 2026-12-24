@@ -8,6 +8,7 @@ const main=document.querySelector('main'),overview=document.querySelector('#over
 const aliases={about:'experience',publisher:'morpheus',modeling:'transformation',strategy:'transformation',growth:'pricing',ai:'ai-workflows',aiworkflows:'ai-workflows',resume:'experience'}
 const title=document.title
 function route(){
+ if (['#leadership','#decisions'].includes(location.hash)) history.replaceState(null,'','#experience')
  const hash=location.hash.slice(1)
  const target=document.getElementById(aliases[hash]||hash)
  const section=target===main?details.find(d=>!d.hidden):target?.closest('.detail')
@@ -15,7 +16,7 @@ function route(){
  for(const d of details)d.hidden=d!==section
  document.title=section?section.querySelector('h1').textContent+' | Ivan Huang':title
  for(const a of links.querySelectorAll('a')){
- if(a.hash==='#'+(section?.id||hash))a.setAttribute('aria-current','page')
+ if(a.hash==='#'+(section?.id||(hash==='experience'?'about':hash)))a.setAttribute('aria-current','page')
  else a.removeAttribute('aria-current')
  }
  toggle(false)
